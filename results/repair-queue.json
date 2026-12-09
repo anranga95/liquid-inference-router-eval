@@ -19,5 +19,21 @@
         "comment": "<a href=\"\"><img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\"></a> **Different input counts break**\n\n`_cstack` uses the left child's input count to size the right child's columns. For `separability_matrix(m.Linear1D(10) & m.Pix2Sky_TAN())`, this passes `1 - 2` to `np.zeros` and raises `ValueError`. Reversing the children adds an extra column instead.\n\nKeep each child's own input width; `&` must concatenate those widths, not make them equal."
       }
     ]
+  },
+  {
+    "parent_request": "c5606e795d15476f8d2098b09af310ad",
+    "model": "kimi-k3.1-pro",
+    "route": "balanced",
+    "task": "astropy__astropy-13398",
+    "candidate_sha": "cd28a9de4a983bdf5ca1238eca1ff91a22f1d670",
+    "review_branch": "review/candidate-25",
+    "pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/16",
+    "findings": [
+      {
+        "url": "https://github.com/anranga95/liquid-inference-router-eval/pull/16#discussion_r4862330091",
+        "path": "astropy/coordinates/builtin_frames/itrs_observed_transforms.py",
+        "comment": "<a href=\"\"><img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\"></a> **Directions without distances fail**\n\nTransforming an `AltAz` or `HADec` coordinate without a distance to `ITRS` now raises a unit error. Its Cartesian vector is dimensionless, but this addition combines it with the observer's position in meters. The forward transform has the same problem when subtracting the observer's position.\n\nSkip the observer offset for direction-only coordinates and only rotate their vectors."
+      }
+    ]
   }
 ]
