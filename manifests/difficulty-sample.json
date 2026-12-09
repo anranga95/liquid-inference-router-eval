@@ -8,7 +8,9 @@
       "instance_id": "astropy__astropy-14309",
       "base_commit": "cdb66059a2feb44ee49021874605ba90801f9986",
       "task": "IndexError: tuple index out of range in identify_format (io.registry)",
-      "status": "selected; not run"
+      "status": "completed",
+      "issue": "https://github.com/astropy/astropy/issues/14305",
+      "reference_pr": "https://github.com/astropy/astropy/pull/14309"
     },
     {
       "study_band": "medium",
@@ -16,15 +18,19 @@
       "instance_id": "astropy__astropy-12907",
       "base_commit": "d16bfe05a744909de4b27f5875fe0d4ed41ce607",
       "task": "Modeling's `separability_matrix` does not compute separability correctly for nested CompoundModels",
-      "status": "selected; not run"
+      "status": "completed",
+      "issue": "https://github.com/astropy/astropy/issues/12906",
+      "reference_pr": "https://github.com/astropy/astropy/pull/12907"
     },
     {
-      "study_band": "difficult",
+      "study_band": "hard",
       "dataset_effort": "1-4 hours",
       "instance_id": "astropy__astropy-13398",
       "base_commit": "6500928dc0e57be8f06d1162eacc3ba5e2eff692",
       "task": "A direct approach to ITRS to Observed transformations that stays within the ITRS.",
-      "status": "selected; not run"
+      "status": "completed",
+      "issue": "https://github.com/astropy/astropy/issues/13355",
+      "reference_pr": "https://github.com/astropy/astropy/pull/13398"
     }
   ]
 }

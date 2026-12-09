@@ -15,7 +15,7 @@ with (root / "receipts.csv").open() as source:
 repair_queue = []
 for row in rows:
     branch = row["review_branch"]
-    row.update(pr="", reviewed_commit="", confidence_out_of_5="", findings="", review_status="empty submission")
+    row.update(pr="", reviewed_commit="", confidence_out_of_5="", findings="", review_status=row.get("submission") or "empty submission")
     if not branch:
         continue
     prs = gh("pr", "list", "--base", row.get("review_base") or "main", "--head", branch, "--state", "all",
