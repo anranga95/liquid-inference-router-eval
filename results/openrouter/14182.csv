@@ -1,0 +1,2 @@
+task,route,base_commit,prompt_sha256,test_sha256,output_limit,buyer_cap_usd,model,settled_usd,client_seconds,passed,confidence_out_of_5,pr,source
+astropy__astropy-14182,auto-code-medium,a5917978be39d13cd90b517e1de4e7a539ffaa48,46689cd1f0695361a94d78792e0131cc3c441038f84a4f467ef0e5935734e9ff,f2a453dd318ca28281ea0d8240c3b641478ba9846b09a7eb9f2ce84db665a972,8192,0.1,thinkingmachines/inkling-2-small-20261107,0.00428035,56.626,False,,,https://github.com/anranga95/liquid-inference-router-eval/blob/b6010116e3e9e5614044fac52280addecc19f56f/results/requests.csv
