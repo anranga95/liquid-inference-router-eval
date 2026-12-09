@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "parent_request": "819f3a19367442cbbf7d70b6f1c62463",
+    "model": "solar-mini-4.5",
+    "route": "cheapest",
+    "task": "pytest-dev__pytest-10051",
+    "candidate_sha": "297e9edba6e24253dedea7721e5e9e661cdfe358",
+    "review_branch": "review/candidate-47",
+    "pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/41",
+    "findings": [
+      {
+        "url": "https://github.com/anranga95/liquid-inference-router-eval/pull/41#discussion_r4863793591",
+        "path": "src/_pytest/logging.py",
+        "comment": "<a href=\"\"><img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\"></a> **Captured messages disappear**\n\n`get_records()` now always returns an empty list. `_runtest_for()` copies `caplog_handler.records` immediately after `reset()`, before the test phase runs. New records go into the handler's list, not this copy. For example, `logging.warning('test')` followed by `assert caplog.get_records('call') == caplog.records` now fails even without calling `clear()`. Records from earlier phases are also unavailable through `get_records()`.\n\nKeep the phase list shared, and make `clear()` empty that list without replacing it."
+      }
+    ]
+  }
+]
