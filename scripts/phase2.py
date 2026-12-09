@@ -64,7 +64,9 @@ def render(root, assets):
             reviewed_solves = sum(solved(r) and r["greptile_score"] == 5 for r in subset)
             pending = any(solved(r) and r["greptile_score"] is None for r in subset)
             qualified = 0 if pending else reviewed_solves
-            summary.append(cells([venue, arm, len(subset), wins, per_solve("settled_usd", True),
+            total_cost = "—" if not subset or any(r["settled_usd"] is None for r in subset) else f"${sum(Decimal(str(r['settled_usd'])) for r in subset):.5f}"
+            total_reason = "—" if not subset or any(r["reasoning_tokens"] is None for r in subset) else f"{sum(r['reasoning_tokens'] for r in subset):,}"
+            summary.append(cells([venue, arm, len(subset), wins, total_cost, total_reason, per_solve("settled_usd", True),
                                   per_solve("reasoning_tokens"), f"{sum(scores)/len(scores):.1f}/5 ({len(scores)})" if scores else "—", reviewed_solves, per_solve("settled_usd", True, qualified), per_solve("reasoning_tokens", denominator=qualified)]))
     for r in rows:
         attempts.append(cells([r[k] if r[k] is not None else "—" for k in ("batch","repository","task","difficulty","venue","policy","model","provider","reasoning_tokens","settled_usd","latency_s","tests_passed","tests_required","greptile_score","status")]))
