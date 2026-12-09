@@ -1,0 +1,20 @@
+[
+  {
+    "repair_id": "rep-req-low-1",
+    "parent_request_id": "req-low",
+    "parent_generation_id": "gen-1796844797-NZsf8Qoml9VAb9trM24u",
+    "status": "queued_not_run",
+    "trigger": "Greptile P2",
+    "greptile_finding": "https://github.com/anranga95/liquid-inference-router-eval/pull/19#discussion_r4862472784",
+    "proposal": "Optional tests-only follow-up; patch already passes held-out tests. Would measure the cost of adding tests, not correctness repair."
+  },
+  {
+    "repair_id": "rep-req-medium-1",
+    "parent_request_id": "req-medium",
+    "parent_generation_id": "gen-1796844827-XaPjqKWHz6w9jyjSGeH8",
+    "status": "queued_not_run",
+    "trigger": "Greptile P2",
+    "greptile_finding": "https://github.com/anranga95/liquid-inference-router-eval/pull/20#discussion_r4862473296",
+    "proposal": "Optional tests-only follow-up; patch already passes held-out tests. Would measure the cost of adding tests, not correctness repair."
+  }
+]

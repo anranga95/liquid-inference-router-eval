@@ -1,0 +1,23 @@
+== [req-low] BucketTests ==
+test_basic (tests.test_more.BucketTests.test_basic) ... ok
+test_falsey_validator_is_honoured (tests.test_more.BucketTests.test_falsey_validator_is_honoured) ... ok
+test_getitem_miss_does_not_add_key (tests.test_more.BucketTests.test_getitem_miss_does_not_add_key) ... ok
+test_in (tests.test_more.BucketTests.test_in) ... ok
+test_in_does_not_add_key (tests.test_more.BucketTests.test_in_does_not_add_key) ... ok
+test_in_does_not_add_key_with_validator (tests.test_more.BucketTests.test_in_does_not_add_key_with_validator) ... ok
+test_keys_are_only_those_seen (tests.test_more.BucketTests.test_keys_are_only_those_seen) ... ok
+test_list (tests.test_more.BucketTests.test_list) ... ok
+test_list_validator (tests.test_more.BucketTests.test_list_validator) ... ok
+test_validator (tests.test_more.BucketTests.test_validator) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.000s
+
+OK
+bucket_exit=0
+== [req-low] full test_more ==
+----------------------------------------------------------------------
+Ran 734 tests in 2.130s
+
+OK
+full_exit=0
