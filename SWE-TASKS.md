@@ -27,7 +27,7 @@ Architect used one 8,192-token request with a $0.10 cap per task. [Frozen prompt
 | SWE-bench task | Difficulty | Architect balanced | Greptile | OpenRouter medium | Greptile |
 |---|---|---|---|---|---|
 | [7336 · Quantity decorator and None return annotations](https://github.com/astropy/astropy/issues/7335) | Easy | Kimi K3.1 Pro · 340/340 · $0.00389592 · 11.85 s | [5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/29) | Claimed. Running openrouter/auto-code medium (one first attempt). | Pending |
-| [14365 · Lowercase QDP commands](https://github.com/astropy/astropy/issues/14363) | Medium | Kimi K3.1 Pro · 8/9 · $0.010332 · 14.30 s. Lowercase `read terr 1` still fails. | [3/5](https://github.com/anranga95/liquid-inference-router-eval/pull/30) | Claimed. Running openrouter/auto-code medium (one first attempt). | Pending |
+| [14365 · Lowercase QDP commands](https://github.com/astropy/astropy/issues/14363) | Medium | Kimi K3.1 Pro · 8/9 · $0.010332 · 14.30 s. One Kimi repair passed 8/9 in 5.54 s. Lowercase `no` still fails. Repair $0.011820138, total $0.022152138. | [Original 3/5](https://github.com/anranga95/liquid-inference-router-eval/pull/30), [repair 5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/31) | Claimed. Running openrouter/auto-code medium (one first attempt). | Pending |
 | [14369 · Composite CDS units](https://github.com/astropy/astropy/issues/14355) | Hard | HTTP 524 after 127.74 s. Model and charge unknown. No candidate tests ran. | No patch | Claimed. Running openrouter/auto-code medium (one first attempt). | Pending |
 
 ## Pilot fixtures
