@@ -1,8 +1,8 @@
 {
-  "fixes": 0,
-  "attempts": 4,
-  "total_original_plus_repair_usd": "0.062220031",
-  "cost_per_successful_fix_usd": null,
+  "fixes": 1,
+  "attempts": 5,
+  "total_original_plus_repair_usd": "0.074882605",
+  "cost_per_successful_fix_usd": "0.074882605",
   "attempt_records": [
     {
       "task": "astropy__astropy-12907",
@@ -75,6 +75,25 @@
       "repair_usd": "0.011820138",
       "total_usd": "0.022152138",
       "cost_per_successful_fix_usd": null
+    },
+    {
+      "task": "astropy__astropy-14365",
+      "model": "kimi-k3.1-pro",
+      "original_request": "a997dea54ef0492da4580ac9563608b7",
+      "repair_request": "06bd94562f024669a337ecedcd590803",
+      "repair_prompt_hash": "0048538e5aea0067a787f8cffb4a212b00e8deed156525197c8fc803a4409dfd",
+      "original_pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/30",
+      "repair_pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/34",
+      "original_passed": 8,
+      "repair_passed": 9,
+      "required": 9,
+      "grade_detail": "All nine pinned tests passed, including test_roundtrip[True] with lowercase no.",
+      "original_greptile": 3,
+      "repair_greptile": 5,
+      "repair_usd": "0.012662574",
+      "total_usd": "0.034814712",
+      "cost_per_successful_fix_usd": "0.034814712",
+      "parent_request": "698c739201c14ddbaa8ad6cef6e17b40"
     }
   ]
 }
