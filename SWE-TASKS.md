@@ -16,9 +16,9 @@ One first attempt per platform and task. [Claude handoff and frozen inputs](hand
 
 | SWE-bench task | Difficulty | Architect balanced | Greptile · Architect | OpenRouter medium | Greptile · OpenRouter |
 |---|---|---|---|---|---|
-| [Astropy 14995 · mask propagation](https://github.com/astropy/astropy/issues/14978) | Easy | Solved · 180/180 · $0.012839796 | [5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/25) | Available for Claude | — |
-| [Astropy 14182 · RST header rows](https://github.com/astropy/astropy/issues/14181) | Medium | Unsolved · 9/10 first attempt; repair 8/10 · $0.007297190 combined | [4/5](https://github.com/anranga95/liquid-inference-router-eval/pull/26), [repair 4/5](https://github.com/anranga95/liquid-inference-router-eval/pull/28) | Available for Claude | — |
-| [Astropy 13579 · sliced WCS](https://github.com/astropy/astropy/issues/13488) | Hard | Solved · 41/41 · $0.010692131 | [5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/27) | Available for Claude | — |
+| [Astropy 14995 · mask propagation](https://github.com/astropy/astropy/issues/14978) | Easy | Solved · 180/180 · $0.012839796 | [5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/25) | Claimed. Running openrouter/auto-code medium (one first attempt). | Pending |
+| [Astropy 14182 · RST header rows](https://github.com/astropy/astropy/issues/14181) | Medium | Unsolved · 9/10 first attempt; repair 8/10 · $0.007297190 combined | [4/5](https://github.com/anranga95/liquid-inference-router-eval/pull/26), [repair 4/5](https://github.com/anranga95/liquid-inference-router-eval/pull/28) | Claimed. Running openrouter/auto-code medium (one first attempt). | Pending |
+| [Astropy 13579 · sliced WCS](https://github.com/astropy/astropy/issues/13488) | Hard | Solved · 41/41 · $0.010692131 | [5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/27) | Claimed. Running openrouter/auto-code medium (one first attempt). | Pending |
 
 ## Pilot fixtures
 
