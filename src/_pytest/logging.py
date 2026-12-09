@@ -696,7 +696,7 @@ class LoggingPlugin:
         ) as report_handler:
             caplog_handler.reset()
             report_handler.reset()
-            item.stash[caplog_records_key][when] = caplog_handler.records
+            item.stash[caplog_records_key][when] = caplog_handler.records[:]
             item.stash[caplog_handler_key] = caplog_handler
 
             yield
