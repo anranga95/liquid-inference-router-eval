@@ -14,5 +14,21 @@
         "comment": "<a href=\"\"><img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\"></a> **Captured messages disappear**\n\n`get_records()` now always returns an empty list. `_runtest_for()` copies `caplog_handler.records` immediately after `reset()`, before the test phase runs. New records go into the handler's list, not this copy. For example, `logging.warning('test')` followed by `assert caplog.get_records('call') == caplog.records` now fails even without calling `clear()`. Records from earlier phases are also unavailable through `get_records()`.\n\nKeep the phase list shared, and make `clear()` empty that list without replacing it."
       }
     ]
+  },
+  {
+    "parent_request": "74898cbd44fe4b7ca0e6f49b375b3c76",
+    "model": "kimi-k3.1-pro",
+    "route": "balanced",
+    "task": "pytest-dev__pytest-10051",
+    "candidate_sha": "4f55609cb838c9b4bb9078c3bfd266b1158eb5c7",
+    "review_branch": "review/candidate-49",
+    "pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/42",
+    "findings": [
+      {
+        "url": "https://github.com/anranga95/liquid-inference-router-eval/pull/42#discussion_r4863797093",
+        "path": "src/_pytest/logging.py",
+        "comment": "<a href=\"\"><img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\"></a> **Earlier phase logs disappear**\n\n`reset()` also runs at the start of every test phase. Clearing the list in place erases records saved for earlier phases, because each phase stores the same `caplog_handler.records` list. A setup warning therefore disappears from `caplog.get_records(\"setup\")` when the test body starts, and later call-phase logs appear there instead.\n\nKeep a fresh list for each phase and clear the existing list only for `caplog.clear()`."
+      }
+    ]
   }
 ]
