@@ -1,0 +1,2 @@
+task,route,base_commit,prompt_sha256,test_sha256,output_limit,buyer_cap_usd,model,settled_usd,client_seconds,passed,confidence_out_of_5,pr,source
+astropy__astropy-14369,auto-code-medium,fa4e8d1cd279acf9b24560813c8652494ccd5922,682a1c4ea8794e4973174f1974f2cb40adb162625dbf668429b51de2ada3564f,dc05f26fb59ff1f69b7f7ffe07cf73f279abea6393fde4d6bc2f3d22fd524047,8192,0.1,deepseek/deepseek-v4.1-flash-20261017,0.00429688,38.347,False,,,https://github.com/anranga95/liquid-inference-router-eval/blob/80d5fc0702b9e2badec1b6e5f198fc4ff4c025e5/results/requests.csv
