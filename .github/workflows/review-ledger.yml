@@ -7,7 +7,7 @@ on:
     types: [edited, synchronize]
 jobs:
   collect:
-    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'review/') && github.event.pull_request.base.ref == 'main')
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'review/') && (github.event.pull_request.base.ref == 'main' || startsWith(github.event.pull_request.base.ref, 'baseline/')))
     runs-on: ubuntu-latest
     concurrency:
       group: router-review-ledger
@@ -22,12 +22,13 @@ jobs:
       - run: python3 scripts/collect_reviews.py
         env:
           GH_TOKEN: ${{ github.token }}
+      - run: python3 scripts/render_log.py
       - name: Publish changed scores
         run: |
-          if ! git diff --quiet -- results/requests.csv results/repair-queue.json; then
+          if ! git diff --quiet -- results/requests.csv results/repair-queue.json results/experiment-log.html; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add results/requests.csv results/repair-queue.json
+            git add results/requests.csv results/repair-queue.json results/experiment-log.html
             git commit -m 'Refresh Greptile scores and findings'
             git push
           fi
