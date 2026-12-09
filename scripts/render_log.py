@@ -1,6 +1,6 @@
 """Build the standalone, offline experiment log."""
 from string import Template
-from scoreboard import render_scoreboard
+from scoreboard import headline, render_scoreboard
 import csv
 import json
 from decimal import Decimal
@@ -63,7 +63,7 @@ for r in reversed(rows):
     attempts.append(f'<tr data-difficulty="{band}" data-cost="{r["settled_usd"]}" data-policy="{escape(r["route"])}" data-tests="{result}" data-kind="{kind}">'+''.join('<td>'+c+'</td>' for c in cells)+'</tr>')
 assets = root.parent / "dashboard"
 page = Template((assets / "page.html").read_text()).substitute(
-    render_scoreboard(root),
+    {**render_scoreboard(root), **headline(root)},
     styles=(assets / "styles.css").read_text(), filters=(assets / "filters.js").read_text(),
     attempt_rows="".join(attempts), policy_options=options(r["route"] for r in rows),
     log_summary=f"{len(rows)} requests · {sum(r['passed']=='True' for r in rows)} passing submissions · {usd(sum(Decimal(r['settled_usd']) for r in rows if r['settled_usd']))} settled",

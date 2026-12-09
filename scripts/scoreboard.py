@@ -65,3 +65,28 @@ def table_row(values, link=None):
     if link and link.startswith("https://github.com/"):
         cells[0] = f'<a href="{escape(link, quote=True)}">{cells[0]}</a>'
     return "<tr>" + "".join(f"<td>{cell}</td>" for cell in cells) + "</tr>"
+
+
+def headline(root):
+    with (root / "requests.csv").open() as source:
+        architect = list(csv.DictReader(source))
+    openrouter = []
+    for path in sorted((root / "openrouter").glob("*.csv")):
+        with path.open() as source:
+            openrouter.extend(csv.DictReader(source))
+    first = {match_key(r): r for r in architect if r["route"] == "balanced"
+             and not r.get("parent_request") and not r.get("rerun_of")}
+    pairs = [(first[match_key(r)], r) for r in openrouter if r["route"] == "auto-code-medium"
+             and match_key(r) in first and not r.get("parent_request") and not r.get("rerun_of")]
+    settled = [pair for pair in pairs if all(r["settled_usd"] for r in pair)]
+    cards = []
+    for index, label in enumerate(("Architect balanced", "OpenRouter Auto Code medium")):
+        rows = [pair[index] for pair in settled]
+        spend = sum(Decimal(r["settled_usd"]) for r in rows)
+        solves = sum(r["passed"] == "True" for r in rows)
+        ratio = f"${spend/solves:.5f}" if solves else "—"
+        cards.append(f'<article><h3>{label}</h3><strong>{ratio}</strong> per solve'
+                     f'<p>{solves}/{len(rows)} tasks solved · ${spend:.5f} spent</p></article>')
+    return dict(hero_cards="".join(cards), pair_count=len(pairs), settled_pairs=len(settled),
+                requests_total=len(architect)+len(openrouter), architect_total=len(architect),
+                openrouter_total=len(openrouter))

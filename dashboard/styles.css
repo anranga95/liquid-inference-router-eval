@@ -26,3 +26,8 @@ details p{white-space:normal;max-width:320px;overflow-wrap:anywhere}
 #empty{padding:16px}
 
 .scoreboard{margin:20px 0 32px}.scoreboard h2{font:normal 28px Georgia;margin:0}.scoreboard .frame{margin:10px 0}.scoreboard details{padding:6px 0} h2{margin-bottom:0}
+
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:12px}
+.hero article{padding:18px;background:#e7efe8;border-top:3px solid #28604d}
+.hero article:last-child{background:#eeeee8;border-color:#69726b}
+.hero h3{margin:0 0 8px;font-size:15px}.hero strong{font:normal 36px Georgia}.overview .note{margin-top:10px}
