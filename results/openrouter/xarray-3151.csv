@@ -1,0 +1,2 @@
+task,route,base_commit,prompt_sha256,test_sha256,output_limit,buyer_cap_usd,model,settled_usd,client_seconds,passed,confidence_out_of_5,pr,source
+pydata__xarray-3151,auto-code-medium,118f4d996e7711c9aced916e6049af9f28d5ec66,cd4e89504ba203b4e47b863531e64db2f270defb9f06527d8b73a89d9f3402f0,a6ae21c8fb025592ca0705c5d955873d8ed8a967e407a2ab9b60bdd92a5ef29e,8192,0.1,thinkingmachines/inkling-2-small-20261107,0.0054511,40.849,False,,,https://github.com/anranga95/liquid-inference-router-eval/blob/1e1d1198a72fe4c4de8948695319976a2391be37/results/requests.csv
