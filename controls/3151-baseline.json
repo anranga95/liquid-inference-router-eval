@@ -1,0 +1,14 @@
+{
+  "task": "3151",
+  "label": "baseline",
+  "required": 67,
+  "passed": 66,
+  "solved": false,
+  "not_passed": [
+    "xarray/tests/test_combine.py::TestCombineAuto::test_combine_leaving_bystander_dimensions"
+  ],
+  "RESET_HEAD": "118f4d996e7711c9aced916e6049af9f28d5ec66",
+  "TESTPATCH_APPLY": "ok",
+  "PYTEST_EXIT": "1",
+  "DOCKER_EXIT": "0"
+}

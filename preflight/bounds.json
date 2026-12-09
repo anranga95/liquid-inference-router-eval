@@ -1,0 +1,31 @@
+{
+ "4629": {
+  "prompt_bytes": 16049,
+  "input_token_bound": 17549,
+  "max_price_prompt_per_M": 0.9,
+  "max_price_completion_per_M": 8.5,
+  "worst_case_usd": 0.085426,
+  "in_box_models": 276,
+  "cache_write_violators_excluded": []
+ },
+ "3151": {
+  "prompt_bytes": 32062,
+  "input_token_bound": 33562,
+  "max_price_prompt_per_M": 0.9,
+  "max_price_completion_per_M": 8.5,
+  "worst_case_usd": 0.099838,
+  "in_box_models": 276,
+  "cache_write_violators_excluded": []
+ },
+ "6992": {
+  "prompt_bytes": 25547,
+  "input_token_bound": 27047,
+  "max_price_prompt_per_M": 0.9,
+  "max_price_completion_per_M": 8.5,
+  "worst_case_usd": 0.093974,
+  "in_box_models": 276,
+  "cache_write_violators_excluded": []
+ },
+ "total_worst_case_usd": 0.279238,
+ "note": "Uniform $0.90/M prompt cap, same as the Astropy Auto Code rounds."
+}

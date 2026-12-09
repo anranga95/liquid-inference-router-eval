@@ -1,0 +1,8 @@
+{
+  "task": "4629",
+  "label": "4629-medium",
+  "status": "applicable",
+  "paths": [
+    "xarray/core/merge.py"
+  ]
+}

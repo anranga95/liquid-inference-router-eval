@@ -1,0 +1,25 @@
+{
+  "task": "6992",
+  "label": "baseline",
+  "required": 957,
+  "passed": 945,
+  "solved": false,
+  "not_passed": [
+    "xarray/tests/test_dataarray.py::TestDataArray::test_reset_index",
+    "xarray/tests/test_dataset.py::TestDataset::test_reset_index",
+    "xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_dims",
+    "xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[foo-False-dropped0-converted0-renamed0]",
+    "xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[foo-True-dropped1-converted1-renamed1]",
+    "xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[x-False-dropped2-converted2-renamed2]",
+    "xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[x-True-dropped3-converted3-renamed3]",
+    "xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[arg4-False-dropped4-converted4-renamed4]",
+    "xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[arg5-True-dropped5-converted5-renamed5]",
+    "xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[arg6-False-dropped6-converted6-renamed6]",
+    "xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[arg7-True-dropped7-converted7-renamed7]",
+    "xarray/tests/test_groupby.py::test_groupby_drops_nans"
+  ],
+  "RESET_HEAD": "45c0a114e2b7b27b83c9618bc05b36afac82183c",
+  "TESTPATCH_APPLY": "ok",
+  "PYTEST_EXIT": "1",
+  "DOCKER_EXIT": "0"
+}

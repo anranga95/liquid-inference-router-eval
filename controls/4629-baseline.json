@@ -1,0 +1,14 @@
+{
+  "task": "4629",
+  "label": "baseline",
+  "required": 33,
+  "passed": 32,
+  "solved": false,
+  "not_passed": [
+    "xarray/tests/test_merge.py::TestMergeFunction::test_merge_attrs_override_copy"
+  ],
+  "RESET_HEAD": "a41edc7bf5302f2ea327943c0c48c532b12009bc",
+  "TESTPATCH_APPLY": "ok",
+  "PYTEST_EXIT": "1",
+  "DOCKER_EXIT": "0"
+}
