@@ -19,7 +19,8 @@ def usd(value):
 def options(values):
     return ''.join(f'<option>{escape(v)}</option>' for v in sorted(set(values)))
 fixed = sum(r["passed"] == "True" for r in children.values())
-repair_spend = sum(Decimal(by_id[k]["settled_usd"]) + Decimal(v["settled_usd"]) for k,v in children.items())
+repair_ids = set(children) | {r["request_id"] for r in children.values()}
+repair_spend = sum(Decimal(by_id[k]["settled_usd"]) for k in repair_ids)
 fix_cost = usd(repair_spend / fixed) if fixed else "undefined (0 fixes)"
 attempts = []
 for r in reversed(rows):
@@ -32,7 +33,12 @@ for r in reversed(rows):
     chain = "—"
     if parent or child:
         first, retry = (parent,r) if parent else (r,child)
-        chain = usd(Decimal(first["settled_usd"])+Decimal(retry["settled_usd"]))
+        total = Decimal(retry["settled_usd"])
+        ancestor = first
+        while ancestor:
+            total += Decimal(ancestor["settled_usd"])
+            ancestor = by_id.get(ancestor["parent_request"])
+        chain = usd(total)
         follow = ("Fixed" if retry["passed"]=="True" else "Unfixed")+" · "+(first if parent else retry)["candidate"]
     elif tag in reruns: follow = "Reran → "+reruns[tag]
     elif kind=="Rerun": follow = "From "+next(k for k,v in reruns.items() if v==tag)
