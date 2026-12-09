@@ -1,0 +1,9 @@
+candidate,task,route,served_model,passed,settled_usd,pr,greptile
+candidate-1,cache,balanced,kimi-k3.1-pro,True,0.001887291,1,approved
+candidate-2,latency,balanced,kimi-k3.1-pro,True,0.001611798,2,approved
+candidate-3,latency,cheapest,aplomb-1,False,3.927e-06,3,invalid Python finding
+candidate-4,latency,economy,glm-5.3-flash,False,0.000168228,,empty submission
+candidate-5,cache,premium,claude-fable-latest,True,0.04244696,4,approved
+candidate-6,cache,economy,glm-5.3-flash,False,0.000168085,,empty submission
+candidate-7,cache,cheapest,aplomb-1,False,3.192e-06,5,invalid Python finding
+candidate-8,latency,premium,claude-fable-latest,True,0.036818124,6,approved
