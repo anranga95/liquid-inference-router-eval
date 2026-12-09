@@ -1,7 +1,7 @@
 {
   "fixes": 0,
-  "attempts": 2,
-  "total_original_plus_repair_usd": "0.032770703",
+  "attempts": 3,
+  "total_original_plus_repair_usd": "0.040067893",
   "cost_per_successful_fix_usd": null,
   "attempt_records": [
     {
@@ -38,6 +38,24 @@
       "repair_greptile": 4,
       "repair_usd": "0.017023418",
       "total_usd": "0.031076053",
+      "cost_per_successful_fix_usd": null
+    },
+    {
+      "task": "astropy__astropy-14182",
+      "model": "kimi-k3.1-pro",
+      "original_request": "3176c3b55d68454182f54db7d42777b4",
+      "repair_request": "8cd422a1310b45d885d33ad1030ed37f",
+      "repair_prompt_hash": "cc0c693a89f72e5a435e8a3aa641ca99f14c8e9e85a0124ca83d2cb3a673156d",
+      "original_pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/26",
+      "repair_pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/28",
+      "original_passed": 9,
+      "repair_passed": 8,
+      "required": 10,
+      "grade_detail": "test_rst_with_header_rows still failed and test_write_normal regressed",
+      "original_greptile": 4,
+      "repair_greptile": 4,
+      "repair_usd": "0.004377642",
+      "total_usd": "0.007297190",
       "cost_per_successful_fix_usd": null
     }
   ]
