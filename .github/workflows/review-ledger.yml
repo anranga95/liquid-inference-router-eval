@@ -1,0 +1,33 @@
+name: Collect router reviews
+on:
+  workflow_dispatch:
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+  pull_request:
+    types: [edited, synchronize]
+jobs:
+  collect:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'review/') && github.event.pull_request.base.ref == 'main')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: router-review-ledger
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: results/december-pilot
+      - run: python3 scripts/collect_reviews.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Publish changed scores
+        run: |
+          if ! git diff --quiet -- results/requests.csv; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add results/requests.csv
+            git commit -m 'Refresh Greptile scores and findings'
+            git push
+          fi
