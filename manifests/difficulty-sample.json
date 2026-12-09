@@ -41,6 +41,39 @@
       "gold_tests_passed": 71,
       "required_tests": 72,
       "grader_note": "The upstream fix passed 71/72 here. The refraction test raised TypeError in IERS time interpolation. The balanced candidate also failed other required tests."
+    },
+    {
+      "study_band": "easy",
+      "dataset_effort": "<15 min fix",
+      "instance_id": "astropy__astropy-14995",
+      "base_commit": "b16c7d12ccbc7b2d20364b89fb44285bcbfede54",
+      "task": "In v5.3, NDDataRef mask propagation fails when one of the operand does not have a mask",
+      "status": "paired single-policy batch",
+      "issue": "https://github.com/astropy/astropy/issues/14978",
+      "reference_pr": "https://github.com/astropy/astropy/pull/14995",
+      "context_file": "astropy/nddata/mixins/ndarithmetic.py"
+    },
+    {
+      "study_band": "medium",
+      "dataset_effort": "15 min - 1 hour",
+      "instance_id": "astropy__astropy-14182",
+      "base_commit": "a5917978be39d13cd90b517e1de4e7a539ffaa48",
+      "task": "Please support header rows in RestructuredText output",
+      "status": "paired single-policy batch",
+      "issue": "https://github.com/astropy/astropy/issues/14181",
+      "reference_pr": "https://github.com/astropy/astropy/pull/14182",
+      "context_file": "astropy/io/ascii/rst.py"
+    },
+    {
+      "study_band": "hard",
+      "dataset_effort": "1-4 hours",
+      "instance_id": "astropy__astropy-13579",
+      "base_commit": "0df94ff7097961e92fd7812036a24b145bc13ca8",
+      "task": "Inconsistent behavior of `world_to_pixel` in `SlicedLowLevelWCS` ",
+      "status": "paired single-policy batch",
+      "issue": "https://github.com/astropy/astropy/issues/13488",
+      "reference_pr": "https://github.com/astropy/astropy/pull/13579",
+      "context_file": "astropy/wcs/wcsapi/wrappers/sliced_wcs.py"
     }
   ]
 }
