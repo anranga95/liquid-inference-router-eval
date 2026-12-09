@@ -1,0 +1,10 @@
+{
+  "command": "python3 -B -m unittest discover -s tests",
+  "tests_overlay": "See manifests/more-itertools-1308.json",
+  "platform": "linux/arm64",
+  "image": "python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d",
+  "base": {"run":933,"failures":["test_falsey_validator_is_honoured"],"errors":0},
+  "candidate-11": {"run":0,"reason":"empty submission"},
+  "candidate-12": {"commit":"35f8ceff3705e3ec0445f45205c9da5cf1c2eb7e","run":933,"failures":[],"errors":0},
+  "first_full_suite_environment": "Under x86 emulation, the base and candidate shared four unrelated thread creation failures. The native arm64 comparison above repeated the suite on both revisions."
+}
