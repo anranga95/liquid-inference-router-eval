@@ -1,0 +1,15 @@
+== [req-medium] heldout ==
+test_eq_above_maxsize (tests.test_issue1344_heldout.NumericRangeAboveMaxsizeTests.test_eq_above_maxsize) ... ok
+test_hash_above_maxsize (tests.test_issue1344_heldout.NumericRangeAboveMaxsizeTests.test_hash_above_maxsize) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+heldout_exit=0
+== [req-medium] existing test_more ==
+----------------------------------------------------------------------
+Ran 738 tests in 2.114s
+
+OK
+existing_exit=0

@@ -1,0 +1,20 @@
+[
+  {
+    "repair_id": "rep-low-1",
+    "parent_request_id": "req-low",
+    "parent_generation_id": "gen-1796843232-xPdtHygn5ptfJZcqRYun",
+    "status": "queued_not_run",
+    "trigger": "empty content: reasoning consumed max_tokens (finish_reason=length)",
+    "greptile_finding": null,
+    "proposal": "Same frozen prompt, same tier, new session; candidate change for a separate repair batch: higher max_tokens or a reasoning-effort hint. Cost accounted separately from first pass."
+  },
+  {
+    "repair_id": "rep-medium-1",
+    "parent_request_id": "req-medium",
+    "parent_generation_id": "gen-1796843438-Ezgo7TUgs263QrXUNM7u",
+    "status": "queued_not_run",
+    "trigger": "Greptile P2",
+    "greptile_finding": "https://github.com/anranga95/liquid-inference-router-eval/pull/12#discussion_r4862186161",
+    "proposal": "Optional: ask for regression tests only. Patch already passes held-out tests; this would measure the cost of adding tests, not correctness repair."
+  }
+]

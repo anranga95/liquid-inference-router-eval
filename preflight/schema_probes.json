@@ -1,0 +1,61 @@
+{
+  "bogus_tier": {
+    "plugin": {
+      "id": "auto-router",
+      "cost_tier": "zz_bogus",
+      "allowed_models": [
+        "zz-nonexistent-author/zz-nonexistent-model"
+      ],
+      "excluded_models": [
+        "*/*"
+      ]
+    },
+    "status": 400,
+    "body": "{\"error\":{\"message\":\"plugins.0.cost_tier: Invalid option: expected one of \\\"low\\\"|\\\"medium\\\"|\\\"high\\\"|\\\"xhigh\\\"|\\\"max\\\"\",\"code\":400},\"user_id\":\"<redacted>\"}"
+  },
+  "low_tier": {
+    "plugin": {
+      "id": "auto-router",
+      "cost_tier": "low",
+      "allowed_models": [
+        "zz-nonexistent-author/zz-nonexistent-model"
+      ],
+      "excluded_models": [
+        "*/*"
+      ]
+    },
+    "status": 404,
+    "body": "{\"error\":{\"message\":\"excluded_models removes every model from the router pool\",\"code\":404}}"
+  },
+  "medium_tier": {
+    "plugin": {
+      "id": "auto-router",
+      "cost_tier": "medium",
+      "allowed_models": [
+        "zz-nonexistent-author/zz-nonexistent-model"
+      ],
+      "excluded_models": [
+        "*/*"
+      ]
+    },
+    "status": 404,
+    "body": "{\"error\":{\"message\":\"excluded_models removes every model from the router pool\",\"code\":404}}"
+  },
+  "unknown_field": {
+    "plugin": {
+      "id": "auto-router",
+      "cost_tier": "low",
+      "zz_unknown_field": true,
+      "allowed_models": [
+        "zz-nonexistent-author/zz-nonexistent-model"
+      ],
+      "excluded_models": [
+        "*/*"
+      ]
+    },
+    "status": 404,
+    "body": "{\"error\":{\"message\":\"excluded_models removes every model from the router pool\",\"code\":404}}"
+  },
+  "key_usage_before": 0,
+  "key_usage_after": 0
+}
