@@ -1182,7 +1182,9 @@ class bucket:
         self._it = iter(iterable)
         self._key = key
         self._cache = defaultdict(deque)
-        self._validator = validator or (lambda x: True)
+        self._validator = (
+            validator if validator is not None else lambda x: True
+        )
 
     def __contains__(self, value):
         if not self._validator(value):
