@@ -1,35 +1,44 @@
-"""Render the private experiment ledger as a portable, offline HTML file."""
+"""Build the standalone, offline experiment log."""
 import csv
-import json
 from decimal import Decimal
 from html import escape
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1] / "results"
-rows = list(csv.DictReader((root / "requests.csv").open()))
-repairs = {r["parent_request"] for r in json.loads((root / "repair-queue.json").read_text())}
-money = sum(Decimal(r["settled_usd"]) for r in rows)
-solves = sum(r["passed"] == "True" for r in rows)
-parts = ['''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Liquid Inference · Experiment log</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#192c2b;font:15px/1.5 system-ui}main{max-width:1500px;margin:auto;padding:4vw}h1{font:normal clamp(32px,5vw,62px) Georgia;margin:0}h2{font:normal 25px Georgia;margin:32px 0 12px}p{max-width:850px}.scroll{overflow:auto;background:white;border:1px solid #ccd4cf}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #dae1dd}th{background:#203d3b;color:white;font-size:13px}td{font-variant-numeric:tabular-nums}small{display:block;color:#516766}a,summary{color:#175d59}summary{cursor:pointer}details{max-width:350px;overflow-wrap:anywhere}strong{white-space:nowrap}</style><main><h1>Liquid Inference experiment log</h1>''',
-f'<p><b>{len(rows)} requests</b> · {solves} solves · ${money:f} settled · {len(repairs)} queued repairs</p>',
-'<p>Each row is one billed attempt. A solve means the submission passed its task checks. Greptile confidence comes from the reviewed commit. Request time is client wall time.</p>']
-groups = {}
+repo = "anranga95/liquid-inference-router-eval"
+rows = [r for r in csv.DictReader((root / "requests.csv").open()) if r["repository"] == repo]
+by_id = {r["request_id"]: r for r in rows}
+children = {r["parent_request"]: r for r in rows if r.get("parent_request")}
+reruns = {"candidate-4":"candidate-9", "candidate-6":"candidate-10"}
+def usd(value):
+    return f"${Decimal(value):.9f}"
+def options(values):
+    return ''.join(f'<option>{escape(v)}</option>' for v in sorted(set(values)))
+page = ['''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Router experiment log</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f8f9f6;color:#20342f;font:14px/1.45 system-ui,sans-serif}main{max-width:1520px;margin:auto;padding:clamp(16px,3vw,48px)}header{border-bottom:2px solid #254d42;padding-bottom:18px}h1{font:normal clamp(32px,4vw,52px)/1.1 Georgia;margin:10px 0}header a,summary,a{color:#17634e}header a{font:13px monospace}p{margin:6px 0}nav{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin:16px 0}label{font-size:12px;font-weight:600}input,select,button{font:inherit;padding:7px 10px;border:1px solid #b6c5bd;border-radius:5px;background:white;color:inherit;display:block}input{min-width:210px}output{margin-left:auto}.frame{overflow:auto;max-height:68vh;background:white;border:1px solid #bdcbc3;border-radius:6px}table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}td,th{white-space:nowrap;text-align:left;padding:7px 11px;border-bottom:1px solid #e0e5df}th{position:sticky;top:0;background:#254b40;color:white;font-size:12px;z-index:1}tr:nth-child(even){background:#f5f7f4}small{font-size:11px;color:#52655b}summary,button{cursor:pointer}.good{color:#176444}.bad{color:#953c24}.note{color:#52655b;font-size:12px;margin-top:10px}details p{white-space:normal;max-width:320px;overflow-wrap:anywhere}#empty{padding:16px}</style>
+<main><header><a href="https://github.com/anranga95/liquid-inference-router-eval">anranga95 / liquid-inference-router-eval</a><h1>Router experiment log</h1>''',
+f'<p>{len(rows)} requests · {sum(r["passed"]=="True" for r in rows)} passing submissions · {usd(sum(Decimal(r["settled_usd"]) for r in rows))} settled</p></header>',
+'<nav><label>Search<input id="query" type="search" placeholder="Task, model or request ID"></label><label>Policy<select id="policy"><option value="">All policies</option>'+options(r["route"] for r in rows)+'</select></label><label>Tests<select id="tests"><option value="">All results</option><option>Passed</option><option>Failed</option><option>No code</option></select></label><label>Attempt<select id="kind"><option value="">All attempts</option><option>Original</option><option>Rerun</option><option>Repair</option></select></label><button id="clear">Reset</button><output id="count" aria-live="polite"></output></nav>',
+'<div class="frame" tabindex="0" aria-label="Scrollable experiment records"><table><thead><tr>'+''.join(f'<th>{s}</th>' for s in ['Attempt / receipt','Task','LI policy','Served model','Tests','Greptile','Cost (USD)','Time','Follow-up','Original + repair'])+'</tr></thead><tbody>']
 for r in reversed(rows):
-    groups.setdefault(r['repository'], []).append(r)
-for repo, group in groups.items():
-    parts.append(f'<h2>{escape(repo)}</h2><div class="scroll"><table><thead><tr>'+''.join(f'<th>{h}</th>' for h in ['Task / receipt','LI policy / served model','Settled USD','Time','Output tokens / limit','Tests','Greptile','Follow-up / correction'])+'</tr></thead><tbody>')
-    for r in group:
-        n=r['candidate']; task=r['task']; passed=r['passed']=='True'
-        follow={'candidate-4':'Reran at 8,192 tokens → candidate-9','candidate-6':'Reran at 8,192 tokens → candidate-10','candidate-9':'Rerun of candidate-4','candidate-10':'Rerun of candidate-6'}.get(n,'None recorded')
-        if r['request_id'] in repairs: follow='Repair queued · no corrected submission recorded'
-        review=(f'<a href="{escape(r["pr"])}">{escape(r["confidence_out_of_5"])}/5</a>' if r['confidence_out_of_5'] else escape(r['review_status']))
-        if r['findings']:review+=f'<small><a href="{escape(r["findings"].split()[0])}">Review finding</a></small>'
-        tests=('Passed' if passed else 'Failed') if r['test_exit'] else 'No code to test'
-        if n=='candidate-12': tests+=' · 10 focused, 933 full suite'
-        receipt=''.join(f'<small>{label} · {escape(r[k] or "unreported")}</small>' for label,k in [('Request','request_id'),('LI job','job_id'),('Base','base_commit'),('Reviewed commit','reviewed_commit'),('Routing fallback','routing_fallback')])
-        cells=[f'{escape(task)}<details><summary>{escape(n)}</summary>{receipt}</details>',f'{escape(r["route"])}<small>{escape(r["model"])}</small>',f'<strong>${Decimal(r["settled_usd"]):.9f}</strong><small>${Decimal(r["buyer_cap_usd"]):.2f} cap</small>',f'{float(r["client_seconds"]):.2f} s',f'{r["output_tokens"]} / {r["output_limit"]}<small>{escape(r["finish"])}</small>',tests,review,follow]
-        parts.append('<tr>'+''.join(f'<td>{v}</td>' for v in cells)+'</tr>')
-    parts.append('</tbody></table></div>')
-parts.append('</main></html>')
-(root/'experiment-log.html').write_text('\n'.join(parts))
+    parent = by_id.get(r.get("parent_request"))
+    child = children.get(r["request_id"])
+    tag = r["candidate"]
+    kind = "Repair" if parent else "Rerun" if tag in reruns.values() else "Original"
+    result = "Passed" if r["passed"] == "True" else "Failed" if r["test_exit"] else "No code"
+    follow = "—"
+    chain = "—"
+    if parent or child:
+        first, retry = (parent,r) if parent else (r,child)
+        chain = usd(Decimal(first["settled_usd"])+Decimal(retry["settled_usd"]))
+        follow = ("Fixed" if retry["passed"]=="True" else "Unfixed")+" · "+(first if parent else retry)["candidate"]
+    elif tag in reruns: follow = "Reran → "+reruns[tag]
+    elif kind=="Rerun": follow = "From "+next(k for k,v in reruns.items() if v==tag)
+    score = escape(r["confidence_out_of_5"]+"/5" if r["confidence_out_of_5"] else r["review_status"])
+    if r["pr"]: score=f'<a href="{escape(r["pr"])}">{score}</a>'
+    receipt = ''.join(f'<p><b>{k}</b> {escape(v)}</p>' for k,v in [('Request',r['request_id']),('LI job',r['job_id']),('Cap',r['buyer_cap_usd']+' USD'),('Output tokens',r['output_tokens']+' / '+r['output_limit']),('Finish',r['finish']),('Reviewed commit',r['reviewed_commit'] or '—')])
+    cells=[f'<details><summary>{tag}</summary>{receipt}</details>',r['task'],r['route'],r['model'],f'<b class="{"good" if result=="Passed" else "bad"}">{result}</b>',score,usd(r['settled_usd']),f'{float(r["client_seconds"]):.2f} s',follow,chain]
+    page.append(f'<tr data-policy="{escape(r["route"])}" data-tests="{result}" data-kind="{kind}">'+''.join('<td>'+c+'</td>' for c in cells)+'</tr>')
+page.append('''</tbody></table><p id="empty" hidden>No matching requests.</p></div><p class="note">Newest requests first. Open an attempt for its receipt. Original + repair shows total spend on that pair, including unsuccessful retries.</p></main>
+<script>const get=id=>document.getElementById(id),rows=[...document.querySelectorAll('tbody tr')];function filter(){let n=0;for(const row of rows){row.hidden=!row.textContent.toLowerCase().includes(get('query').value.toLowerCase().trim())||['policy','tests','kind'].some(k=>get(k).value&&row.dataset[k]!==get(k).value);if(!row.hidden)n++}get('count').textContent=n+' of '+rows.length+' requests';get('empty').hidden=n!==0}document.querySelector('nav').oninput=filter;get('clear').onclick=()=>{document.querySelectorAll('input,select').forEach(x=>x.value='');filter()};filter()</script></html>''')
+(root/"experiment-log.html").write_text('\n'.join(page))
