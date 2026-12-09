@@ -38,7 +38,7 @@ Architect used one 8,192-token request with a $0.10 cap per task. [Frozen prompt
 |---|---|---|---|---|---|
 | [xarray 4629](https://github.com/pydata/xarray/issues/4627) | Easy | Kimi K3.1 Pro · 33/33 · $0.008631817 · 6.65 s | [5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/36) | Claimed. Running openrouter/auto-code medium (one first attempt). | Pending |
 | [xarray 3151](https://github.com/pydata/xarray/issues/3150) | Medium | Kimi K3.1 Pro · 67/67 · $0.013242116 · 7.79 s | [5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/35) | Claimed. Running openrouter/auto-code medium (one first attempt). | Pending |
-| [xarray 6992](https://github.com/pydata/xarray/issues/6946) | Hard | Kimi K3.1 Pro · 945/957 · $0.011382542 · 9.05 s | [5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/37) | Claimed. Running openrouter/auto-code medium (one first attempt). | Pending |
+| [xarray 6992](https://github.com/pydata/xarray/issues/6946) | Hard | Kimi K3.1 Pro · 945/957 · $0.011382542 · 9.05 s. Kimi repair with pytest output: 945/957, 0 of 12 failures fixed, 0 new failures. $0.017359384 in 7.65 s, $0.028741926 combined. | [5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/37), [repair 5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/38) | Claimed. Running openrouter/auto-code medium (one first attempt). | Pending |
 
 ## Pilot fixtures
 
