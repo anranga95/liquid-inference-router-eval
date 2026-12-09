@@ -12,6 +12,7 @@ root = Path("results")
 repo = gh("repo", "view", "--json", "nameWithOwner")["nameWithOwner"]
 with (root / "receipts.csv").open() as source:
     rows = list(csv.DictReader(source))
+repair_queue = []
 for row in rows:
     branch = row["review_branch"]
     row.update(pr="", reviewed_commit="", confidence_out_of_5="", findings="", review_status="empty submission")
@@ -38,10 +39,19 @@ for row in rows:
     if not matching:
         continue
     comments = gh("api", "--paginate", "--slurp", endpoint + "/comments")
-    findings = [c["html_url"] for page in comments for c in page if c["user"]["login"] == "greptile-apps[bot]" and c["original_commit_id"] == sha]
+    inline = [c for page in comments for c in page if c["user"]["login"] == "greptile-apps[bot]" and c["original_commit_id"] == sha]
+    findings = [c["html_url"] for c in inline]
+    if inline:
+        repair_queue.append(dict(parent_request=row["request_id"], model=row["model"],
+                                 route=row["route"], task=row["task"], candidate_sha=sha,
+                                 review_branch=branch, pr=pr["url"],
+                                 findings=[dict(url=c["html_url"], path=c["path"],
+                                                comment=c["body"].split("<details>")[0].strip()) for c in inline]))
     row.update(reviewed_commit=sha, confidence_out_of_5=score[1],
                findings=" ".join(findings), review_status=matching[-1]["state"])
 with (root / "requests.csv").open("w", newline="") as target:
     writer = csv.DictWriter(target, fieldnames=rows[0])
     writer.writeheader()
     writer.writerows(rows)
+
+(root / "repair-queue.json").write_text(json.dumps(repair_queue, indent=2) + "\n")

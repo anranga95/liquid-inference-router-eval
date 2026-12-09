@@ -1,0 +1,34 @@
+[
+  {
+    "parent_request": "b177c25cc87b4d5aa1e70b0f15586545",
+    "model": "aplomb-1",
+    "route": "cheapest",
+    "task": "latency",
+    "candidate_sha": "5d3fd8ef8dc90370f611c2fc5be1f72791b4721f",
+    "review_branch": "review/candidate-3",
+    "pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/3",
+    "findings": [
+      {
+        "url": "https://github.com/anranga95/liquid-inference-router-eval/pull/3#discussion_r4861482143",
+        "path": "tasks/latency.py",
+        "comment": "<a href=\"\"><img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\"></a> **Module cannot be imported**\n\n`No (55%)` is invalid Python, so importing `tasks.latency` raises `SyntaxError`. It also replaces the required `fastest_offer` function. For example, `fastest_offer([], 0)` should return `None`, but callers cannot import the module. Restore the function and implement the documented selection rules."
+      }
+    ]
+  },
+  {
+    "parent_request": "f20fd3eec4644093a6935bd11d29560d",
+    "model": "aplomb-1",
+    "route": "cheapest",
+    "task": "cache",
+    "candidate_sha": "5e7543cfb91332ad53872199f08bc60e69880cd2",
+    "review_branch": "review/candidate-7",
+    "pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/5",
+    "findings": [
+      {
+        "url": "https://github.com/anranga95/liquid-inference-router-eval/pull/5#discussion_r4861486754",
+        "path": "tasks/cache.py",
+        "comment": "<a href=\"\"><img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\"></a> **Cache module cannot load**\n\n`tasks/cache.py` now contains only `No (64%)`, which is invalid Python because `%` has no right operand. Importing the module raises `SyntaxError`, so callers cannot use `cache_charges`. For example, `cache_charges([('tenant', 'req', 'read', 2)], 3, 5)` should return `{'tenant': 6}`. Replace this line with the function implementation required by the original specification."
+      }
+    ]
+  }
+]
