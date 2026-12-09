@@ -14,7 +14,7 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: write
-      pull-requests: read
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,10 +24,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - name: Publish changed scores
         run: |
-          if ! git diff --quiet -- results/requests.csv; then
+          if ! git diff --quiet -- results/requests.csv results/repair-queue.json; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add results/requests.csv
+            git add results/requests.csv results/repair-queue.json
             git commit -m 'Refresh Greptile scores and findings'
             git push
           fi
+      - name: Archive scored candidate PRs
+        run: python3 scripts/archive_reviews.py
+        env:
+          GH_TOKEN: ${{ github.token }}
