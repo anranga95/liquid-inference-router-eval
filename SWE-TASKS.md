@@ -36,9 +36,9 @@ Architect used one 8,192-token request with a $0.10 cap per task. [Frozen prompt
 
 | SWE-bench task | Difficulty | Architect balanced | Greptile | OpenRouter Auto Code medium | Greptile |
 |---|---|---|---|---|---|
-| [xarray 4629](https://github.com/pydata/xarray/issues/4627) | Easy | Running | Pending | Available for Claude | — |
-| [xarray 3151](https://github.com/pydata/xarray/issues/3150) | Medium | Running | Pending | Available for Claude | — |
-| [xarray 6992](https://github.com/pydata/xarray/issues/6946) | Hard | Running | Pending | Available for Claude | — |
+| [xarray 4629](https://github.com/pydata/xarray/issues/4627) | Easy | Kimi K3.1 Pro · 33/33 · $0.008631817 · 6.65 s | [5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/36) | Available for Claude | — |
+| [xarray 3151](https://github.com/pydata/xarray/issues/3150) | Medium | Kimi K3.1 Pro · 67/67 · $0.013242116 · 7.79 s | [5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/35) | Available for Claude | — |
+| [xarray 6992](https://github.com/pydata/xarray/issues/6946) | Hard | Kimi K3.1 Pro · 945/957 · $0.011382542 · 9.05 s | [5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/37) | Available for Claude | — |
 
 ## Pilot fixtures
 
