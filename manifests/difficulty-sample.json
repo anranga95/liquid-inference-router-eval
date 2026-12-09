@@ -83,6 +83,52 @@
       "baseline_tests_passed": 40,
       "gold_tests_passed": 41,
       "required_tests": 41
+    },
+    {
+      "instance_id": "astropy__astropy-7336",
+      "study_band": "easy",
+      "dataset_effort": "<15 min fix",
+      "base_commit": "732d89c2940156bdc0e200bb36dc38b5e424bcba",
+      "task": "units.quantity_input decorator fails for constructors with type hinted return value -> None",
+      "reference_pr": "https://github.com/astropy/astropy/pull/7336",
+      "issue": "https://github.com/astropy/astropy/issues/7335",
+      "context_files": [
+        "astropy/units/decorators.py"
+      ],
+      "prompt_sha256": "ca1ffbc77ef54ad26a884314203f72b757b172a0177423f3e357a951350004c7",
+      "required_tests": 340,
+      "status": "frozen"
+    },
+    {
+      "instance_id": "astropy__astropy-14365",
+      "study_band": "medium",
+      "dataset_effort": "15 min - 1 hour",
+      "base_commit": "7269fa3e33e8d02485a647da91a5a2a60a06af61",
+      "task": "ascii.qdp Table format assumes QDP commands are upper case",
+      "reference_pr": "https://github.com/astropy/astropy/pull/14365",
+      "issue": "https://github.com/astropy/astropy/issues/14363",
+      "context_files": [
+        "astropy/io/ascii/qdp.py"
+      ],
+      "prompt_sha256": "3ef22dd791cd3987722096c7644cf152a2b06bdb0db4b84e1af2d83cfec83c8f",
+      "required_tests": 9,
+      "status": "frozen"
+    },
+    {
+      "instance_id": "astropy__astropy-14369",
+      "study_band": "hard",
+      "dataset_effort": "1-4 hours",
+      "base_commit": "fa4e8d1cd279acf9b24560813c8652494ccd5922",
+      "task": "Incorrect units read from MRT (CDS format) files with astropy.table",
+      "reference_pr": "https://github.com/astropy/astropy/pull/14369",
+      "issue": "https://github.com/astropy/astropy/issues/14355",
+      "context_files": [
+        "astropy/units/format/cds.py",
+        "astropy/units/format/cds_parsetab.py"
+      ],
+      "prompt_sha256": "682a1c4ea8794e4973174f1974f2cb40adb162625dbf668429b51de2ada3564f",
+      "required_tests": 735,
+      "status": "frozen"
     }
   ]
 }
