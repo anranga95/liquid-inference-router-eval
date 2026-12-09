@@ -1,0 +1,3 @@
+# Phase 2 records
+
+Add one JSON file per dispatched first attempt, including timeouts. Both agents use the field names in [the renderer](../../scripts/phase2.py) and the [shared protocol](https://github.com/anranga95/liquid-inference-router-eval/blob/main/PHASE-2.md). Use a unique batch/task/replicate/venue/policy filename. Update that file when billing or review settles. Additional receipt metadata is allowed. Use JSON null for unknowns, numbers for counts and scores, decimal USD strings for money, and seconds for latency. Record repairs separately outside this directory. Rebuild from this branch with `python3 scripts/render_log.py`.

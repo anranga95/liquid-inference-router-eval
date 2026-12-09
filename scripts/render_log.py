@@ -1,5 +1,6 @@
 """Build the standalone, offline experiment log."""
 from string import Template
+from phase2 import render as render_research
 from scoreboard import headline, render_scoreboard
 import csv
 import json
@@ -69,5 +70,7 @@ page = Template((assets / "page.html").read_text()).substitute(
     log_summary=f"{len(rows)} requests · {sum(r['passed']=='True' for r in rows)} passing submissions · {usd(sum(Decimal(r['settled_usd']) for r in rows if r['settled_usd']))} settled",
     repair_summary=f"Repairs: {fixed}/{len(children)} fixed · {usd(repair_spend)} including originals · cost per fix: {fix_cost}",
 )
-for output in (root / "experiment-log.html", root.parent / "docs/index.html"):
+for output in (root / "experiment-log.html", root.parent / "docs/archive.html"):
     output.write_text(page)
+
+(root.parent / "docs/index.html").write_text(render_research(root, assets))
