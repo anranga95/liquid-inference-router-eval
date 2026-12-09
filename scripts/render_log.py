@@ -14,6 +14,7 @@ tasks = {t["instance_id"]:t for t in json.loads((root.parent/"manifests/difficul
 by_id = {r["request_id"]: r for r in rows}
 children = {r["parent_request"]: r for r in rows if r.get("parent_request")}
 reruns = {"candidate-4":"candidate-9", "candidate-6":"candidate-10"}
+reruns.update({by_id[r["rerun_of"]]["candidate"]: r["candidate"] for r in rows if r.get("rerun_of")})
 def usd(value):
     return f"${Decimal(value):.9f}" if value != '' else 'Unsettled'
 def options(values):

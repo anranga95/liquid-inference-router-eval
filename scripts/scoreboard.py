@@ -20,7 +20,7 @@ def load_cohort(root):
         for path in files:
             with path.open() as stream:
                 for row in csv.DictReader(stream):
-                    if row["route"] not in policies or row.get("parent_request"):
+                    if row["route"] not in policies or row.get("parent_request") or row.get("rerun_of"):
                         continue
                     if int(row["output_limit"]) != 8192 or Decimal(row["buyer_cap_usd"]) != Decimal("0.10"):
                         continue
