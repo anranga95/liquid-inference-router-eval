@@ -1,0 +1,37 @@
+RESET_HEAD=a5917978be39d13cd90b517e1de4e7a539ffaa48
+TESTPATCH_APPLY=ok
+<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject
+Internet access disabled
+[31mF[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                                               [100%][0m
+=================================== FAILURES ===================================
+[31m[1m__________________________ test_rst_with_header_rows ___________________________[0m
+[1m[31mastropy/io/ascii/tests/test_rst.py[0m:206: in test_rst_with_header_rows
+    tbl = QTable.read(lines, format="ascii.rst", header_rows=["name", "unit", "dtype"])
+[1m[31mastropy/table/connect.py[0m:62: in __call__
+    out = self.registry.read(cls, *args, **kwargs)
+[1m[31mastropy/io/registry/core.py[0m:219: in read
+    data = reader(*args, **kwargs)
+[1m[31mastropy/io/ascii/connect.py[0m:19: in io_read
+    return read(filename, **kwargs)
+[1m[31mastropy/io/ascii/ui.py[0m:425: in read
+    reader = get_reader(**new_kwargs)
+[1m[31mastropy/io/ascii/ui.py[0m:183: in get_reader
+    reader = core._get_reader(Reader, Inputter=Inputter, Outputter=Outputter, **kwargs)
+[1m[31mastropy/io/ascii/core.py[0m:1692: in _get_reader
+    reader = Reader(**reader_kwargs)
+[1m[31mE   TypeError: __init__() got an unexpected keyword argument 'header_rows'[0m
+==================================== PASSES ====================================
+[36m[1m=========================== short test summary info ============================[0m
+[32mPASSED[0m astropy/io/ascii/tests/test_rst.py::[1mtest_read_normal[0m
+[32mPASSED[0m astropy/io/ascii/tests/test_rst.py::[1mtest_read_normal_names[0m
+[32mPASSED[0m astropy/io/ascii/tests/test_rst.py::[1mtest_read_normal_names_include[0m
+[32mPASSED[0m astropy/io/ascii/tests/test_rst.py::[1mtest_read_normal_exclude[0m
+[32mPASSED[0m astropy/io/ascii/tests/test_rst.py::[1mtest_read_unbounded_right_column[0m
+[32mPASSED[0m astropy/io/ascii/tests/test_rst.py::[1mtest_read_unbounded_right_column_header[0m
+[32mPASSED[0m astropy/io/ascii/tests/test_rst.py::[1mtest_read_right_indented_table[0m
+[32mPASSED[0m astropy/io/ascii/tests/test_rst.py::[1mtest_trailing_spaces_in_row_definition[0m
+[32mPASSED[0m astropy/io/ascii/tests/test_rst.py::[1mtest_write_normal[0m
+[31mFAILED[0m astropy/io/ascii/tests/test_rst.py::[1mtest_rst_with_header_rows[0m - TypeError: __init__() got an unexpected keyword argument 'header_rows'
+[31m[31m[1m1 failed[0m, [32m9 passed[0m[31m in 0.04s[0m[0m
+PYTEST_EXIT=1
+DOCKER_EXIT=0

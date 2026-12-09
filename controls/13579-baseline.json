@@ -1,0 +1,14 @@
+{
+  "task": "13579",
+  "label": "baseline",
+  "required": 41,
+  "passed": 40,
+  "solved": false,
+  "not_passed": [
+    "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_coupled_world_slicing"
+  ],
+  "RESET_HEAD": "0df94ff7097961e92fd7812036a24b145bc13ca8",
+  "TESTPATCH_APPLY": "ok",
+  "PYTEST_EXIT": "1",
+  "DOCKER_EXIT": "0"
+}

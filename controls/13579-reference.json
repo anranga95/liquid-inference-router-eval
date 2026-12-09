@@ -1,0 +1,13 @@
+{
+  "task": "13579",
+  "label": "reference",
+  "required": 41,
+  "passed": 41,
+  "solved": true,
+  "not_passed": [],
+  "RESET_HEAD": "0df94ff7097961e92fd7812036a24b145bc13ca8",
+  "CANDIDATE_APPLY": "ok",
+  "TESTPATCH_APPLY": "ok",
+  "PYTEST_EXIT": "0",
+  "DOCKER_EXIT": "0"
+}

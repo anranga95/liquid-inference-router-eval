@@ -1,0 +1,14 @@
+{
+  "task": "14995",
+  "label": "baseline",
+  "required": 180,
+  "passed": 179,
+  "solved": false,
+  "not_passed": [
+    "astropy/nddata/mixins/tests/test_ndarithmetic.py::test_nddata_bitmask_arithmetic"
+  ],
+  "RESET_HEAD": "b16c7d12ccbc7b2d20364b89fb44285bcbfede54",
+  "TESTPATCH_APPLY": "ok",
+  "PYTEST_EXIT": "1",
+  "DOCKER_EXIT": "0"
+}
