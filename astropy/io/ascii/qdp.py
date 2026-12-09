@@ -60,7 +60,7 @@ def _line_type(line, delimiter=None):
     ValueError: Unrecognized QDP line...
     """
     _decimal_re = r"[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?"
-    _command_re = r"READ [TS]ERR(\s+[0-9]+)+"
+    _command_re = r"(?i:READ) [TS]ERR(\s+[0-9]+)+"
 
     sep = delimiter
     if delimiter is None:
@@ -80,7 +80,7 @@ def _line_type(line, delimiter=None):
         if val is None:
             continue
         if type_ == "data":
-            return f"data,{len(val.split(sep=delimiter))}"
+            return f"data,{len(re.split(sep, val))}"
         else:
             return type_
 
@@ -295,7 +295,7 @@ def _get_tables_from_qdp_file(qdp_file, input_colnames=None, delimiter=None):
                 for cline in command_lines.strip().split("\n"):
                     command = cline.strip().split()
                     # This should never happen, but just in case.
-                    if len(command) < 3:
+                    if len(command) < 3 or command[0].lower() != "read":
                         continue
                     err_specs[command[1].lower()] = [int(c) for c in command[2:]]
             if colnames is None:
