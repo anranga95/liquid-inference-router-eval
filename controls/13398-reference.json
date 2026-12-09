@@ -1,0 +1,15 @@
+{
+  "task": "13398",
+  "label": "reference",
+  "required": 72,
+  "passed": 71,
+  "solved": false,
+  "not_passed": [
+    "astropy/coordinates/tests/test_intermediate_transformations.py::test_itrs_topo_to_altaz_with_refraction"
+  ],
+  "RESET_HEAD": "6500928dc0e57be8f06d1162eacc3ba5e2eff692",
+  "CANDIDATE_APPLY": "ok",
+  "TESTPATCH_APPLY": "ok",
+  "PYTEST_EXIT": "1",
+  "DOCKER_EXIT": "0"
+}

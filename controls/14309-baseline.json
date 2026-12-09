@@ -1,0 +1,14 @@
+{
+  "task": "14309",
+  "label": "baseline",
+  "required": 142,
+  "passed": 141,
+  "solved": false,
+  "not_passed": [
+    "astropy/io/fits/tests/test_connect.py::test_is_fits_gh_14305"
+  ],
+  "RESET_HEAD": "cdb66059a2feb44ee49021874605ba90801f9986",
+  "TESTPATCH_APPLY": "ok",
+  "PYTEST_EXIT": "1",
+  "DOCKER_EXIT": "0"
+}

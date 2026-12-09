@@ -1,0 +1,9 @@
+{
+  "task": "14309",
+  "label": "14309-low",
+  "status": "apply_failed",
+  "paths": [
+    "astropy/io/fits/connect.py"
+  ],
+  "git_apply_stderr": "error: patch failed: astropy/io/fits/connect.py:68\nerror: astropy/io/fits/connect.py: patch does not apply\n"
+}

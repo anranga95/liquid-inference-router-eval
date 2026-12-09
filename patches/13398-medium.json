@@ -1,0 +1,9 @@
+{
+  "task": "13398",
+  "label": "13398-medium",
+  "status": "applicable",
+  "paths": [
+    "astropy/coordinates/builtin_frames/__init__.py",
+    "astropy/coordinates/builtin_frames/itrs_observed_transforms.py"
+  ]
+}

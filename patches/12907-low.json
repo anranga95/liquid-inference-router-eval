@@ -1,0 +1,8 @@
+{
+  "task": "12907",
+  "label": "12907-low",
+  "status": "applicable",
+  "paths": [
+    "astropy/modeling/separable.py"
+  ]
+}

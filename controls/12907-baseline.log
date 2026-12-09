@@ -1,0 +1,48 @@
+RESET_HEAD=d16bfe05a744909de4b27f5875fe0d4ed41ce607
+TESTPATCH_APPLY=ok
+<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject
+Internet access disabled
+FF.............                                                          [100%]
+=================================== FAILURES ===================================
+___________________ test_separable[compound_model6-result6] ____________________
+astropy/modeling/tests/test_separable.py:151: in test_separable
+    assert_allclose(is_separable(compound_model), result[0])
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=0
+E   
+E   Mismatched elements: 2 / 4 (50%)
+E    x: array([False, False, False, False])
+E    y: array([False, False,  True,  True])
+___________________ test_separable[compound_model9-result9] ____________________
+astropy/modeling/tests/test_separable.py:151: in test_separable
+    assert_allclose(is_separable(compound_model), result[0])
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=0
+E   
+E   Mismatched elements: 2 / 5 (40%)
+E    x: array([False, False,  True, False, False])
+E    y: array([False, False,  True,  True,  True])
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED astropy/modeling/tests/test_separable.py::test_coord_matrix
+PASSED astropy/modeling/tests/test_separable.py::test_cdot
+PASSED astropy/modeling/tests/test_separable.py::test_cstack
+PASSED astropy/modeling/tests/test_separable.py::test_arith_oper
+PASSED astropy/modeling/tests/test_separable.py::test_separable[compound_model0-result0]
+PASSED astropy/modeling/tests/test_separable.py::test_separable[compound_model1-result1]
+PASSED astropy/modeling/tests/test_separable.py::test_separable[compound_model2-result2]
+PASSED astropy/modeling/tests/test_separable.py::test_separable[compound_model3-result3]
+PASSED astropy/modeling/tests/test_separable.py::test_separable[compound_model4-result4]
+PASSED astropy/modeling/tests/test_separable.py::test_separable[compound_model5-result5]
+PASSED astropy/modeling/tests/test_separable.py::test_separable[compound_model7-result7]
+PASSED astropy/modeling/tests/test_separable.py::test_separable[compound_model8-result8]
+PASSED astropy/modeling/tests/test_separable.py::test_custom_model_separable
+FAILED astropy/modeling/tests/test_separable.py::test_separable[compound_model6-result6]
+FAILED astropy/modeling/tests/test_separable.py::test_separable[compound_model9-result9]
+2 failed, 13 passed in 0.21s
+PYTEST_EXIT=1
+DOCKER_EXIT=0

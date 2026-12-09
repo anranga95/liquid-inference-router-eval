@@ -1,0 +1,6 @@
+RESET_HEAD=cdb66059a2feb44ee49021874605ba90801f9986
+patching file astropy/io/fits/connect.py
+Hunk #1 FAILED at 68.
+1 out of 1 hunk FAILED -- saving rejects to file astropy/io/fits/connect.py.rej
+CANDIDATE_APPLY=failed
+DOCKER_EXIT=3

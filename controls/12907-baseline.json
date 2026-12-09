@@ -1,0 +1,15 @@
+{
+  "task": "12907",
+  "label": "baseline",
+  "required": 15,
+  "passed": 13,
+  "solved": false,
+  "not_passed": [
+    "astropy/modeling/tests/test_separable.py::test_separable[compound_model6-result6]",
+    "astropy/modeling/tests/test_separable.py::test_separable[compound_model9-result9]"
+  ],
+  "RESET_HEAD": "d16bfe05a744909de4b27f5875fe0d4ed41ce607",
+  "TESTPATCH_APPLY": "ok",
+  "PYTEST_EXIT": "1",
+  "DOCKER_EXIT": "0"
+}

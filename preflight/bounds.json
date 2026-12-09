@@ -1,0 +1,29 @@
+{
+  "14309": {
+    "prompt_bytes": 5716,
+    "input_token_bound": 7216,
+    "max_price_prompt_per_M": 2.0,
+    "max_price_completion_per_M": 8.5,
+    "worst_case_usd": 0.084064,
+    "in_box_models": 354,
+    "cache_write_violators_excluded": []
+  },
+  "12907": {
+    "prompt_bytes": 11228,
+    "input_token_bound": 12728,
+    "max_price_prompt_per_M": 2.0,
+    "max_price_completion_per_M": 8.5,
+    "worst_case_usd": 0.095088,
+    "in_box_models": 354,
+    "cache_write_violators_excluded": []
+  },
+  "13398": {
+    "prompt_bytes": 24804,
+    "input_token_bound": 26304,
+    "max_price_prompt_per_M": 1.1,
+    "max_price_completion_per_M": 8.5,
+    "worst_case_usd": 0.098566,
+    "in_box_models": 313,
+    "cache_write_violators_excluded": []
+  }
+}

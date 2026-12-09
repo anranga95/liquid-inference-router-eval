@@ -1,0 +1,495 @@
+{
+  "response_sans_reasoning": {
+    "id": "gen-1796846109-KhDIhSWtKOSx4oAVKBTj",
+    "object": "chat.completion",
+    "created": 1796846110,
+    "model": "moonshotai/kimi-k3.1-pro",
+    "provider": "Wafer",
+    "system_fingerprint": null,
+    "service_tier": null,
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "```diff\ndiff --git a/astropy/modeling/separable.py b/astropy/modeling/separable.py\n--- a/astropy/modeling/separable.py\n+++ b/astropy/modeling/separable.py\n@@ -246,7 +246,7 @@ def _cstack(left, right):\n         cright = _coord_matrix(right, 'right', noutp)\n     else:\n         cright = np.zeros((noutp, right.shape[1]))\n-        cright[-right.shape[0]:, -right.shape[1]:] = 1\n+        cright[-right.shape[0]:, -right.shape[1]:] = right\n \n     return np.hstack([cleft, cright])\n```",
+          "refusal": null,
+          "model": "moonshotai/kimi-k3.1-pro"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 2852,
+      "completion_tokens": 694,
+      "total_tokens": 3546,
+      "cost": 0.006338284,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 64,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.006338284,
+        "upstream_inference_prompt_cost": 0.000716884,
+        "upstream_inference_completions_cost": 0.0056214
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 528,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "openrouter_metadata": {
+      "requested": "openrouter/auto",
+      "strategy": "auto",
+      "region": "CMH",
+      "summary": "strategy=auto, available=5, selected=Wafer",
+      "attempt": 1,
+      "is_byok": false,
+      "endpoints": {
+        "total": 5,
+        "available": [
+          {
+            "provider": "Wafer",
+            "model": "moonshotai/kimi-k3.1-pro-20261023",
+            "selected": true
+          },
+          {
+            "provider": "Pareto Inference",
+            "model": "moonshotai/kimi-k3.1-pro-20261023",
+            "selected": false
+          },
+          {
+            "provider": "Relace",
+            "model": "moonshotai/kimi-k3.1-pro-20261023",
+            "selected": false
+          },
+          {
+            "provider": "Nex AGI",
+            "model": "moonshotai/kimi-k3.1-pro-20261023",
+            "selected": false
+          },
+          {
+            "provider": "Fireworks",
+            "model": "moonshotai/kimi-k3.1-pro-20261023",
+            "selected": false
+          }
+        ]
+      },
+      "generation_time": 6517,
+      "pipeline": [
+        {
+          "type": "plugin",
+          "name": "jev-router",
+          "summary": "Selected a model and effort with the decision policy",
+          "data": {
+            "version": "default",
+            "answers": {
+              "task": {
+                "type": "choice",
+                "choice": "code:debugging",
+                "confidence": 0.95,
+                "probabilities": {
+                  "code:general_impl": 0.05,
+                  "code:debugging": 0.95,
+                  "code:review_security": 0,
+                  "code:sql_database": 0,
+                  "code:frontend_ui": 0,
+                  "code:devops_config": 0,
+                  "code:shell_execution": 0,
+                  "code:file_read_write": 0,
+                  "code:repo_scan": 0,
+                  "agent:multi_step_planning": 0,
+                  "agent:web_search": 0,
+                  "agent:workflow_execution": 0,
+                  "agent:tool_dispatch": 0,
+                  "agent:memory_extraction": 0,
+                  "classification_tagging": 0,
+                  "data:extraction": 0,
+                  "data:transformation": 0,
+                  "devops": 0,
+                  "summarization": 0,
+                  "translation": 0,
+                  "content_writing": 0,
+                  "research_report": 0,
+                  "qa_knowledge": 0,
+                  "conversational_reply": 0,
+                  "customer_support": 0,
+                  "finance_trading": 0,
+                  "security_audit": 0,
+                  "math": 0,
+                  "roleplay_fiction": 0,
+                  "other": 0
+                }
+              },
+              "task_changed": {
+                "type": "noul",
+                "noul": 0.03
+              },
+              "difficulty": {
+                "type": "score",
+                "confidence": 0.76,
+                "probabilities": {
+                  "0": 0,
+                  "1": 0.03,
+                  "2": 0.23,
+                  "3": 0.74,
+                  "4": 0
+                }
+              },
+              "precision": {
+                "type": "score",
+                "confidence": 0.77,
+                "probabilities": {
+                  "0": 0,
+                  "1": 0,
+                  "2": 0,
+                  "3": 0.27,
+                  "4": 0.73
+                }
+              },
+              "big_model_gain": {
+                "type": "noul",
+                "noul": 0.33
+              },
+              "visual_quality": {
+                "type": "noul",
+                "noul": 0.02
+              },
+              "codebase_integration": {
+                "type": "noul",
+                "noul": 0.89
+              },
+              "output_length": {
+                "type": "score",
+                "confidence": 0.31,
+                "probabilities": {
+                  "0": 0.43,
+                  "1": 0.37,
+                  "2": 0.15,
+                  "3": 0.04,
+                  "4": 0.01
+                }
+              },
+              "latency_sensitive": {
+                "type": "noul",
+                "noul": 0.04
+              }
+            },
+            "input_tokens": 3148,
+            "output_tokens": 453,
+            "pool_source": "snapshot",
+            "provider_rule": "none",
+            "pool_generated_at": "2026-12-09T19:00:53.367Z",
+            "pool_model_count": 13,
+            "selected_tier_prior": {
+              "tier": "deep",
+              "source": "intelligence_proxy",
+              "metric": "intelligence_index",
+              "score": 47,
+              "spend_share": 0.160177083344164,
+              "token_share": 0.05075107522493406
+            },
+            "cost_tier": "low",
+            "floor": "deep",
+            "executor_floor": "deep",
+            "reason": "initial",
+            "pipeline": "default",
+            "question_rule_ids": [],
+            "signal_vector": {
+              "failures": 0,
+              "message_count": 0,
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "has_incumbent": false
+            },
+            "selection_probabilities": [
+              {
+                "model": "moonshotai/kimi-k3.1-pro-20261023",
+                "effort": "high",
+                "probability": 1
+              }
+            ],
+            "reconsidered": true,
+            "profile_advantage": 0,
+            "cost_estimate": "Downshifts and throughput candidates use mean eligible-endpoint cost. Provider choice, cache reuse and output length remain estimates, not next-turn guarantees",
+            "estimated_input_tokens": 2898,
+            "estimated_output_tokens": 512,
+            "evaluations": [
+              {
+                "model": "deepseek/deepseek-v4.1-flash-20261017",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.0024664339176923076
+              },
+              {
+                "model": "deepseek/deepseek-v4.1-flash-20261017",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.0010771405269230769
+              },
+              {
+                "model": "openai/gpt-6-luna-20260922",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.0013867888888888888
+              },
+              {
+                "model": "openai/gpt-6-luna-20260922",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.0005761222222222223
+              },
+              {
+                "model": "openai/gpt-6-luna-20260922",
+                "effort": "medium",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.0008463444444444444
+              },
+              {
+                "model": "openai/gpt-6-luna-20260922",
+                "effort": "xhigh",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.0019272333333333334
+              },
+              {
+                "model": "x-ai/grok-4.7-20260916",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "model_exclusion",
+                "estimated_cost": 0.008868
+              },
+              {
+                "model": "x-ai/grok-4.7-20260916",
+                "effort": "medium",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "model_exclusion",
+                "estimated_cost": 0.01194
+              },
+              {
+                "model": "x-ai/grok-4.7-20260916",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "model_exclusion",
+                "estimated_cost": 0.018084
+              },
+              {
+                "model": "x-ai/grok-4.7-20260916",
+                "effort": "xhigh",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "model_exclusion",
+                "estimated_cost": 0.024228
+              },
+              {
+                "model": "moonshotai/kimi-k3.1-pro-20261023",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.0063711322,
+                "estimated_response_ms": 24555
+              },
+              {
+                "model": "moonshotai/kimi-k3.1-pro-20261023",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.01758463876,
+                "estimated_response_ms": 85995
+              },
+              {
+                "model": "z-ai/glm-5.4-20261202",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.006222844444444445,
+                "estimated_response_ms": 51616.61538461539
+              },
+              {
+                "model": "z-ai/glm-5.4-20261202",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.012912977777777777,
+                "estimated_response_ms": 169770.46153846156
+              }
+            ],
+            "candidates": [
+              {
+                "model": "moonshotai/kimi-k3.1-pro-20261023",
+                "effort": "high",
+                "tier": "deep",
+                "estimated_cost": 0.01758463876
+              }
+            ],
+            "input_modalities": [
+              "text"
+            ],
+            "classification_input_modalities": [
+              "text"
+            ],
+            "resolved_models": [
+              "moonshotai/kimi-k3.1-pro-20261023"
+            ],
+            "provider_allowlist_fallback_models": [],
+            "excluded_models": [
+              "perplexity/*"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "client_meta": {
+    "status": 200,
+    "t_start": "2026-12-09T19:55:07Z",
+    "t_end": "2026-12-09T19:55:16Z",
+    "wall_s": 9.754,
+    "headers": {
+      "Date": "Wed, 09 Dec 2026 19:55:12 GMT",
+      "Content-Type": "application/json",
+      "Transfer-Encoding": "chunked",
+      "Connection": "close",
+      "Server-Timing": "cfEdge;dur=2027,cfOrigin;dur=0,cfWorker;dur=3170",
+      "Access-Control-Allow-Origin": "*",
+      "X-Generation-Id": "gen-1796846109-KhDIhSWtKOSx4oAVKBTj",
+      "access-control-expose-headers": "WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray",
+      "x-openrouter-release": "api;cbd2860a-16da-407d-9863-592b2436419b",
+      "Permissions-Policy": "payment=(self \"https://checkout.stripe.com\" \"https://connect-js.stripe.com\" \"https://js.stripe.com\" \"https://*.js.stripe.com\" \"https://hooks.stripe.com\")",
+      "Referrer-Policy": "no-referrer, strict-origin-when-cross-origin",
+      "X-Content-Type-Options": "nosniff",
+      "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+      "Server": "cloudflare",
+      "CF-RAY": "a67690ca6e4cd287-CMH",
+      "alt-svc": "h3=\":443\"; ma=86400"
+    },
+    "request_body_sans_prompt": {
+      "model": "openrouter/auto",
+      "messages": [
+        {
+          "role": "user",
+          "content": "<prompts/12907.prompt.txt sha256=5fb2e5709da6f20d93c588b79a7e1388d6e9a2ef4cd1b48c624bc0dd7122de3b>"
+        }
+      ],
+      "max_tokens": 8192,
+      "session_id": "orastro-7da4b2d18fc04aa1",
+      "provider": {
+        "max_price": {
+          "prompt": "2.0",
+          "completion": "8.5",
+          "request": "0",
+          "image": "0",
+          "audio": "0"
+        }
+      },
+      "plugins": [
+        {
+          "id": "auto-router",
+          "cost_tier": "low",
+          "excluded_models": [
+            "perplexity/*"
+          ]
+        }
+      ]
+    },
+    "task": "12907",
+    "tier": "low",
+    "label": "12907-low",
+    "session_id": "orastro-7da4b2d18fc04aa1",
+    "bounds": {
+      "prompt_bytes": 11228,
+      "input_token_bound": 12728,
+      "max_price_prompt_per_M": 2.0,
+      "max_price_completion_per_M": 8.5,
+      "worst_case_usd": 0.095088,
+      "in_box_models": 354,
+      "cache_write_violators_excluded": []
+    },
+    "generation_id": "gen-1796846109-KhDIhSWtKOSx4oAVKBTj",
+    "generation_record": {
+      "data": {
+        "created_at": "2026-12-09T19:55:09.298Z",
+        "model": "moonshotai/kimi-k3.1-pro-20261023",
+        "app_id": null,
+        "external_user": null,
+        "streamed": true,
+        "cancelled": false,
+        "latency": 779,
+        "moderation_latency": null,
+        "generation_time": 6517,
+        "tokens_prompt": 2898,
+        "tokens_completion": 611,
+        "native_tokens_prompt": 2852,
+        "native_tokens_completion": 694,
+        "native_tokens_completion_images": null,
+        "native_tokens_reasoning": 528,
+        "native_tokens_cached": 64,
+        "num_media_prompt": null,
+        "num_input_audio_prompt": null,
+        "num_media_completion": 0,
+        "num_search_results": null,
+        "num_fetches": null,
+        "web_search_engine": null,
+        "origin": "",
+        "is_byok": false,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "service_tier": null,
+        "usage": 0.006338284,
+        "router": "openrouter/auto",
+        "user_agent": "Python-urllib/3.12",
+        "http_referer": null,
+        "request_id": "req-1796846109-ThNCmNCxOazL9vkp8yx4",
+        "session_id": "orastro-7da4b2d18fc04aa1",
+        "preset_id": null,
+        "api_type": "completions",
+        "id": "gen-1796846109-KhDIhSWtKOSx4oAVKBTj",
+        "upstream_id": "9d1b1858eb0e413f887dbcf6426ec6e9",
+        "provider_responses": [
+          {
+            "endpoint_id": "9dc2f681-3df0-4f3c-b8f4-5fb564629c5b",
+            "id": "9d1b1858eb0e413f887dbcf6426ec6e9",
+            "is_byok": false,
+            "latency": 779,
+            "model_permaslug": "moonshotai/kimi-k3.1-pro-20261023",
+            "provider_name": "Wafer",
+            "status": 200
+          }
+        ],
+        "total_cost": 0.006338284,
+        "cache_discount": 4.672e-06,
+        "upstream_inference_cost": 0,
+        "provider_name": "Wafer",
+        "response_cache_source_id": null,
+        "data_region": "global",
+        "workspace_id": "<redacted>",
+        "billed_duration_ms": null
+      }
+    },
+    "key_usage_before": 0.076497501
+  }
+}

@@ -1,0 +1,221 @@
+RESET_HEAD=6500928dc0e57be8f06d1162eacc3ba5e2eff692
+CANDIDATE_APPLY=ok
+TESTPATCH_APPLY=ok
+<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject
+Internet access disabled
+FFFF....F..................FFFFF........................................ [100%]
+=================================== FAILURES ===================================
+___________________ test_itrs_topo_to_altaz_with_refraction ____________________
+astropy/coordinates/tests/test_intermediate_transformations.py:207: in test_itrs_topo_to_altaz_with_refraction
+    itrs_frame = ITRS(location=loc)
+astropy/coordinates/baseframe.py:319: in __init__
+    raise TypeError(
+E   TypeError: Coordinate frame ITRS got unexpected keywords: ['location']
+___________________ test_itrs_topo_to_hadec_with_refraction ____________________
+astropy/coordinates/tests/test_intermediate_transformations.py:262: in test_itrs_topo_to_hadec_with_refraction
+    itrs_frame = ITRS(location=loc)
+astropy/coordinates/baseframe.py:319: in __init__
+    raise TypeError(
+E   TypeError: Coordinate frame ITRS got unexpected keywords: ['location']
+_____________________________ test_cirs_itrs_topo ______________________________
+astropy/coordinates/tests/test_intermediate_transformations.py:359: in test_cirs_itrs_topo
+    cirs2 = cirs.transform_to(ITRS(location=loc)).transform_to(cirs)
+astropy/coordinates/baseframe.py:319: in __init__
+    raise TypeError(
+E   TypeError: Coordinate frame ITRS got unexpected keywords: ['location']
+_________________________ test_itrs_straight_overhead __________________________
+astropy/coordinates/tests/test_intermediate_transformations.py:957: in test_itrs_straight_overhead
+    itrs_topo = ITRS(itrs_repr, obstime=t, location=home)
+astropy/coordinates/baseframe.py:319: in __init__
+    raise TypeError(
+E   TypeError: Coordinate frame ITRS got unexpected keywords: ['location']
+______________________________ test_cirs_to_altaz ______________________________
+astropy/coordinates/tests/test_intermediate_transformations.py:162: in test_cirs_to_altaz
+    cirs2 = cirs.transform_to(altazframe).transform_to(cirs)
+astropy/coordinates/baseframe.py:1202: in transform_to
+    return trans(self, new_frame)
+astropy/coordinates/transformations.py:1478: in __call__
+    curr_coord = t(curr_coord, curr_toframe)
+astropy/coordinates/transformations.py:1079: in __call__
+    return supcall(fromcoord, toframe)
+astropy/coordinates/builtin_frames/cirs_observed_transforms.py:27: in cirs_to_observed
+    cirs_coo = cirs_coo.transform_to(CIRS(obstime=observed_frame.obstime,
+astropy/coordinates/baseframe.py:1202: in transform_to
+    return trans(self, new_frame)
+astropy/coordinates/transformations.py:1478: in __call__
+    curr_coord = t(curr_coord, curr_toframe)
+astropy/coordinates/transformations.py:1079: in __call__
+    return supcall(fromcoord, toframe)
+astropy/coordinates/transformations.py:1556: in single_transform
+    return self(from_coo, to_frame)
+astropy/coordinates/transformations.py:1478: in __call__
+    curr_coord = t(curr_coord, curr_toframe)
+astropy/coordinates/transformations.py:1478: in __call__
+    curr_coord = t(curr_coord, curr_toframe)
+astropy/coordinates/transformations.py:1079: in __call__
+    return supcall(fromcoord, toframe)
+astropy/coordinates/builtin_frames/icrs_cirs_transforms.py:67: in cirs_to_icrs
+    astrom = erfa_astrom.get().apco(cirs_coo)
+astropy/coordinates/erfa_astrom.py:50: in apco
+    xp, yp = get_polar_motion(obstime)
+astropy/coordinates/builtin_frames/utils.py:47: in get_polar_motion
+    xp, yp, status = iers_table.pm_xy(time, return_status=True)
+astropy/utils/iers/iers.py:365: in pm_xy
+    return self._interpolate(jd1, jd2, ['PM_x', 'PM_y'],
+astropy/utils/iers/iers.py:392: in _interpolate
+    mjd, utc = self.mjd_utc(jd1, jd2)
+astropy/utils/iers/iers.py:271: in mjd_utc
+    mjd = np.floor(jd1 - MJD_ZERO + jd2)
+E   TypeError: unsupported operand type(s) for -: 'Time' and 'float'
+____________________ test_gcrs_altaz_bothroutes[testframe0] ____________________
+astropy/coordinates/tests/test_intermediate_transformations.py:564: in test_gcrs_altaz_bothroutes
+    assert_allclose(sunaa_viaicrs.cartesian.xyz, sunaa_viaitrs.cartesian.xyz)
+astropy/tests/helper.py:463: in assert_quantity_allclose
+    np.testing.assert_allclose(*_unquantify_allclose_arguments(
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=0
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Max absolute difference: 2.15355658e-07
+E   Max relative difference: 6.04960388e-07
+E    x: array([-0.147032,  0.904777, -0.355983])
+E    y: array([-0.147032,  0.904777, -0.355983])
+____________________ test_gcrs_altaz_bothroutes[testframe1] ____________________
+astropy/coordinates/tests/test_intermediate_transformations.py:564: in test_gcrs_altaz_bothroutes
+    assert_allclose(sunaa_viaicrs.cartesian.xyz, sunaa_viaitrs.cartesian.xyz)
+astropy/tests/helper.py:463: in assert_quantity_allclose
+    np.testing.assert_allclose(*_unquantify_allclose_arguments(
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=0
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Max absolute difference: 5.78853546e-07
+E   Max relative difference: 1.02463555e-06
+E    x: array([-0.566103, -0.792145, -0.137764])
+E    y: array([-0.566103, -0.792145, -0.137764])
+____________________ test_gcrs_altaz_bothroutes[testframe2] ____________________
+astropy/coordinates/tests/test_intermediate_transformations.py:564: in test_gcrs_altaz_bothroutes
+    assert_allclose(sunaa_viaicrs.cartesian.xyz, sunaa_viaitrs.cartesian.xyz)
+astropy/tests/helper.py:463: in assert_quantity_allclose
+    np.testing.assert_allclose(*_unquantify_allclose_arguments(
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=0
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Max absolute difference: 2.07537097e-07
+E   Max relative difference: 6.04965525e-07
+E    x: array([-0.174368, -0.904947, -0.343056])
+E    y: array([-0.174368, -0.904947, -0.343056])
+____________________ test_gcrs_altaz_bothroutes[testframe3] ____________________
+astropy/coordinates/tests/test_intermediate_transformations.py:564: in test_gcrs_altaz_bothroutes
+    assert_allclose(sunaa_viaicrs.cartesian.xyz, sunaa_viaitrs.cartesian.xyz)
+astropy/tests/helper.py:463: in assert_quantity_allclose
+    np.testing.assert_allclose(*_unquantify_allclose_arguments(
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=0
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Max absolute difference: 5.31810064e-07
+E   Max relative difference: 1.1579883e-06
+E    x: array([ 0.902055,  0.459254, -0.074611])
+E    y: array([ 0.902055,  0.459253, -0.074611])
+____________________ test_gcrs_altaz_bothroutes[testframe4] ____________________
+astropy/coordinates/tests/test_intermediate_transformations.py:564: in test_gcrs_altaz_bothroutes
+    assert_allclose(sunaa_viaicrs.cartesian.xyz, sunaa_viaitrs.cartesian.xyz)
+astropy/tests/helper.py:463: in assert_quantity_allclose
+    np.testing.assert_allclose(*_unquantify_allclose_arguments(
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=0
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Max absolute difference: 5.94912105e-07
+E   Max relative difference: 1.02234293e-06
+E    x: array([-0.061982,  0.790241,  0.58191 ])
+E    y: array([-0.061982,  0.790241,  0.581911])
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrs[icoo0]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrs[icoo1]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrs_dist_diff[gframe0]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrs_dist_diff[gframe1]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_to_hadec
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_itrs
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_itrs
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_cirs
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_hadec
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_precessed_geocentric
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_precessed_geocentric_different_obstime
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_sunish[testframe0]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_sunish[testframe1]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_sunish[testframe2]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_sunish[testframe3]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_sunish[testframe4]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_moonish[testframe0]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_moonish[testframe1]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_moonish[testframe2]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_moonish[testframe3]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_moonish[testframe4]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_moonish[testframe0]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_moonish[testframe1]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_moonish[testframe2]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_moonish[testframe3]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_moonish[testframe4]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_nodist[testframe0]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_nodist[testframe1]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_nodist[testframe2]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_nodist[testframe3]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_nodist[testframe4]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_icrs_moonish[testframe0]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_icrs_moonish[testframe1]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_icrs_moonish[testframe2]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_icrs_moonish[testframe3]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_icrs_moonish[testframe4]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_icrs_moonish[testframe0]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_icrs_moonish[testframe1]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_icrs_moonish[testframe2]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_icrs_moonish[testframe3]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_icrs_moonish[testframe4]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrscirs_sunish[testframe0]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrscirs_sunish[testframe1]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrscirs_sunish[testframe2]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrscirs_sunish[testframe3]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrscirs_sunish[testframe4]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_altaz_moonish[testframe0]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_altaz_moonish[testframe1]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_altaz_moonish[testframe2]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_altaz_moonish[testframe3]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_altaz_moonish[testframe4]
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_self_transform_closeby
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_teme_itrf
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_precessedgeocentric_loopback
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_teme_loopback
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_tete_transforms
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_straight_overhead
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::test_aa_high_precision_nodata
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::TestGetLocationGCRS::test_get_gcrs_posvel
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::TestGetLocationGCRS::test_tete_quick
+PASSED astropy/coordinates/tests/test_intermediate_transformations.py::TestGetLocationGCRS::test_cirs_quick
+FAILED astropy/coordinates/tests/test_intermediate_transformations.py::test_itrs_topo_to_altaz_with_refraction
+FAILED astropy/coordinates/tests/test_intermediate_transformations.py::test_itrs_topo_to_hadec_with_refraction
+FAILED astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_itrs_topo
+FAILED astropy/coordinates/tests/test_intermediate_transformations.py::test_itrs_straight_overhead
+FAILED astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_to_altaz
+FAILED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_bothroutes[testframe0]
+FAILED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_bothroutes[testframe1]
+FAILED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_bothroutes[testframe2]
+FAILED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_bothroutes[testframe3]
+FAILED astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_bothroutes[testframe4]
+10 failed, 62 passed in 1.10s
+PYTEST_EXIT=1
+DOCKER_EXIT=0
