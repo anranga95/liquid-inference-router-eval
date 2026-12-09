@@ -1,18 +1,1 @@
-[
-  {
-    "parent_request": "3176c3b55d68454182f54db7d42777b4",
-    "model": "kimi-k3.1-pro",
-    "route": "balanced",
-    "task": "astropy__astropy-14182",
-    "candidate_sha": "d5baceefab413fa22d934c825bd3c5f1034e9347",
-    "review_branch": "review/candidate-31",
-    "pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/26",
-    "findings": [
-      {
-        "url": "https://github.com/anranga95/liquid-inference-router-eval/pull/26#discussion_r4862903891",
-        "path": "astropy/io/ascii/rst.py",
-        "comment": "<a href=\"\"><img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\"></a> **Extra headers break table borders**\n\nPassing `header_rows=['name', 'unit']` adds a second header row, but `RST.write` still uses `lines[1]` for both outer borders. That selects the units row instead of the equals-sign separator, so the requested example produces an invalid reStructuredText table. Select the separator using the number of header rows rather than a fixed index."
-      }
-    ]
-  }
-]
+[]
