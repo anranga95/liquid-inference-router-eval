@@ -44,3 +44,25 @@ The v6 remedies yielded zero empty answers among 78 completed requests out of 84
 * **OpenRouter:** Jev selects effort. An effort hint can be overridden and reasoning.max_tokens is unsupported (documented HTTP 400). The experiment's dollar bound couples input and output price filters to token limits. At the observed $8.10/M output rate, reserving 16,384 output tokens alone requires $0.13271 before input. Raising the ceiling under $0.10 changes eligible providers or models whenever the bound rules them out. [Jev reasoning controls](https://openrouter.ai/docs/guides/routing/routers/jev-router.md) · [Claude's cap audit](handoffs/codex-reasoning-audit.md)
 * **Before spending:** Reconcile billed input, cached input, visible output, reasoning, rates and provider on the five Kimi pairs. Record any unitemized residual. Distinguish requested effort, router-selected effort, server-reported reasoning usage, output ceiling, accepted cap and eligible pool. Missing telemetry stays unknown.
 * **Then, if approved:** Pick one prior length stop and one successful control. First vary only the effort hint on OpenRouter at fixed price filters and total ceiling. Separately test Architect budget omission versus 4,000 at a fixed explicit ceiling and policy, verifying accepted model and actual reasoning. Repeat with a pinned model/provider where possible to isolate enforcement from routing. A larger-ceiling experiment needs a separate budget decision if the original provider pool cannot be preserved. Keep those experiments separate from the archived cohort.
+
+## Five-pair billing reconciliation
+
+Read-only follow-up. These five historical Kimi K3.1 Pro pairs used OpenRouter Auto medium and Architect balanced. The future OpenRouter scope is Auto Code configuration only. Collection remains paused.
+
+| Contribution to OpenRouter minus Architect bill | USD |
+|---|---:|
+| Extra reasoning tokens | +0.037054627 |
+| Difference in non-reasoning output volume | −0.000282077 |
+| Difference in native input volume | −0.000101321 |
+| Difference in effective input and output rates | +0.019083447 |
+| Cache-read discount | −0.000009344 |
+| Settlement rounding | −0.0000000009 |
+| **Settled gap** | **+0.055745331** |
+
+Architect charged $0.033659635 and OpenRouter charged $0.089404966. Reasoning counts were 1,163 and 8,140; remaining output tokens were 2,502 and 2,449 respectively. The raw difference in dollars allocated to reasoning at each side’s own rate was $0.063022413; it already includes a pricing effect and must not be added to the rate row.
+
+For each token class the symmetric price–quantity decomposition values the quantity difference at the arithmetic mean of the two realized rates, and the rate difference at the arithmetic mean quantity. This splits the price × quantity interaction evenly. Treating all extra reasoning as billed at the Architect rate instead assigns it $0.017580283; at the OpenRouter rate it gets $0.056528972. These are attribution conventions, not confidence intervals. There is no observed bill for the counterfactual.
+
+Architect's settled input/output split includes its fee. Its single served provider was DreamcatcherAI. OpenRouter's completion and prompt cost details come from the response, with the final total from the generation record. Input was approximately $1.68/M on Architect versus $0.2403–0.253/M on OpenRouter. Output was approximately $2.52/M versus $8.10–8.1523/M. Four OpenRouter calls used Wafer and one used Relace. For the two Wafer calls with 64 cache-read tokens each, the calculation uses Wafer's uncached $0.253/M rate observed on the other two calls and attributes the prompt-charge shortfall to caching. No cache writes were reported. Reasoning and remaining completion tokens share the realized output rate; there is no separate reasoning line price in these bills. Rates include any embedded venue fees and provider terms. The evidence cannot separate those commercial effects or identify why the router/model used more reasoning.
+
+[Per-pair dollar decomposition, token counts, provider rates and receipt references](https://github.com/anranga95/liquid-inference-router-eval/blob/9ed927a/results/archive/kimi-five-costs.csv)

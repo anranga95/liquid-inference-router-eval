@@ -1,6 +1,6 @@
 # SWE crossover tracker
 
-**Collection paused after the pytest crossover.** All 17 shared SWE tasks below belong to the archived December protocol. Keep their measured tests, receipts and reviews for reproduction. Cross-venue quality and price rankings are retired pending a reasoning-control study. Repairs and retries remain distinct from first attempts. [Validity decisions and proposed controls](REASONING-AUDIT.md) · [77-request archive](https://github.com/anranga95/liquid-inference-router-eval/blob/results/december-pilot/results/archive/dec09-protocol.csv)
+**Collection paused after the pytest crossover.** The [five-pair cost reconciliation](REASONING-AUDIT.md#five-pair-billing-reconciliation) is complete. Future OpenRouter work is scoped to Auto Code configurations. All 17 shared SWE tasks below belong to the archived December protocol. Keep their measured tests, receipts and reviews for reproduction. Cross-venue quality and price rankings are retired pending a reasoning-control study. Repairs and retries remain distinct from first attempts. [Validity decisions and proposed controls](REASONING-AUDIT.md) · [77-request archive](https://github.com/anranga95/liquid-inference-router-eval/blob/results/december-pilot/results/archive/dec09-protocol.csv)
 
 ## Archived December results
 
