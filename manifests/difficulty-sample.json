@@ -10,7 +10,10 @@
       "task": "IndexError: tuple index out of range in identify_format (io.registry)",
       "status": "completed",
       "issue": "https://github.com/astropy/astropy/issues/14305",
-      "reference_pr": "https://github.com/astropy/astropy/pull/14309"
+      "reference_pr": "https://github.com/astropy/astropy/pull/14309",
+      "baseline_tests_passed": 141,
+      "gold_tests_passed": 142,
+      "required_tests": 142
     },
     {
       "study_band": "medium",
@@ -20,7 +23,10 @@
       "task": "Modeling's `separability_matrix` does not compute separability correctly for nested CompoundModels",
       "status": "completed",
       "issue": "https://github.com/astropy/astropy/issues/12906",
-      "reference_pr": "https://github.com/astropy/astropy/pull/12907"
+      "reference_pr": "https://github.com/astropy/astropy/pull/12907",
+      "baseline_tests_passed": 13,
+      "gold_tests_passed": 15,
+      "required_tests": 15
     },
     {
       "study_band": "hard",
@@ -30,7 +36,11 @@
       "task": "A direct approach to ITRS to Observed transformations that stays within the ITRS.",
       "status": "completed",
       "issue": "https://github.com/astropy/astropy/issues/13355",
-      "reference_pr": "https://github.com/astropy/astropy/pull/13398"
+      "reference_pr": "https://github.com/astropy/astropy/pull/13398",
+      "baseline_tests_passed": 67,
+      "gold_tests_passed": 71,
+      "required_tests": 72,
+      "grader_note": "The upstream fix passed 71/72 here. The refraction test raised TypeError in IERS time interpolation. The balanced candidate also failed other required tests."
     }
   ]
 }
