@@ -23,7 +23,9 @@ for outcome in json.loads((run / "outcomes.json").read_text()):
         reasoning_tokens=response["usage"].get("completion_tokens_details", {}).get("reasoning_tokens"),
         finish=choice["finish_reason"], content_chars=len(content), passed=outcome["solved"],
         eligible=receipt["eligible_offer_count"], classified=auto.get("classification", {}).get("task"),
-        score_field=auto.get("score_field"),
+        score_field=auto.get("score_field"), score=auto.get("score"),
+        routing_fallback=auto.get("routing_fallback"),
+        higher_score_reason=(auto.get("higher_score") or {}).get("reason"),
         review_branch="review/" + outcome["tag"] if content.strip() else "",
     ))
 with destination.open("w", newline="") as stream:
