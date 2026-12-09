@@ -9,7 +9,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1] / "results"
 repo = "anranga95/liquid-inference-router-eval"
-rows = [r for r in csv.DictReader((root / "requests.csv").open()) if r["repository"] in (repo, "astropy/astropy", "pydata/xarray")]
+rows = [r for r in csv.DictReader((root / "requests.csv").open()) if r["repository"] in (repo, "astropy/astropy", "pydata/xarray", "pytest-dev/pytest")]
 tasks = {t["instance_id"]:t for t in json.loads((root.parent/"manifests/difficulty-sample.json").read_text())["tasks"]}
 by_id = {r["request_id"]: r for r in rows}
 children = {r["parent_request"]: r for r in rows if r.get("parent_request")}
@@ -57,7 +57,7 @@ for r in reversed(rows):
         task_cell=f'<a href="{base_url}/blob/{r["base_commit"]}/tasks/{r["task"]}.py">{escape(r["task"])} specification</a>'
     code=f'<a href="{r["pr"]}/files">PR #{r["pr"].split("/")[-1]} diff</a>' if r["pr"] else '—'
     if r.get('submission')=='No applicable diff': result='Invalid patch'
-    if r.get('submission') == 'HTTP 524 timeout': result = 'HTTP 524 timeout'
+    if r.get('submission', '').startswith('HTTP '): result = escape(r['submission'])
     counts=f' {r["tests_passed"]}/{r["test_count"]}' if r.get("tests_passed") else ''
     cells=[f'<details><summary>{tag}</summary>{receipt}</details>',task_cell,band,code,r['route'],r['model'],f'<b class="{"good" if result=="Passed" else "bad"}">{result}{counts}</b>',score,usd(r['settled_usd']),f'{float(r["client_seconds"]):.2f} s',follow,chain]
     attempts.append(f'<tr data-difficulty="{band}" data-cost="{r["settled_usd"]}" data-policy="{escape(r["route"])}" data-tests="{result}" data-kind="{kind}">'+''.join('<td>'+c+'</td>' for c in cells)+'</tr>')

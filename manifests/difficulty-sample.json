@@ -207,7 +207,7 @@
       ],
       "prompt_sha256": "b7663a05cf0f75659e5b52906868aee1fe5e5687d2d31cff4f279dfa06bb1718",
       "required_tests": 26,
-      "status": "frozen",
+      "status": "Architect three-policy batch completed",
       "baseline_tests_passed": 16,
       "gold_tests_passed": 26
     },
@@ -225,7 +225,7 @@
       ],
       "prompt_sha256": "e01bf966fb9336b887732d575ff4d8b940583fefc9739952a2b722f9011557fc",
       "required_tests": 16,
-      "status": "frozen",
+      "status": "Architect three-policy batch completed",
       "baseline_tests_passed": 15,
       "gold_tests_passed": 16
     },
@@ -243,7 +243,7 @@
       ],
       "prompt_sha256": "1e46bd80abd1202112cf71fe45db1fa67c2c1b161117e4f5094b7f5a8774740d",
       "required_tests": 16,
-      "status": "frozen",
+      "status": "Architect three-policy batch completed",
       "baseline_tests_passed": 15,
       "gold_tests_passed": 16
     }

@@ -24,7 +24,7 @@ def load_cohort(root):
                         continue
                     if int(row["output_limit"]) != 8192 or Decimal(row["buyer_cap_usd"]) != Decimal("0.10"):
                         continue
-                    if row.get("submission") == "HTTP 524 timeout" and not row["settled_usd"]:
+                    if row.get("submission", "").startswith("HTTP ") and not row["settled_usd"]:
                         continue
                     group = groups[match_key(row)]
                     arm = (platform, row["route"])
