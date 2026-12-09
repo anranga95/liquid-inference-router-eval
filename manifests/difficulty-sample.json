@@ -192,6 +192,60 @@
       "status": "Architect Applied",
       "baseline_tests_passed": 945,
       "gold_tests_passed": 957
+    },
+    {
+      "repository": "pytest-dev/pytest",
+      "instance_id": "pytest-dev__pytest-7205",
+      "study_band": "easy",
+      "dataset_effort": "<15 min fix",
+      "base_commit": "5e7f1ab4bf58e473e5d7f878eb2b499d7deabd29",
+      "task": "BytesWarning when using --setup-show with bytes parameter",
+      "reference_pr": "https://github.com/pytest-dev/pytest/pull/7205",
+      "issue": "https://github.com/pytest-dev/pytest/pull/7205",
+      "context_files": [
+        "src/_pytest/setuponly.py"
+      ],
+      "prompt_sha256": "b7663a05cf0f75659e5b52906868aee1fe5e5687d2d31cff4f279dfa06bb1718",
+      "required_tests": 26,
+      "status": "frozen",
+      "baseline_tests_passed": 16,
+      "gold_tests_passed": 26
+    },
+    {
+      "repository": "pytest-dev/pytest",
+      "instance_id": "pytest-dev__pytest-10051",
+      "study_band": "medium",
+      "dataset_effort": "15 min - 1 hour",
+      "base_commit": "aa55975c7d3f6c9f6d7f68accc41bb7cadf0eb9a",
+      "task": "caplog.get_records and caplog.clear conflict",
+      "reference_pr": "https://github.com/pytest-dev/pytest/pull/10051",
+      "issue": "https://github.com/pytest-dev/pytest/issues/9877",
+      "context_files": [
+        "src/_pytest/logging.py"
+      ],
+      "prompt_sha256": "e01bf966fb9336b887732d575ff4d8b940583fefc9739952a2b722f9011557fc",
+      "required_tests": 16,
+      "status": "frozen",
+      "baseline_tests_passed": 15,
+      "gold_tests_passed": 16
+    },
+    {
+      "repository": "pytest-dev/pytest",
+      "instance_id": "pytest-dev__pytest-5631",
+      "study_band": "medium",
+      "dataset_effort": "15 min - 1 hour",
+      "base_commit": "cb828ebe70b4fa35cd5f9a7ee024272237eab351",
+      "task": "ValueError when collecting tests that patch an array ",
+      "reference_pr": "https://github.com/pytest-dev/pytest/pull/5631",
+      "issue": "https://github.com/pytest-dev/pytest/issues/5606",
+      "context_files": [
+        "src/_pytest/compat.py"
+      ],
+      "prompt_sha256": "1e46bd80abd1202112cf71fe45db1fa67c2c1b161117e4f5094b7f5a8774740d",
+      "required_tests": 16,
+      "status": "frozen",
+      "baseline_tests_passed": 15,
+      "gold_tests_passed": 16
     }
   ]
 }
