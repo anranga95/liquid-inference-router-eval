@@ -1,7 +1,7 @@
 {
   "fixes": 0,
-  "attempts": 3,
-  "total_original_plus_repair_usd": "0.040067893",
+  "attempts": 4,
+  "total_original_plus_repair_usd": "0.062220031",
   "cost_per_successful_fix_usd": null,
   "attempt_records": [
     {
@@ -56,6 +56,24 @@
       "repair_greptile": 4,
       "repair_usd": "0.004377642",
       "total_usd": "0.007297190",
+      "cost_per_successful_fix_usd": null
+    },
+    {
+      "task": "astropy__astropy-14365",
+      "model": "kimi-k3.1-pro",
+      "original_request": "a997dea54ef0492da4580ac9563608b7",
+      "repair_request": "698c739201c14ddbaa8ad6cef6e17b40",
+      "repair_prompt_hash": "5e378e434181258fddc6a70382793030aa05e85a6fea2e17c4b20ade06894774",
+      "original_pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/30",
+      "repair_pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/31",
+      "original_passed": 8,
+      "repair_passed": 8,
+      "required": 9,
+      "grade_detail": "test_roundtrip[True] now accepts read terr but rejects a lowercase no in a data row",
+      "original_greptile": 3,
+      "repair_greptile": 5,
+      "repair_usd": "0.011820138",
+      "total_usd": "0.022152138",
       "cost_per_successful_fix_usd": null
     }
   ]
