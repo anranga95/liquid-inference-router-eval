@@ -10,6 +10,16 @@ Updated 2026-12-09. Each row is one task. “Solved” means at least one submis
 | [Astropy #12906 · nested-model separability](https://github.com/astropy/astropy/issues/12906) · SWE-bench 12907 | Medium | Finished. Balanced 15/15; cheapest 4/15; economy empty. Gemini repair failed collection. | [Balanced 5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/15), [cheapest 3/5](https://github.com/anranga95/liquid-inference-router-eval/pull/14), [repair 3/5](https://github.com/anranga95/liquid-inference-router-eval/pull/17) | [Finished](https://github.com/anranga95/liquid-inference-router-eval/blob/96d2d64c6daf7a5902d51a34436bb82698701cdf/results/requests.csv). Low $0.006338 solved 15/15; medium $0.004990 solved 15/15. Identical Kimi diff on both tiers. | [Low 5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/22), [medium 5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/23) (same commit) |
 | [Astropy #13355 · topocentric coordinate transforms](https://github.com/astropy/astropy/issues/13355) · SWE-bench 13398 | Hard | Finished. Balanced 62/72 on both attempts; cheapest diff did not apply; economy empty. Reference fix passed 71/72 here. | [Balanced 4/5](https://github.com/anranga95/liquid-inference-router-eval/pull/16), [repair 4/5](https://github.com/anranga95/liquid-inference-router-eval/pull/18) | [Finished](https://github.com/anranga95/liquid-inference-router-eval/blob/96d2d64c6daf7a5902d51a34436bb82698701cdf/results/requests.csv). No solves. Low $0.004136 empty ([receipt](https://github.com/anranga95/liquid-inference-router-eval/blob/96d2d64c6daf7a5902d51a34436bb82698701cdf/receipts/13398-low.json)); medium $0.036640 failed 62/72. Reference 71/72 here too. | [Medium 3/5](https://github.com/anranga95/liquid-inference-router-eval/pull/24); low none (empty) |
 
+## Round 2 · Balanced and medium
+
+One first attempt per platform and task. [Claude handoff and frozen inputs](handoffs/claude-astropy-medium-round2.md).
+
+| SWE-bench task | Difficulty | Architect balanced | Greptile · Architect | OpenRouter medium | Greptile · OpenRouter |
+|---|---|---|---|---|---|
+| [Astropy 14995 · mask propagation](https://github.com/astropy/astropy/issues/14978) | Easy | Solved · 180/180 · $0.012839796 | [Pending](https://github.com/anranga95/liquid-inference-router-eval/pull/25) | Available for Claude | — |
+| [Astropy 14182 · RST header rows](https://github.com/astropy/astropy/issues/14181) | Medium | Unsolved · 9/10 · $0.002919548 | [Pending](https://github.com/anranga95/liquid-inference-router-eval/pull/26) | Available for Claude | — |
+| [Astropy 13579 · sliced WCS](https://github.com/astropy/astropy/issues/13488) | Hard | Solved · 41/41 · $0.010692131 | [Pending](https://github.com/anranga95/liquid-inference-router-eval/pull/27) | Available for Claude | — |
+
 ## Pilot fixtures
 
 | Repository task | Codex · Architect / Liquid Inference | Greptile · Codex | Claude · OpenRouter | Greptile · Claude |
