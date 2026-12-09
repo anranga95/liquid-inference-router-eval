@@ -1,0 +1,44 @@
+{
+  "fixes": 0,
+  "attempts": 2,
+  "total_original_plus_repair_usd": "0.032770703",
+  "cost_per_successful_fix_usd": null,
+  "attempt_records": [
+    {
+      "task": "astropy__astropy-12907",
+      "model": "gemini-2.5-flash-lite",
+      "original_request": "c75f6d7e9b3349cd9f0803a6b84cc0f2",
+      "repair_request": "4eaf17081c5c4823bc2e08c17b820e7f",
+      "repair_prompt_hash": "b04c612d73c56220e16e89ff77d4d094cc55b31f88f905f97d0ce70e79b4bf8e",
+      "original_pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/14",
+      "repair_pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/17",
+      "original_passed": 4,
+      "repair_passed": 0,
+      "required": 15,
+      "grade_detail": "Collection failed: IndentationError, no tests executed",
+      "original_greptile": 3,
+      "repair_greptile": 3,
+      "repair_usd": "0.000894136",
+      "total_usd": "0.001694650",
+      "cost_per_successful_fix_usd": null
+    },
+    {
+      "task": "astropy__astropy-13398",
+      "model": "kimi-k3.1-pro",
+      "original_request": "c5606e795d15476f8d2098b09af310ad",
+      "repair_request": "7f2858b9080c4434b3ed924392e1122d",
+      "repair_prompt_hash": "1f17435c606ba86d83974247a10a2c9f73de2f638a8f6060f36d6f8f10a10d19",
+      "original_pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/16",
+      "repair_pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/18",
+      "original_passed": 62,
+      "repair_passed": 62,
+      "required": 72,
+      "grade_detail": "10 failed, 62 passed; same ten failures as original",
+      "original_greptile": 4,
+      "repair_greptile": 4,
+      "repair_usd": "0.017023418",
+      "total_usd": "0.031076053",
+      "cost_per_successful_fix_usd": null
+    }
+  ]
+}
