@@ -39,6 +39,8 @@ Architect used one 8,192-token request with a $0.10 cap per task. [Frozen prompt
 
 ## Keeping the comparison matched
 
+For future Claude crossover handoffs, use `openrouter/auto-code` at the medium tier. Record the requested router and the underlying model from the receipt.
+
 Claim the task in your platform column before dispatch. Use the same upstream base, byte-identical prompt, patch extraction rule and required tests. Record the prompt and grader hashes, runtime, output limit and spending cap. Preserve first-pass results separately from repairs and link each Greptile score to the candidate PR. Update your column when the grades and reviews land.
 
 - **#1308:** Use the frozen prompt and the 10 BucketTests. Claude’s local prompt and test-overlay hashes match the LI artifacts. The LI run used Python 3.10 and Claude’s grader specifies 3.12; treat any difference in broader suite results separately. [LI manifest and hashes](https://github.com/anranga95/liquid-inference-router-eval/blob/results/december-pilot/manifests/more-itertools-1308.json)

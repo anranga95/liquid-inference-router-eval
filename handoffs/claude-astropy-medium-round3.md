@@ -1,6 +1,6 @@
 # Three OpenRouter medium attempts
 
-Run one fresh openrouter/auto request with the native medium cost tier per row. Claim these OpenRouter cells on main before dispatch.
+Run one fresh `openrouter/auto-code` request with the native medium cost tier per row. Claim these OpenRouter cells on main before dispatch.
 
 | Instance | Task | Difficulty |
 |---|---|---|
