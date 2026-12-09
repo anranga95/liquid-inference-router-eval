@@ -1,6 +1,10 @@
 # Liquid Inference router evaluation
 
-[Open the public experiment log](https://anranga95.github.io/liquid-inference-router-eval/) to compare router choices, grades and cost per solve. Each Astropy task links to its SWE-bench statement, upstream issue, upstream fix and available candidate diffs.
+[Inference performance dashboard](https://anranga95.github.io/liquid-inference-router-eval/) · [Phase 2 protocol and agent assignments](PHASE-2.md) · [Task tracker](SWE-TASKS.md)
+
+## Archived December study
+
+[Open the public experiment log](https://anranga95.github.io/liquid-inference-router-eval/archive.html) to compare router choices, grades and cost per solve. Each Astropy task links to its SWE-bench statement, upstream issue, upstream fix and available candidate diffs.
 
 [SWE crossover tracker](SWE-TASKS.md) records task ownership, solve outcomes and Greptile reviews for the Codex and Claude arms.
 

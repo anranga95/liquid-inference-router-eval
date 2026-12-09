@@ -1,6 +1,10 @@
 # SWE crossover tracker
 
-**Collection paused after the pytest crossover.** The [five-pair cost reconciliation](REASONING-AUDIT.md#five-pair-billing-reconciliation) is complete. Future OpenRouter work is scoped to Auto Code configurations. All 17 shared SWE tasks below belong to the archived December protocol. Keep their measured tests, receipts and reviews for reproduction. Cross-venue quality and price rankings are retired pending a reasoning-control study. Repairs and retries remain distinct from first attempts. [Validity decisions and proposed controls](REASONING-AUDIT.md) · [77-request archive](https://github.com/anranga95/liquid-inference-router-eval/blob/results/december-pilot/results/archive/dec09-protocol.csv)
+## Phase 2 collection queue
+
+Codex owns Architect cheapest/economy/balanced/premium; Claude owns Auto Code low/medium/high. All cells are proposed. Start with xarray 4629, then Astropy 14365 and 14369. No dispatch until the batch exposure and settings are agreed. [Frozen inputs, assignment and collection protocol](PHASE-2.md)
+
+**December inventory.** The [five-pair cost reconciliation](REASONING-AUDIT.md#five-pair-billing-reconciliation) is complete. Future OpenRouter work is scoped to Auto Code configurations. All 17 shared SWE tasks below belong to the archived December protocol. Keep their measured tests, receipts and reviews for reproduction. Cross-venue quality and price rankings are retired pending a reasoning-control study. Repairs and retries remain distinct from first attempts. [Validity decisions and proposed controls](REASONING-AUDIT.md) · [77-request archive](https://github.com/anranga95/liquid-inference-router-eval/blob/results/december-pilot/results/archive/dec09-protocol.csv)
 
 ## Archived December results
 
