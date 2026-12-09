@@ -41,7 +41,7 @@ for row in rows:
     comments = gh("api", "--paginate", "--slurp", endpoint + "/comments")
     inline = [c for page in comments for c in page if c["user"]["login"] == "greptile-apps[bot]" and c["original_commit_id"] == sha]
     findings = [c["html_url"] for c in inline]
-    if inline:
+    if inline and not row.get("parent_request") and not any(r.get("parent_request") == row["request_id"] for r in rows):
         repair_queue.append(dict(parent_request=row["request_id"], model=row["model"],
                                  route=row["route"], task=row["task"], candidate_sha=sha,
                                  review_branch=branch, pr=pr["url"],

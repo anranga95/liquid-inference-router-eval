@@ -24,6 +24,7 @@ for run in runs:
         grade = run / outcome["tag"] / "grade.log"
         count = re.search(r"Ran (\d+) tests?", grade.read_text() if grade.exists() else "")
         records.append(dict(
+            parent_request=outcome.get("parent_request", ""),
             prompt_sha256=hashlib.sha256(request["messages"][-1]["content"].encode()).hexdigest(),
             review_base="baseline/more-itertools-1308" if outcome["task"] == "more-itertools-1308" else "main",
             test_count=count[1] if count else "", test_exit=outcome.get("returncode"),
