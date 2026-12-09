@@ -20,6 +20,16 @@ One first attempt per platform and task. [Claude handoff and frozen inputs](hand
 | [Astropy 14182 · RST header rows](https://github.com/astropy/astropy/issues/14181) | Medium | Unsolved · 9/10 first attempt; repair 8/10 · $0.007297190 combined | [4/5](https://github.com/anranga95/liquid-inference-router-eval/pull/26), [repair 4/5](https://github.com/anranga95/liquid-inference-router-eval/pull/28) | [Unsolved](https://github.com/anranga95/liquid-inference-router-eval/blob/b6010116e3e9e5614044fac52280addecc19f56f/README.md) · Auto Code medium empty (8,192 tokens all reasoning) · 0/10 · $0.004280 · [receipt](https://github.com/anranga95/liquid-inference-router-eval/blob/b6010116e3e9e5614044fac52280addecc19f56f/receipts/14182-medium.json) | None: empty response |
 | [Astropy 13579 · sliced WCS](https://github.com/astropy/astropy/issues/13488) | Hard | Solved · 41/41 · $0.010692131 | [5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/27) | [Unsolved](https://github.com/anranga95/liquid-inference-router-eval/blob/b6010116e3e9e5614044fac52280addecc19f56f/README.md) · Auto Code medium empty (8,192 tokens all reasoning) · 0/41 · $0.003661 · [receipt](https://github.com/anranga95/liquid-inference-router-eval/blob/b6010116e3e9e5614044fac52280addecc19f56f/receipts/13579-medium.json) | None: empty response |
 
+## Round 3 · Balanced and medium
+
+Architect used one 8,192-token request with a $0.10 cap per task. [Frozen prompts and grader instructions for Claude](handoffs/claude-astropy-medium-round3.md)
+
+| SWE-bench task | Difficulty | Architect balanced | Greptile | OpenRouter medium | Greptile |
+|---|---|---|---|---|---|
+| [7336 · Quantity decorator and None return annotations](https://github.com/astropy/astropy/issues/7335) | Easy | Kimi K3.1 Pro · 340/340 · $0.00389592 · 11.85 s | [Review pending](https://github.com/anranga95/liquid-inference-router-eval/pull/29) | Available for Claude | — |
+| [14365 · Lowercase QDP commands](https://github.com/astropy/astropy/issues/14363) | Medium | Kimi K3.1 Pro · 8/9 · $0.010332 · 14.30 s. Lowercase `read terr 1` still fails. | [Review pending](https://github.com/anranga95/liquid-inference-router-eval/pull/30) | Available for Claude | — |
+| [14369 · Composite CDS units](https://github.com/astropy/astropy/issues/14355) | Hard | HTTP 524 after 127.74 s. Model and charge unknown. No candidate tests ran. | No patch | Available for Claude | — |
+
 ## Pilot fixtures
 
 | Repository task | Codex · Architect / Liquid Inference | Greptile · Codex | Claude · OpenRouter | Greptile · Claude |
