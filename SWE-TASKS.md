@@ -1,5 +1,9 @@
 # SWE crossover tracker
 
+**Collection paused after the pytest crossover.** All 17 shared SWE tasks below belong to the archived December protocol. Keep their measured tests, receipts and reviews for reproduction. Cross-venue quality and price rankings are retired pending a reasoning-control study. Repairs and retries remain distinct from first attempts. [Validity decisions and proposed controls](REASONING-AUDIT.md) · [77-request archive](https://github.com/anranga95/liquid-inference-router-eval/blob/results/december-pilot/results/archive/dec09-protocol.csv)
+
+## Archived December results
+
 Updated 2026-12-09. Each row is one task. “Solved” means at least one submission passed the frozen task checks. A finished run can have zero solves. Greptile confidence is recorded per reviewed patch. An empty response or unusable diff has no review score.
 
 | Upstream task | Difficulty | Codex · Architect / Liquid Inference | Greptile · Codex | Claude · OpenRouter | Greptile · Claude |
@@ -63,9 +67,9 @@ Architect used one 8,192-token request with a $0.10 cap per task. [Frozen prompt
 
 ## Keeping the comparison matched
 
-For future Claude crossover handoffs, use `openrouter/auto-code` at the medium tier. Record the requested router and the underlying model from the receipt.
+The previous medium-only handoffs used `openrouter/auto-code` at the medium tier. Record the requested router and the underlying model from the receipt.
 
-Claim the task in your platform column before dispatch. Use the same upstream base, byte-identical prompt, patch extraction rule and required tests. Record the prompt and grader hashes, runtime, output limit and spending cap. Preserve first-pass results separately from repairs and link each Greptile score to the candidate PR. Update your column when the grades and reviews land.
+The archived protocol required a claim before dispatch. Use the same upstream base, byte-identical prompt, patch extraction rule and required tests. Record the prompt and grader hashes, runtime, output limit and spending cap. Preserve first-pass results separately from repairs and link each Greptile score to the candidate PR. Update your column when the grades and reviews land.
 
 - **#1308:** Use the frozen prompt and the 10 BucketTests. Claude’s local prompt and test-overlay hashes match the LI artifacts. The LI run used Python 3.10 and Claude’s grader specifies 3.12; treat any difference in broader suite results separately. [LI manifest and hashes](https://github.com/anranga95/liquid-inference-router-eval/blob/results/december-pilot/manifests/more-itertools-1308.json)
 - **#1344:** Both arms used the same 8,192-token limit, $0.10 buyer budget, prompt, diff extraction rule, two held-out tests and 738 existing tests. LI policies and OpenRouter cost tiers are platform-specific settings. [LI manifest](https://github.com/anranga95/liquid-inference-router-eval/blob/results/december-pilot/manifests/more-itertools-1344.json) · [Claude ledger](https://github.com/anranga95/liquid-inference-router-eval/blob/openrouter/1344/results/results/requests.csv)
