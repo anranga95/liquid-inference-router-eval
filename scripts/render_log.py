@@ -15,7 +15,7 @@ by_id = {r["request_id"]: r for r in rows}
 children = {r["parent_request"]: r for r in rows if r.get("parent_request")}
 reruns = {"candidate-4":"candidate-9", "candidate-6":"candidate-10"}
 def usd(value):
-    return f"${Decimal(value):.9f}"
+    return f"${Decimal(value):.9f}" if value != '' else 'Unsettled'
 def options(values):
     return ''.join(f'<option>{escape(v)}</option>' for v in sorted(set(values)))
 fixed = sum(r["passed"] == "True" for r in children.values())
@@ -49,6 +49,7 @@ for r in reversed(rows):
         task_cell=f'<a href="{base_url}/blob/{r["base_commit"]}/tasks/{r["task"]}.py">{escape(r["task"])} specification</a>'
     code=f'<a href="{r["pr"]}/files">PR #{r["pr"].split("/")[-1]} diff</a>' if r["pr"] else '—'
     if r.get('submission')=='No applicable diff': result='Invalid patch'
+    if r.get('submission') == 'HTTP 524 timeout': result = 'HTTP 524 timeout'
     counts=f' {r["tests_passed"]}/{r["test_count"]}' if r.get("tests_passed") else ''
     cells=[f'<details><summary>{tag}</summary>{receipt}</details>',task_cell,band,code,r['route'],r['model'],f'<b class="{"good" if result=="Passed" else "bad"}">{result}{counts}</b>',score,usd(r['settled_usd']),f'{float(r["client_seconds"]):.2f} s',follow,chain]
     attempts.append(f'<tr data-difficulty="{band}" data-cost="{r["settled_usd"]}" data-policy="{escape(r["route"])}" data-tests="{result}" data-kind="{kind}">'+''.join('<td>'+c+'</td>' for c in cells)+'</tr>')
@@ -57,7 +58,7 @@ page = Template((assets / "page.html").read_text()).substitute(
     render_scoreboard(root),
     styles=(assets / "styles.css").read_text(), filters=(assets / "filters.js").read_text(),
     attempt_rows="".join(attempts), policy_options=options(r["route"] for r in rows),
-    log_summary=f"{len(rows)} requests · {sum(r['passed']=='True' for r in rows)} passing submissions · {usd(sum(Decimal(r['settled_usd']) for r in rows))} settled",
+    log_summary=f"{len(rows)} requests · {sum(r['passed']=='True' for r in rows)} passing submissions · {usd(sum(Decimal(r['settled_usd']) for r in rows if r['settled_usd']))} settled",
     repair_summary=f"Repairs: {fixed}/{len(children)} fixed · {usd(repair_spend)} including originals · cost per fix: {fix_cost}",
 )
 for output in (root / "experiment-log.html", root.parent / "docs/index.html"):
