@@ -9,7 +9,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1] / "results"
 repo = "anranga95/liquid-inference-router-eval"
-rows = [r for r in csv.DictReader((root / "requests.csv").open()) if r["repository"] in (repo, "astropy/astropy")]
+rows = [r for r in csv.DictReader((root / "requests.csv").open()) if r["repository"] in (repo, "astropy/astropy", "pydata/xarray")]
 tasks = {t["instance_id"]:t for t in json.loads((root.parent/"manifests/difficulty-sample.json").read_text())["tasks"]}
 by_id = {r["request_id"]: r for r in rows}
 children = {r["parent_request"]: r for r in rows if r.get("parent_request")}
@@ -51,7 +51,8 @@ for r in reversed(rows):
     base_url=f'https://github.com/{repo}'
     if t:
         n=t['instance_id'].split('-')[-1]
-        task_cell=f'<strong>Astropy · {escape(t["task"].splitlines()[0])}</strong><br><a href="{base_url}/blob/results/december-pilot/manifests/astropy/{n}/task.md">SWE-bench {n}</a> · <a href="{t["issue"]}">Issue</a> · <a href="{t["reference_pr"]}">Upstream fix</a>'
+        project=r["repository"].split("/")[-1]
+        task_cell=f'<strong>{escape(project.capitalize())} · {escape(t["task"].splitlines()[0])}</strong><br><a href="{base_url}/blob/results/december-pilot/manifests/{project}/{n}/task.md">SWE-bench {n}</a> · <a href="{t["issue"]}">Issue</a> · <a href="{t["reference_pr"]}">Upstream fix</a>'
     else:
         task_cell=f'<a href="{base_url}/blob/{r["base_commit"]}/tasks/{r["task"]}.py">{escape(r["task"])} specification</a>'
     code=f'<a href="{r["pr"]}/files">PR #{r["pr"].split("/")[-1]} diff</a>' if r["pr"] else '—'
