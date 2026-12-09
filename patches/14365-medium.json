@@ -1,0 +1,8 @@
+{
+  "task": "14365",
+  "label": "14365-medium",
+  "status": "applicable",
+  "paths": [
+    "astropy/io/ascii/qdp.py"
+  ]
+}

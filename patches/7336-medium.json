@@ -1,0 +1,8 @@
+{
+  "task": "7336",
+  "label": "7336-medium",
+  "status": "applicable",
+  "paths": [
+    "astropy/units/decorators.py"
+  ]
+}

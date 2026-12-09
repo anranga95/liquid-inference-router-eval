@@ -1,0 +1,15 @@
+{
+  "task": "14365",
+  "label": "14365-medium",
+  "required": 9,
+  "passed": 8,
+  "solved": false,
+  "not_passed": [
+    "astropy/io/ascii/tests/test_qdp.py::test_roundtrip[True]"
+  ],
+  "RESET_HEAD": "7269fa3e33e8d02485a647da91a5a2a60a06af61",
+  "CANDIDATE_APPLY": "ok",
+  "TESTPATCH_APPLY": "ok",
+  "PYTEST_EXIT": "1",
+  "DOCKER_EXIT": "0"
+}

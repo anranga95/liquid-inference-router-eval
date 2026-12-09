@@ -1,0 +1,16 @@
+{
+  "task": "14369",
+  "label": "baseline",
+  "required": 738,
+  "passed": 735,
+  "solved": false,
+  "not_passed": [
+    "astropy/units/tests/test_format.py::test_cds_grammar[strings4-unit4]",
+    "astropy/units/tests/test_format.py::test_cds_grammar[strings6-unit6]",
+    "astropy/units/tests/test_format.py::test_cds_grammar_fail[km/s.Mpc-1]"
+  ],
+  "RESET_HEAD": "fa4e8d1cd279acf9b24560813c8652494ccd5922",
+  "TESTPATCH_APPLY": "ok",
+  "PYTEST_EXIT": "1",
+  "DOCKER_EXIT": "0"
+}

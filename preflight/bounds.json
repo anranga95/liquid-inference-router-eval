@@ -1,0 +1,31 @@
+{
+ "7336": {
+  "prompt_bytes": 10311,
+  "input_token_bound": 11811,
+  "max_price_prompt_per_M": 0.9,
+  "max_price_completion_per_M": 8.5,
+  "worst_case_usd": 0.080262,
+  "in_box_models": 276,
+  "cache_write_violators_excluded": []
+ },
+ "14365": {
+  "prompt_bytes": 21677,
+  "input_token_bound": 23177,
+  "max_price_prompt_per_M": 0.9,
+  "max_price_completion_per_M": 8.5,
+  "worst_case_usd": 0.090491,
+  "in_box_models": 276,
+  "cache_write_violators_excluded": []
+ },
+ "14369": {
+  "prompt_bytes": 19219,
+  "input_token_bound": 20719,
+  "max_price_prompt_per_M": 0.9,
+  "max_price_completion_per_M": 8.5,
+  "worst_case_usd": 0.088279,
+  "in_box_models": 276,
+  "cache_write_violators_excluded": []
+ },
+ "total_worst_case_usd": 0.259032,
+ "note": "Uniform $0.90/M prompt cap, same as round two."
+}

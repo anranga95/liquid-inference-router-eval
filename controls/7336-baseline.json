@@ -1,0 +1,14 @@
+{
+  "task": "7336",
+  "label": "baseline",
+  "required": 340,
+  "passed": 339,
+  "solved": false,
+  "not_passed": [
+    "astropy/units/tests/test_quantity_annotations.py::test_return_annotation_none"
+  ],
+  "RESET_HEAD": "732d89c2940156bdc0e200bb36dc38b5e424bcba",
+  "TESTPATCH_APPLY": "ok",
+  "PYTEST_EXIT": "1",
+  "DOCKER_EXIT": "0"
+}
