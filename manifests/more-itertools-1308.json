@@ -6,10 +6,22 @@
   "source_path": "more_itertools/more.py",
   "grader_only": {
     "test_revision": "67fcf640477c78605580f5ee703a54c73c1e7a8a",
-    "overlay_from_test_revision": ["tests/test_more.py"],
+    "overlay_from_test_revision": [
+      "tests/test_more.py"
+    ],
     "test_command": "python3 -B -m unittest tests.test_more.BucketTests.test_falsey_validator_is_honoured",
     "verified_on": "Python 3.10.12",
     "base_result": "1 assertion failure",
     "upstream_fixed_result": "1 passed"
+  },
+  "experiment": {
+    "prompt_file": "more-itertools-1308-prompt.txt",
+    "prompt_sha256": "14fbc312e7f37b194efdffe699a8e9147b212d9e18d0f3fcf9c8c97e2e6bdd78",
+    "candidate_context": "Original bucket class only; complete replacement class requested in one turn",
+    "test_command": "python3 -B -m unittest tests.test_more.BucketTests",
+    "test_overlay": "tests/test_more.py from grader_only.test_revision",
+    "max_completion_tokens": 8192,
+    "request_cap_usd": "0.10",
+    "review_base": "baseline/more-itertools-1308"
   }
 }
