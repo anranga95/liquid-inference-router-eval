@@ -48,10 +48,13 @@
       "instance_id": "astropy__astropy-14995",
       "base_commit": "b16c7d12ccbc7b2d20364b89fb44285bcbfede54",
       "task": "In v5.3, NDDataRef mask propagation fails when one of the operand does not have a mask",
-      "status": "paired single-policy batch",
+      "status": "Architect graded",
       "issue": "https://github.com/astropy/astropy/issues/14978",
       "reference_pr": "https://github.com/astropy/astropy/pull/14995",
-      "context_file": "astropy/nddata/mixins/ndarithmetic.py"
+      "context_file": "astropy/nddata/mixins/ndarithmetic.py",
+      "baseline_tests_passed": 179,
+      "gold_tests_passed": 180,
+      "required_tests": 180
     },
     {
       "study_band": "medium",
@@ -59,10 +62,13 @@
       "instance_id": "astropy__astropy-14182",
       "base_commit": "a5917978be39d13cd90b517e1de4e7a539ffaa48",
       "task": "Please support header rows in RestructuredText output",
-      "status": "paired single-policy batch",
+      "status": "Architect graded",
       "issue": "https://github.com/astropy/astropy/issues/14181",
       "reference_pr": "https://github.com/astropy/astropy/pull/14182",
-      "context_file": "astropy/io/ascii/rst.py"
+      "context_file": "astropy/io/ascii/rst.py",
+      "baseline_tests_passed": 9,
+      "gold_tests_passed": 10,
+      "required_tests": 10
     },
     {
       "study_band": "hard",
@@ -70,10 +76,13 @@
       "instance_id": "astropy__astropy-13579",
       "base_commit": "0df94ff7097961e92fd7812036a24b145bc13ca8",
       "task": "Inconsistent behavior of `world_to_pixel` in `SlicedLowLevelWCS` ",
-      "status": "paired single-policy batch",
+      "status": "Architect graded",
       "issue": "https://github.com/astropy/astropy/issues/13488",
       "reference_pr": "https://github.com/astropy/astropy/pull/13579",
-      "context_file": "astropy/wcs/wcsapi/wrappers/sliced_wcs.py"
+      "context_file": "astropy/wcs/wcsapi/wrappers/sliced_wcs.py",
+      "baseline_tests_passed": 40,
+      "gold_tests_passed": 41,
+      "required_tests": 41
     }
   ]
 }
