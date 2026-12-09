@@ -26,8 +26,8 @@ for run in runs:
         records.append(dict(
             parent_request=outcome.get("parent_request", ""),
             prompt_sha256=hashlib.sha256(request["messages"][-1]["content"].encode()).hexdigest(),
-            review_base="baseline/more-itertools-1308" if outcome["task"] == "more-itertools-1308" else "main",
-            test_count=count[1] if count else "", test_exit=outcome.get("returncode"),
+            review_base="baseline/" + outcome["task"] if outcome["task"].startswith("more-itertools-") else "main",
+            test_count=sum(int(n) for n in re.findall(r"Ran (\d+) tests?", grade.read_text())) if count else "", test_exit=outcome.get("returncode"),
             run=run.name, repository=spec.get("repository", "anranga95/liquid-inference-router-eval"),
             base_commit=spec["base"], test_sha256=spec["test_sha"],
             client_seconds=transport.get("client_elapsed_seconds"),
