@@ -127,8 +127,10 @@
         "astropy/units/format/cds_parsetab.py"
       ],
       "prompt_sha256": "682a1c4ea8794e4973174f1974f2cb40adb162625dbf668429b51de2ada3564f",
-      "required_tests": 735,
-      "status": "frozen"
+      "required_tests": 738,
+      "status": "frozen",
+      "dataset_labels": 735,
+      "grader_note": "16 dataset labels truncate parameter values at whitespace. Exact matches plus all collected node IDs with the matching whitespace-delimited label yield 738 unique tests."
     }
   ]
 }
