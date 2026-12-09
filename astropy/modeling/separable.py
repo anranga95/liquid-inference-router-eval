@@ -168,7 +168,7 @@ def _arith_oper(left, right):
     return result
 
 
-def _coord_matrix(model, pos, noutp):
+def _coord_matrix(model, pos, noutp, ninp):
     """
     Create an array representing inputs and outputs of a simple model.
 
@@ -189,24 +189,24 @@ def _coord_matrix(model, pos, noutp):
     if isinstance(model, Mapping):
         axes = []
         for i in model.mapping:
-            axis = np.zeros((model.n_inputs,))
+            axis = np.zeros((ninp,))
             axis[i] = 1
             axes.append(axis)
         m = np.vstack(axes)
-        mat = np.zeros((noutp, model.n_inputs))
+        mat = np.zeros((noutp, ninp))
         if pos == 'left':
-            mat[: model.n_outputs, :model.n_inputs] = m
+            mat[: model.n_outputs, :ninp] = m
         else:
-            mat[-model.n_outputs:, -model.n_inputs:] = m
+            mat[-model.n_outputs:, -ninp:] = m
         return mat
     if not model.separable:
         # this does not work for more than 2 coordinates
-        mat = np.zeros((noutp, model.n_inputs))
+        mat = np.zeros((noutp, ninp))
         if pos == 'left':
-            mat[:model.n_outputs, : model.n_inputs] = 1
+            mat[:model.n_outputs, :ninp] = 1
         else:
-            mat[-model.n_outputs:, -model.n_inputs:] = 1
-    else:
+            mat[-model.n_outputs:, -ninp:] = 1
+    else: # simple separable model
         mat = np.zeros((noutp, model.n_inputs))
 
         for i in range(model.n_inputs):
@@ -233,20 +233,18 @@ def _cstack(left, right):
     """
     noutp = _compute_n_outputs(left, right)
 
-    if isinstance(left, Model):
-        cleft = _coord_matrix(left, 'left', noutp)
-    else:
-        cleft = np.zeros((noutp, left.shape[1]))
-        cleft[: left.shape[0], : left.shape[1]] = left
-    if isinstance(right, Model):
-        cright = _coord_matrix(right, 'right', noutp)
-    else:
-        cright = np.zeros((noutp, right.shape[1]))
-        cright[-right.shape[0]:, -right.shape[1]:] = 1
+    ninp = left.shape[1] if isinstance(left, np.ndarray) else left.n_inputs
+    cleft = _coord_matrix(left, 'left', noutp, ninp) if isinstance(left, Model) else np.hstack([left, np.zeros((left.shape[0], ninp - left.shape[1]))])
 
-    return np.hstack([cleft, cright])
+    ninp_right = right.shape[1] if isinstance(right, np.ndarray) else right.n_inputs
+    cright = _coord_matrix(right, 'right', noutp, ninp_right) if isinstance(right, Model) else np.hstack([np.zeros((right.shape[0], ninp - right.shape[1])), right])
 
+    # If the right model has fewer inputs than the left model, then we need to pad it.
+    # If the left model has fewer inputs than the right model, then we need to pad it.
+    padded_cleft = np.hstack([cleft, np.zeros((noutp, ninp - cleft.shape[1]))]) if cleft.shape[1] < ninp else cleft
+    padded_cright = np.hstack([cright, np.zeros((noutp, ninp - cright.shape[1]))]) if cright.shape[1] < ninp else cright
 
+    return np.hstack([padded_cleft, padded_cright])
 def _cdot(left, right):
     """
     Function corresponding to "|" operation.
@@ -269,11 +267,15 @@ def _cdot(left, right):
         Return ``n_inputs``, ``n_outputs`` for a model or coord_matrix.
         """
         if isinstance(input, Model):
-            coords = _coord_matrix(input, position, input.n_outputs)
-        else:
-            coords = input
-        return coords
-
+            # For a compound model's sub-model, we need to know the total
+            # number of inputs to the compound model to correctly size the
+            # output matrix.
+            if isinstance(input, CompoundModel):
+                total_inputs = input.n_inputs
+            else:
+                total_inputs = input.n_inputs
+            return _coord_matrix(input, position, input.n_outputs, total_inputs)
+        return input
     cleft = _n_inputs_outputs(left, 'left')
     cright = _n_inputs_outputs(right, 'right')
 
@@ -287,6 +289,14 @@ def _cdot(left, right):
     return result
 
 
+# This is a helper function that calculates the separability matrix for a
+# simple model. It determines whether the outputs of a model are separable
+# based on its inputs. For a simple model, each output is separable if it
+# depends on only one input.
+#
+# The function takes the model, its position in the compound model tree,
+# the total number of outputs of the compound model, and the total number
+# of inputs to the compound model as arguments.
 def _separable(transform):
     """
     Calculate the separability of outputs.
@@ -304,11 +314,15 @@ def _separable(transform):
     if (transform_matrix := transform._calculate_separability_matrix()) is not NotImplemented:
         return transform_matrix
     elif isinstance(transform, CompoundModel):
-        sepleft = _separable(transform.left)
-        sepright = _separable(transform.right)
+        # For compound models, recursively calculate the separability matrix
+        # of the left and right sub-models and combine them using the operator's function.
+        sepleft = _separable(transform.left) # Pass the left sub-model
+        sepright = _separable(transform.right) # Pass the right sub-model
         return _operators[transform.op](sepleft, sepright)
     elif isinstance(transform, Model):
-        return _coord_matrix(transform, 'left', transform.n_outputs)
+        # For simple models, use _coord_matrix to create the initial separability matrix.
+        # The matrix will have dimensions (n_outputs, n_inputs) for the simple model.
+        return _coord_matrix(transform, 'left', transform.n_outputs, transform.n_inputs)
 
 
 # Maps modeling operators to a function computing and represents the
