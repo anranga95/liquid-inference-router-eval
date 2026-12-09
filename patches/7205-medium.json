@@ -1,0 +1,8 @@
+{
+  "task": "7205",
+  "label": "7205-medium",
+  "status": "applicable",
+  "paths": [
+    "src/_pytest/setuponly.py"
+  ]
+}

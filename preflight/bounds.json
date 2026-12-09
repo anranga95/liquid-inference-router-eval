@@ -1,0 +1,31 @@
+{
+ "7205": {
+  "prompt_bytes": 6780,
+  "input_token_bound": 8280,
+  "max_price_prompt_per_M": 0.9,
+  "max_price_completion_per_M": 8.5,
+  "worst_case_usd": 0.077084,
+  "in_box_models": 276,
+  "cache_write_violators_excluded": []
+ },
+ "10051": {
+  "prompt_bytes": 31479,
+  "input_token_bound": 32979,
+  "max_price_prompt_per_M": 0.9,
+  "max_price_completion_per_M": 8.5,
+  "worst_case_usd": 0.099313,
+  "in_box_models": 276,
+  "cache_write_violators_excluded": []
+ },
+ "5631": {
+  "prompt_bytes": 12329,
+  "input_token_bound": 13829,
+  "max_price_prompt_per_M": 0.9,
+  "max_price_completion_per_M": 8.5,
+  "worst_case_usd": 0.082078,
+  "in_box_models": 276,
+  "cache_write_violators_excluded": []
+ },
+ "total_worst_case_usd": 0.51695,
+ "note": "Uniform $0.90/M prompt cap for both tiers on every task, same filters as the Astropy and xarray Auto Code rounds."
+}

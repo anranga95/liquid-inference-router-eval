@@ -1,0 +1,14 @@
+{
+  "task": "10051",
+  "label": "baseline",
+  "required": 16,
+  "passed": 15,
+  "solved": false,
+  "not_passed": [
+    "testing/logging/test_fixture.py::test_clear_for_call_stage"
+  ],
+  "RESET_HEAD": "aa55975c7d3f6c9f6d7f68accc41bb7cadf0eb9a",
+  "TESTPATCH_APPLY": "ok",
+  "PYTEST_EXIT": "1",
+  "DOCKER_EXIT": "0"
+}

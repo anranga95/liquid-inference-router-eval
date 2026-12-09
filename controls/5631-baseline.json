@@ -1,0 +1,14 @@
+{
+  "task": "5631",
+  "label": "baseline",
+  "required": 16,
+  "passed": 15,
+  "solved": false,
+  "not_passed": [
+    "testing/python/integration.py::TestMockDecoration::test_mock_sentinel_check_against_numpy_like"
+  ],
+  "RESET_HEAD": "cb828ebe70b4fa35cd5f9a7ee024272237eab351",
+  "TESTPATCH_APPLY": "ok",
+  "PYTEST_EXIT": "1",
+  "DOCKER_EXIT": "0"
+}
