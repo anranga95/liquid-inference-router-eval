@@ -67,8 +67,23 @@ def num_mock_patch_args(function):
     mock_modules = [sys.modules.get("mock"), sys.modules.get("unittest.mock")]
     if any(mock_modules):
         sentinels = [m.DEFAULT for m in mock_modules if m is not None]
+
+        def _is_default_sentinel(new):
+            # "new in sentinels" relies on ==, which may raise or return an
+            # object whose truth value is ambiguous (e.g. numpy arrays).
+            # Compare defensively: identity first, then a guarded equality.
+            for sentinel in sentinels:
+                if new is sentinel:
+                    return True
+                try:
+                    if bool(new == sentinel):
+                        return True
+                except Exception:
+                    pass
+            return False
+
         return len(
-            [p for p in patchings if not p.attribute_name and p.new in sentinels]
+            [p for p in patchings if not p.attribute_name and _is_default_sentinel(p.new)]
         )
     return len(patchings)
 
