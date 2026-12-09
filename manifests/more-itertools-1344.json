@@ -1,0 +1,25 @@
+{
+  "issue": "https://github.com/more-itertools/more-itertools/issues/1344",
+  "base": "08dca284ba5446a026afdc34067b658f9da989eb",
+  "prompt_sha256": "7c73fa1b5dc996a69b65373221cd400de999b9455b949743e053dbeb7aef4c70",
+  "grader_files": {
+    "apply_and_grade.sh": "f4cfaa15b956839f6b4610f6e2b7e523d58fbb3e1fe5bcc9b30789ca8b474ffb",
+    "grader/base_tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "grader/base_tests/test_more.py": "586cdd87b4dff22c604adca5aeb9d70d027059a0d0e09c8c887dca72ec649141",
+    "grader/grade.sh": "c5f24405b0f4b3930c60270cd399a57dfec8a17e0698c6c57e1497cecaf51997",
+    "grader/test_issue1344_heldout.py": "0c5c3cc4a3d68cc0ebd9ebf6c5c3bb57d33fc2b2a3dab08122770fe54d76c80c"
+  },
+  "policy": [
+    "economy",
+    "balanced"
+  ],
+  "output_limit": 8192,
+  "buyer_cap_usd": "0.10",
+  "results": {
+    "candidate-15": "empty submission",
+    "candidate-16": {
+      "held_out": "2/2",
+      "existing": "738/738"
+    }
+  }
+}
