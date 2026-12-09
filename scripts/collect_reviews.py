@@ -18,7 +18,7 @@ for row in rows:
     row.update(pr="", reviewed_commit="", confidence_out_of_5="", findings="", review_status="empty submission")
     if not branch:
         continue
-    prs = gh("pr", "list", "--base", "main", "--head", branch, "--state", "all",
+    prs = gh("pr", "list", "--base", row.get("review_base") or "main", "--head", branch, "--state", "all",
              "--json", "number,url,headRefOid,body,isCrossRepository")
     prs = [pr for pr in prs if not pr["isCrossRepository"]]
     row["review_status"] = "pending"

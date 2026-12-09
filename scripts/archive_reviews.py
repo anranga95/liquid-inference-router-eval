@@ -10,5 +10,5 @@ with open("results/requests.csv") as stream:
             "gh", "pr", "view", row["pr"], "--json", "state,headRefOid,headRefName,baseRefName",
             "--jq", '[.state,.headRefOid,.headRefName,.baseRefName]|@tsv'
         ], text=True).strip().split("\t")
-        if fields == ["OPEN", row["reviewed_commit"], row["review_branch"], "main"] and fields[2].startswith("review/candidate-"):
+        if fields == ["OPEN", row["reviewed_commit"], row["review_branch"], row.get("review_base") or "main"] and fields[2].startswith("review/candidate-"):
             subprocess.run(["gh", "pr", "close", row["pr"]], check=True)

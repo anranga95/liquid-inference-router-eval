@@ -1,5 +1,7 @@
 """Export allowlisted fields from a local run. Supply its directory and output path."""
 import csv
+import hashlib
+import re
 import json
 import sys
 from pathlib import Path
@@ -19,7 +21,12 @@ for run in runs:
         choice = response["choices"][0]
         auto = receipt["addressing"].get("auto", {})
         content = choice["message"].get("content") or ""
+        grade = run / outcome["tag"] / "grade.log"
+        count = re.search(r"Ran (\d+) tests?", grade.read_text() if grade.exists() else "")
         records.append(dict(
+            prompt_sha256=hashlib.sha256(request["messages"][-1]["content"].encode()).hexdigest(),
+            review_base="baseline/more-itertools-1308" if outcome["task"] == "more-itertools-1308" else "main",
+            test_count=count[1] if count else "", test_exit=outcome.get("returncode"),
             run=run.name, repository=spec.get("repository", "anranga95/liquid-inference-router-eval"),
             base_commit=spec["base"], test_sha256=spec["test_sha"],
             client_seconds=transport.get("client_elapsed_seconds"),
