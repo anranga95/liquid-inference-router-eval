@@ -30,6 +30,16 @@ Architect used one 8,192-token request with a $0.10 cap per task. [Frozen prompt
 | [14365 · Lowercase QDP commands](https://github.com/astropy/astropy/issues/14363) | Medium | Kimi K3.1 Pro · 8/9 · $0.010332 · 14.30 s. One Kimi repair passed 8/9 in 5.54 s. Lowercase `no` still fails. Repair $0.011820138. Second repair with pytest output solved 9/9 in 8.02 s for $0.012662574. Three-attempt total $0.034814712. | [Original 3/5](https://github.com/anranga95/liquid-inference-router-eval/pull/30), [repair 5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/31), [second repair 5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/34) | [Unsolved](https://github.com/anranga95/liquid-inference-router-eval/blob/80d5fc0702b9e2badec1b6e5f198fc4ff4c025e5/README.md) · Auto Code medium (deepseek-v4.1-flash) · 8/9 · $0.001782960 | [5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/33) |
 | [14369 · Composite CDS units](https://github.com/astropy/astropy/issues/14355) | Hard | First attempt timed out after 127.74 s, charge unknown. Balanced retry selected Kimi K3.1 Pro: $0.028716728, 44.57 s. Output hit 8,192 tokens mid-diff, so none of the 738 tests ran. | No reviewable patch on either attempt | [Unsolved](https://github.com/anranga95/liquid-inference-router-eval/blob/80d5fc0702b9e2badec1b6e5f198fc4ff4c025e5/README.md) · Auto Code medium empty (8,192 tokens all reasoning) · 0/738 · $0.004296880 · [receipt](https://github.com/anranga95/liquid-inference-router-eval/blob/80d5fc0702b9e2badec1b6e5f198fc4ff4c025e5/receipts/14369-medium.json) | None: empty response |
 
+## xarray · Balanced and Auto Code medium
+
+[Claude handoff](handoffs/claude-xarray-auto-code-medium.md)
+
+| SWE-bench task | Difficulty | Architect balanced | Greptile | OpenRouter Auto Code medium | Greptile |
+|---|---|---|---|---|---|
+| [xarray 4629](https://github.com/pydata/xarray/issues/4627) | Easy | Running | Pending | Available for Claude | — |
+| [xarray 3151](https://github.com/pydata/xarray/issues/3150) | Medium | Running | Pending | Available for Claude | — |
+| [xarray 6992](https://github.com/pydata/xarray/issues/6946) | Hard | Running | Pending | Available for Claude | — |
+
 ## Pilot fixtures
 
 | Repository task | Codex · Architect / Liquid Inference | Greptile · Codex | Claude · OpenRouter | Greptile · Claude |
