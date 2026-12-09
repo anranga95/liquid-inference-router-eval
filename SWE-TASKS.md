@@ -44,6 +44,16 @@ Architect used one 8,192-token request with a $0.10 cap per task. [Frozen prompt
 
 **#6992 · Architect / Kimi K3.1 Pro.** Kimi repair with pytest output: 945/957, 0 of 12 failures fixed, 0 new failures. $0.017359384 in 7.65 s, $0.028741926 combined. [Greptile 5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/38)
 
+## pytest · Three Architect policies and two Auto Code tiers
+
+[Claude handoff](handoffs/claude-pytest-low-medium.md)
+
+| SWE-bench task | Band | Architect cheapest / economy / balanced | OpenRouter low / medium |
+|---|---|---|---|
+| [pytest-dev__pytest-7205](https://github.com/pytest-dev/pytest/pull/7205) | easy | Running | Available for Claude |
+| [pytest-dev__pytest-10051](https://github.com/pytest-dev/pytest/issues/9877) | medium | Running | Available for Claude |
+| [pytest-dev__pytest-5631](https://github.com/pytest-dev/pytest/issues/5606) | medium | Running | Available for Claude |
+
 ## Pilot fixtures
 
 | Repository task | Codex · Architect / Liquid Inference | Greptile · Codex | Claude · OpenRouter | Greptile · Claude |
