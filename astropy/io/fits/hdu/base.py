@@ -867,6 +867,7 @@ class _ValidHDU(_BaseHDU, _Verify):
         self._checksum_valid = None
         self._datasum = None
         self._datasum_valid = None
+        self._checksum_when = {}
 
         if name is not None:
             self.name = name
@@ -960,7 +961,9 @@ class _ValidHDU(_BaseHDU, _Verify):
             data = self.data.copy()
         else:
             data = None
-        return self.__class__(data=data, header=self._header.copy())
+        hdu = self.__class__(data=data, header=self._header.copy())
+        hdu._checksum_when = self._checksum_when.copy()
+        return hdu
 
     def _verify(self, option="warn"):
         errs = _ErrList([], unit="Card")
@@ -1213,7 +1216,10 @@ class _ValidHDU(_BaseHDU, _Verify):
         cs = self._calculate_datasum()
 
         if when is None:
+            self._checksum_when.pop(datasum_keyword, None)
             when = f"data unit checksum updated {self._get_timestamp()}"
+        else:
+            self._checksum_when[datasum_keyword] = when
 
         self._header[datasum_keyword] = (str(cs), when)
         return cs
@@ -1262,7 +1268,10 @@ class _ValidHDU(_BaseHDU, _Verify):
             data_cs = self._calculate_datasum()
 
         if when is None:
+            self._checksum_when.pop(checksum_keyword, None)
             when = f"HDU checksum updated {self._get_timestamp()}"
+        else:
+            self._checksum_when[checksum_keyword] = when
 
         # Add the CHECKSUM card to the header with a value of all zeros.
         if datasum_keyword in self._header:
@@ -1357,6 +1366,8 @@ class _ValidHDU(_BaseHDU, _Verify):
         if self._output_checksum == "remove":
             self._header.remove(checksum_keyword, ignore_missing=True)
             self._header.remove(datasum_keyword, ignore_missing=True)
+            self._checksum_when.pop(checksum_keyword, None)
+            self._checksum_when.pop(datasum_keyword, None)
         elif (
             modified
             or self._new
@@ -1371,11 +1382,37 @@ class _ValidHDU(_BaseHDU, _Verify):
             )
         ):
             if self._output_checksum == "datasum":
-                self.add_datasum(datasum_keyword=datasum_keyword)
-            elif self._output_checksum:
-                self.add_checksum(
-                    checksum_keyword=checksum_keyword, datasum_keyword=datasum_keyword
+                datasum_when = (
+                    self._checksum_when.get(datasum_keyword)
+                    if datasum_keyword in self._header
+                    else None
                 )
+                self.add_datasum(when=datasum_when, datasum_keyword=datasum_keyword)
+            elif self._output_checksum:
+                datasum_when = (
+                    self._checksum_when.get(datasum_keyword)
+                    if datasum_keyword in self._header
+                    else None
+                )
+                checksum_when = (
+                    self._checksum_when.get(checksum_keyword)
+                    if checksum_keyword in self._header
+                    else None
+                )
+                if datasum_when != checksum_when:
+                    self.add_datasum(when=datasum_when, datasum_keyword=datasum_keyword)
+                    self.add_checksum(
+                        when=checksum_when,
+                        override_datasum=True,
+                        checksum_keyword=checksum_keyword,
+                        datasum_keyword=datasum_keyword,
+                    )
+                else:
+                    self.add_checksum(
+                        when=checksum_when,
+                        checksum_keyword=checksum_keyword,
+                        datasum_keyword=datasum_keyword,
+                    )
 
     def _get_timestamp(self):
         """
