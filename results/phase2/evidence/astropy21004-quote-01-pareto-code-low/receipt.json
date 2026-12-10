@@ -1,0 +1,303 @@
+{
+  "label": "pareto-code-low",
+  "batch": "astropy21004-quote-01",
+  "replicate": 1,
+  "router": "pareto-code",
+  "venue": "OpenRouter Pareto Code",
+  "request_id": "gen-1796940679-9Kz2IZdtkzBUcNmFUGcf",
+  "http_status": 200,
+  "dispatch_utc": "2026-12-10T22:11:19.208+00:00",
+  "t_end_utc": "2026-12-10T22:11:32Z",
+  "client_wall_s": 13.744,
+  "session_id": "orp2-astropy21004-quote-01-pareto-code-low-bffbac0141ef",
+  "generation_id": "gen-1796940679-9Kz2IZdtkzBUcNmFUGcf",
+  "request_settings": {
+    "model": "openrouter/pareto-code",
+    "exchange": null
+  },
+  "request_body_sans_prompt": {
+    "model": "openrouter/pareto-code",
+    "messages": "[frozen prompt, sha256 in block]",
+    "session_id": "orp2-astropy21004-quote-01-pareto-code-low-bffbac0141ef",
+    "plugins": [
+      {
+        "id": "pareto-router",
+        "min_coding_score": 0.2
+      }
+    ]
+  },
+  "request_headers_extra": {
+    "X-OpenRouter-Metadata": "enabled"
+  },
+  "controls_sent": "model=openrouter/pareto-code, model, messages, session_id, plugins[pareto-router].min_coding_score only",
+  "block": {
+    "arm_order": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "arm_order_seed": null,
+    "arm_order_rule": "fixed",
+    "approved_usd": 3.75,
+    "probe_usd": 0.0,
+    "created_utc": "2026-12-10T22:11:18.357+00:00",
+    "credits_before": {
+      "total_credits": 25,
+      "total_usage": 6.237843786
+    },
+    "key_usage_delta_usd": 0.22496779999999994,
+    "exposure": {
+      "usd": 0.1481428,
+      "unknown_bills": 0,
+      "basis": "sum of arm bills"
+    },
+    "stopped": null
+  },
+  "quote_at_dispatch": {
+    "experiment_id": "astropy21004-quote-01",
+    "quote_capture_run_id": "20261210T221018Z-a32fe4",
+    "quote_capture_role": "block_dispatch",
+    "quote_manifest": "/Users/anr/cxy-collector-data/experiments/astropy21004-quote-01/20261210T221018Z-a32fe4/manifest.json",
+    "quote_manifest_sha256": "96840ca88a2c9a3bb75f5b5819ccb584364b19234ddac237a6b9f12420dd4de5",
+    "quote_age_at_dispatch_s": 54.7,
+    "clock_offset_s": 0.0,
+    "quote_evidence_at_dispatch": "fresh",
+    "other_pre_captures": [
+      {
+        "run_id": "20261210T220508Z-185d1c",
+        "role": "router_candidates",
+        "manifest_sha256": "383ff28ff8a51b90a1e06a52a2e6c01d89904079bf85bc2e05068b2d71164926",
+        "models": [
+          "anthropic/claude-opus-5.5",
+          "anthropic/claude-sonnet-5.5",
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna",
+          "x-ai/grok-4.7",
+          "openai/gpt-6.1-terra",
+          "google/gemini-4-carbon"
+        ],
+        "age_at_dispatch_s": 365.0
+      }
+    ]
+  },
+  "response_headers": {
+    "Date": "Thu, 10 Dec 2026 22:11:22 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "Server-Timing": "cfEdge;dur=25,cfOrigin;dur=0,cfWorker;dur=3005",
+    "Access-Control-Allow-Origin": "*",
+    "X-Generation-Id": "gen-1796940679-9Kz2IZdtkzBUcNmFUGcf",
+    "access-control-expose-headers": "WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray",
+    "x-openrouter-release": "api;c812d8ad-45b7-4aea-a167-0413a7d7c8af",
+    "Permissions-Policy": "payment=(self \"https://checkout.stripe.com\" \"https://connect-js.stripe.com\" \"https://js.stripe.com\" \"https://*.js.stripe.com\" \"https://hooks.stripe.com\")",
+    "Referrer-Policy": "no-referrer, strict-origin-when-cross-origin",
+    "X-Content-Type-Options": "nosniff",
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+    "Server": "cloudflare",
+    "CF-RAY": "a67f95ad8a8ecd87-ORD",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "response_sans_reasoning": {
+    "id": "gen-1796940679-9Kz2IZdtkzBUcNmFUGcf",
+    "object": "chat.completion",
+    "created": 1796940679,
+    "model": "anthropic/claude-haiku-5.5",
+    "provider": "Claude Platform on AWS",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "end_turn",
+        "message": {
+          "role": "assistant",
+          "content": "The cause is that `_update_checksum()` calls `add_datasum()` and `add_checksum()` without a `when`, so the default timestamp comment replaces whatever the user set. The fix below records a user-supplied `when` and reuses it on automatic recalculation. Nothing was run, so this is untested.\n\n```diff\n--- a/astropy/io/fits/hdu/base.py\n+++ b/astropy/io/fits/hdu/base.py\n@@ -186,6 +186,10 @@ class _BaseHDU:\n         self._new = True\n         self._output_checksum = False\n \n+        # Comment string explicitly supplied by the user via add_datasum() or\n+        # add_checksum(); reused on automatic checksum updates so that custom\n+        # comments are not overwritten by the default timestamp comments.\n+        self._checksum_when = None\n+\n         if \"DATASUM\" in self._header and \"CHECKSUM\" not in self._header:\n             self._output_checksum = \"datasum\"\n         elif \"CHECKSUM\" in self._header:\n@@ -1,6 +1,6 @@\n@@ -1,4 +1,4 @@\n-        cs = self._calculate_datasum()\n-\n-        if when is None:\n-            when = f\"data unit checksum updated {self._get_timestamp()}\"\n+        cs = self._calculate_datasum()\n+\n+        if when is None:\n+            when = f\"data unit checksum updated {self._get_timestamp()}\"\n+        else:\n+            self._checksum_when = when\nEOF\n```\n\nCorrection: the previous hunk header was malformed. Here is the complete, corrected unified diff:\n\n```diff\n--- a/astropy/io/fits/hdu/base.py\n+++ b/astropy/io/fits/hdu/base.py\n@@ -186,6 +186,10 @@ class _BaseHDU:\n         self._new = True\n         self._output_checksum = False\n \n+        # Comment string explicitly supplied by the user via add_datasum() or\n+        # add_checksum(); reused on automatic checksum updates so that custom\n+        # comments are not overwritten by the default timestamp comments.\n+        self._checksum_when = None\n+\n         if \"DATASUM\" in self._header and \"CHECKSUM\" not in self._header:\n             self._output_checksum = \"datasum\"\n         elif \"CHECKSUM\" in self._header:\n@@ -1,4 +1,4 @@\n@@ -1,4 +1,4 @@\n```\n\nI'm going to stop and give you a clean, correct diff instead of the broken one above.\n\n```diff\n--- a/astropy/io/fits/hdu/base.py\n+++ b/astropy/io/fits/hdu/base.py\n@@ -186,6 +186,10 @@ class _BaseHDU:\n         self._new = True\n         self._output_checksum = False\n \n+        # Comment string explicitly supplied by the user via add_datasum() or\n+        # add_checksum(); reused on automatic checksum updates so that custom\n+        # comments are not overwritten by the default timestamp comments.\n+        self._checksum_when = None\n+\n         if \"DATASUM\" in self._header and \"CHECKSUM\" not in self._header:\n             self._output_checksum = \"datasum\"\n         elif \"CHECKSUM\" in self._header:\n@@ -1,1 +1,1 @@\n```\n\nThe hunk headers in my attempts are wrong, so that diff will not apply. Here is the full change with correct hunks, written against the code as shown:\n\n```diff\n--- a/astropy/io/fits/hdu/base.py\n+++ b/astropy/io/fits/hdu/base.py\n@@ -186,6 +186,10 @@ class _BaseHDU:\n         self._new = True\n         self._output_checksum = False\n \n+        # Comment explicitly supplied by the user via add_datasum() or\n+        # add_checksum(); reused on automatic checksum updates so that\n+        # custom comments are not overwritten by default timestamps.\n+        self._checksum_when = None\n+\n         if \"DATASUM\" in self._header and \"CHECKSUM\" not in self._header:\n             self._output_checksum = \"datasum\"\n         elif \"CHECKSUM\" in self._header:\n@@ -1011,6 +1015,8 @@ class _ValidHDU(_BaseHDU, _Verify):\n         cs = self._calculate_datasum()\n \n         if when is None:\n             when = f\"data unit checksum updated {self._get_timestamp()}\"\n+        else:\n+            self._checksum_when = when\n \n         self._header[datasum_keyword] = (str(cs), when)\n         return cs\n@@ -1058,6 +1064,8 @@ class _ValidHDU(_BaseHDU, _Verify):\n         if when is None:\n             when = f\"HDU checksum updated {self._get_timestamp()}\"\n+        else:\n+            self._checksum_when = when\n \n         # Add the CHECKSUM card to the header with a value of all zeros.\n         if datasum_keyword in self._header:\n@@ -1130,10 +1138,11 @@ class _ValidHDU(_BaseHDU, _Verify):\n         elif (\n             modified\n             or self._new\n             or (\n                 self._output_checksum\n                 and (\n                     \"CHECKSUM\" not in self._header\n                     or \"DATASUM\" not in self._header\n                     or not self._checksum_valid\n                     or not self._datasum_valid\n                 )\n             )\n         ):\n             if self._output_checksum == \"datasum\":\n-                self.add_datasum(datasum_keyword=datasum_keyword)\n+                self.add_datasum(\n+                    when=self._checksum_when, datasum_keyword=datasum_keyword\n+                )\n             elif self._output_checksum:\n                 self.add_checksum(\n+                    when=self._checksum_when,\n                     checksum_keyword=checksum_keyword,\n                     datasum_keyword=datasum_keyword,\n                 )\n```\n\nThe hunk line numbers are approximate, so `git apply` may need `--recount` or a manual fix-up. The logic is what matters:\n\n- **Track the user's comment.** `add_datasum()` and `add_checksum()` store an explicitly supplied `when` in `self._checksum_when`.\n- **Reuse it on flush.** `_update_checksum()` passes that stored value through, so an automatic recalculation keeps the custom comment.\n- **Default behaviour is unchanged.** If the user never passed `when`, `_checksum_when` stays `None` and the timestamp comments are generated as before.",
+          "refusal": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 20518,
+      "completion_tokens": 3417,
+      "total_tokens": 23935,
+      "cost": 0.0037603,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0037603,
+        "upstream_inference_prompt_cost": 0.0020518,
+        "upstream_inference_completions_cost": 0.0017085
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1242,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "openrouter_metadata": {
+      "requested": "openrouter/pareto-code",
+      "strategy": "pareto",
+      "region": "ORD",
+      "summary": "strategy=pareto, available=10, selected=Claude Platform on AWS",
+      "attempt": 1,
+      "is_byok": false,
+      "endpoints": {
+        "total": 28,
+        "available": [
+          {
+            "provider": "Claude Platform on AWS",
+            "model": "anthropic/claude-haiku-5.5-20261007",
+            "selected": true
+          },
+          {
+            "provider": "Azure",
+            "model": "anthropic/claude-haiku-5.5-20261007",
+            "selected": false
+          },
+          {
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5-20261007",
+            "selected": false
+          },
+          {
+            "provider": "Amazon Bedrock",
+            "model": "anthropic/claude-haiku-5.5-20261007",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "anthropic/claude-haiku-5.5-20261007",
+            "selected": false
+          },
+          {
+            "provider": "OpenAI",
+            "model": "openai/gpt-6.1-terra-20261026",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "openai/gpt-6.1-terra-20261026",
+            "selected": false
+          },
+          {
+            "provider": "Azure",
+            "model": "openai/gpt-6.1-terra-20261026",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "google/gemini-4-neon-20261118",
+            "selected": false
+          },
+          {
+            "provider": "Google AI Studio",
+            "model": "google/gemini-4-neon-20261118",
+            "selected": false
+          }
+        ]
+      },
+      "generation_time": 13517,
+      "pipeline": [
+        {
+          "type": "plugin",
+          "name": "pareto-router",
+          "summary": "Routed to anthropic/claude-haiku-5.5-20261007",
+          "data": {
+            "resolved_to": "anthropic/claude-haiku-5.5-20261007",
+            "tier_requested": "low",
+            "tier_actual": "low",
+            "fallback_models": [
+              "openai/gpt-6.1-terra-20261026",
+              "google/gemini-4-neon-20261118"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "raw_response_sha256": "0ef419601a98deae64f41e8e15ff6d02b7ed07edd8a46a75a3d7ac90ff97c8e2",
+  "response_body_lost": false,
+  "generation_record": {
+    "data": {
+      "created_at": "2026-12-10T22:11:19.31Z",
+      "model": "anthropic/claude-haiku-5.5-20261007",
+      "app_id": null,
+      "external_user": null,
+      "streamed": true,
+      "cancelled": false,
+      "latency": 6279,
+      "moderation_latency": null,
+      "generation_time": 13517,
+      "tokens_prompt": 15761,
+      "tokens_completion": 1453,
+      "native_tokens_prompt": 20518,
+      "native_tokens_completion": 3417,
+      "native_tokens_completion_images": null,
+      "native_tokens_reasoning": 1242,
+      "native_tokens_cached": 0,
+      "num_media_prompt": null,
+      "num_input_audio_prompt": null,
+      "num_media_completion": 0,
+      "num_search_results": null,
+      "num_fetches": null,
+      "web_search_engine": null,
+      "origin": "",
+      "is_byok": false,
+      "finish_reason": "stop",
+      "native_finish_reason": "end_turn",
+      "service_tier": "default",
+      "usage": 0.0037603,
+      "router": "openrouter/pareto-code",
+      "user_agent": "Python-urllib/3.9",
+      "http_referer": null,
+      "request_id": "req-1796940679-0mSap5vKoJYuTIk9Ly3A",
+      "session_id": "orp2-astropy21004-quote-01-pareto-code-low-bffbac0141ef",
+      "preset_id": null,
+      "api_type": "completions",
+      "id": "gen-1796940679-9Kz2IZdtkzBUcNmFUGcf",
+      "upstream_id": "msg_011Chtp2VnNWozxrorBcV7kd",
+      "provider_responses": [
+        {
+          "endpoint_id": "b6cdf493-3a61-441f-a134-e7944fddb980",
+          "id": "msg_011Chtp2VnNWozxrorBcV7kd",
+          "is_byok": false,
+          "latency": 228,
+          "model_permaslug": "anthropic/claude-haiku-5.5-20261007",
+          "provider_name": "Claude Platform on AWS",
+          "status": 200
+        }
+      ],
+      "total_cost": 0.0037603,
+      "cache_discount": null,
+      "upstream_inference_cost": 0,
+      "provider_name": "Claude Platform on AWS",
+      "response_cache_source_id": null,
+      "data_region": "global",
+      "workspace_id": "6737c622-6769-53e1-8e26-a78b4fca176e",
+      "billed_duration_ms": null
+    }
+  },
+  "gateway_routing": null,
+  "gateway_log": null,
+  "exchange": null,
+  "charge": null,
+  "timing": null,
+  "settlement": null,
+  "extraction": {
+    "label": "pareto-code-low",
+    "status": "apply_failed",
+    "paths": [
+      "astropy/io/fits/hdu/base.py"
+    ],
+    "git_apply_stderr": "warning: recount: unexpected line: EOF\n\nerror: patch failed: astropy/io/fits/hdu/base.py:1\nerror: astropy/io/fits/hdu/base.py: patch does not apply\n"
+  },
+  "grade": null
+}

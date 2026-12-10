@@ -1,0 +1,60 @@
+RESET_HEAD=9a89cad2ebe0e0d7eb9657bb8aa4279fe6b15c5a
+CANDIDATE_APPLY=ok
+TESTPATCH_APPLY=ok
+Internet access disabled
+Collected 0 items to run in parallel
+F......................                                                  [100%]
+=================================== FAILURES ===================================
+_________________ TestChecksumFunctions.test_preserve_comment __________________
+
+self = <astropy.io.fits.tests.test_checksum.TestChecksumFunctions object at 0xe96bceb6c8c0>
+
+    def test_preserve_comment(self):
+        testfile = self.temp("custom_checksum.fits")
+        hdu = fits.PrimaryHDU(data=np.arange(100, dtype=np.int32))
+        hdu.add_checksum(when="my custom comment")
+        hdu.writeto(testfile)
+    
+        with fits.open(testfile) as hdul:
+            assert hdul[0].header.comments["DATASUM"] == "my custom comment"
+            assert hdul[0].header.comments["CHECKSUM"] == "my custom comment"
+    
+        with fits.open(testfile, mode="update") as hdul:
+            hdul[0].data[0] = 42
+    
+        with fits.open(testfile) as hdul:
+>           assert hdul[0].header.comments["DATASUM"] == "my custom comment"
+E           AssertionError: assert 'data unit ch...2-20T13:36:10' == 'my custom comment'
+E             
+E             - my custom comment
+E             + data unit checksum updated 2013-12-20T13:36:10
+
+astropy/io/fits/tests/test_checksum.py:441: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_append
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_ascii_table_data
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_binary_table_data
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_checksum_byteswapped_table_spanning_multiple_chunks
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_datasum_only
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_groups_hdu_data
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_hdu_writeto
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_hdu_writeto_existing
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_image_create
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_open_update_mode_preserve_checksum
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_open_update_mode_update_checksum
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_open_with_no_keywords
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_overwrite_invalid
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_sample_file
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_scaled_data
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_scaled_data_auto_rescale
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_small_heap
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_uint16_data
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_variable_length_table_data
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_variable_length_table_data2
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_variable_length_table_data3
+PASSED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_writeto_convenience
+FAILED astropy/io/fits/tests/test_checksum.py::TestChecksumFunctions::test_preserve_comment
+1 failed, 22 passed in 0.57s
+PYTEST_EXIT=1
+DOCKER_EXIT=0

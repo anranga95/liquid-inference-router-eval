@@ -1,6 +1,6 @@
 {
   "experiment_id": "astropy21004-quote-01",
-  "status": "Approved 2026-12-10T22:03Z ($15.25). Started by scripts/start_block.py.",
+  "status": "Run 2026-12-10: approved $15.25 at 22:03 UTC, dispatched on all four venues at 22:11:18 UTC. 13 first attempts, 0 test solves. See README.md.",
   "purpose": "First block on astropy/astropy#21004, the next task in the pre-registered draw after pytest 15439, which every router solved. Same venues, arms, Architect buyer caps and quote panels as pytest15439-quote-02.",
   "task": "astropy__astropy-21004",
   "repository": "astropy/astropy",
