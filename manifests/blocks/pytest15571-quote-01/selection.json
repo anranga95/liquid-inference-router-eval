@@ -1,0 +1,18 @@
+{
+ "rule": "Same pre-registered rule, seed and draw order as manifests/blocks/pytest15439-quote-01/selection.json (fixed 2026-12-10 before any output). This block continues down the same order and takes the next draw that passes checks (a)-(c).",
+ "draw_source": "manifests/blocks/pytest15439-quote-01/selection.json",
+ "position_in_draw_order": 4,
+ "check": {
+  "pr": "pytest-dev/pytest#15571",
+  "result": "accepted",
+  "issue": "pytest-dev/pytest#15570 (opened 2026-12-09T08:24Z)",
+  "merged": "2026-12-09T20:13:23Z",
+  "merge_commit": "29fb1dbcbb1355b15a60022a5670f3c8620789f8",
+  "base": "fbd7387aa9d5b49352e62a881d524e4624ce4db0 (first parent of the merge)",
+  "eligibility": "bug fix merged after 2026-11-20; one linked issue opened after 2026-07-01; one non-test source file (src/_pytest/assertion/_compare_any.py, +5/-2) plus AUTHORS and a changelog entry; platform-independent; not a race",
+  "a": "pass: the issue has a reproduction and prose; no diff. The prose names the faulty condition in _compare_eq_any (both operands are classes, so type(left) is type(right) and the dataclass/attrs checks are true for the class itself), which comes close to stating the fix.",
+  "b": "pass. The added test (test_comparing_dataclass_types) covers the issue's cases: two dataclass classes with and without defaults, a dataclass class against int, an attrs class against a dataclass class, and a dataclass instance whose field holds a class. For classes it asserts that no custom explanation is produced (callequal returns None); the issue says the current explanations are wrong but does not say what should replace them, so a fix that printed some new class-specific explanation would fail. Returning to pytest's default output is the natural fix.",
+  "c": "pass: in the pinned grader the one fail-to-pass test fails on the base and passes with the upstream fix; 212 pass-to-pass tests (all of testing/test_assertion.py) pass on both; identical across three base and three fixed runs.",
+  "recall_note": "The issue and PR were both opened and merged on 2026-12-09, after every model seen in these blocks was released (latest: amazon/ergo-1.0, 2026-12-01). The issue states it was written with Claude Code (Claude Opus 5.5)."
+ }
+}
