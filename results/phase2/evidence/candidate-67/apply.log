@@ -1,0 +1,2 @@
+error: patch failed: astropy/units/format/cds_parsetab.py:24
+error: astropy/units/format/cds_parsetab.py: patch does not apply

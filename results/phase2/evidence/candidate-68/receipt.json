@@ -1,0 +1,22 @@
+{
+  "request_id": "2e9cf9a3030c4f47b1b63f9c5d935cbe",
+  "http_status": 524,
+  "model": null,
+  "job_id": null,
+  "provider": null,
+  "usage": {},
+  "charge": {},
+  "routing": null,
+  "addressing": null,
+  "timing": null,
+  "request_settings": {
+    "model": "architect.auto:premium",
+    "exchange": {
+      "cap_usd": 5,
+      "response_cache": false
+    }
+  },
+  "client_elapsed_s": 125.11545279202983,
+  "billing_status": "unresolved",
+  "note": "HTTP 524 with no JSON receipt or job ID"
+}

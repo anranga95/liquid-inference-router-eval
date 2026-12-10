@@ -1,0 +1,15 @@
+Internet access disabled
+.........                                                                [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED astropy/io/ascii/tests/test_qdp.py::test_roundtrip[True]
+PASSED astropy/io/ascii/tests/test_qdp.py::test_get_tables_from_qdp_file
+PASSED astropy/io/ascii/tests/test_qdp.py::test_roundtrip[False]
+PASSED astropy/io/ascii/tests/test_qdp.py::test_read_example
+PASSED astropy/io/ascii/tests/test_qdp.py::test_roundtrip_example
+PASSED astropy/io/ascii/tests/test_qdp.py::test_roundtrip_example_comma
+PASSED astropy/io/ascii/tests/test_qdp.py::test_read_write_simple
+PASSED astropy/io/ascii/tests/test_qdp.py::test_read_write_simple_specify_name
+PASSED astropy/io/ascii/tests/test_qdp.py::test_get_lines_from_qdp
+9 passed in 0.05s
+<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject
