@@ -1,6 +1,6 @@
 # pytest 15486 · quote-linked block, replicate 1
 
-**Status: approved $15.25 by the user at 2026-12-10T23:27Z; started by `start_block.py`.**
+**Status: run 2026-12-10.** Approved $15.25 at 23:27 UTC. Captures at about 23:29 (extra panels) and 23:34 UTC (block); dispatch on all four venues at 23:35:37 UTC. Joined table: [QUOTE-JOIN-pytest15486-quote-01.md](../../../results/phase2/quotes/QUOTE-JOIN-pytest15486-quote-01.md). **Greptile reviews are pending:** review PRs 109–120 are open, but the Greptile account is out of review credits.
 
 ## Why this task
 
@@ -25,3 +25,30 @@ The same split and Architect buyer caps as the earlier blocks: Architect $3.50 (
 - An earlier, closed PR for the same issue (#15413) was public from 2026-11-18, and the issue from 2026-11-17.
 - The merged fix was written with Claude (branch `claude/project-thread-mg8z1l`).
 - arm64 grader, as before. Results are comparable within this task only.
+
+## Result: 13 first attempts, 12 test solves
+
+| Arm | Served | Settled | Tests | Greptile |
+|---|---|---|---|---|
+| Architect cheapest | deepseek-v4.1-flash-1017 (marin) | $0.000390 | **200/200** | pending |
+| Architect economy | glm-5.3-flash (marscompute) | $0.001559 | no applicable diff | — |
+| Architect balanced | kimi-k3.1-pro (marscompute) | $0.026435 | **200/200** | pending |
+| Architect premium | claude-fable-latest | $0.671861 | **200/200** | pending |
+| Auto Code low | meta/muse-wonder | $0.139088 | **200/200** | pending |
+| Auto Code medium | gpt-6.2-sol | $0.068081 | **200/200** | pending |
+| Auto Code high | gemini-4-hydrogen | $0.072023 | **200/200** | pending |
+| Jev Router low | deepseek-v4.1-flash (Wafer) | $0.003795 | **200/200** | pending |
+| Jev Router medium | gpt-6.2-sol | $0.038551 | **200/200** | pending |
+| Jev Router high | gpt-6.2-sol | $0.041851 | **200/200** | pending |
+| Pareto Code low | claude-haiku-5.5 | $0.002624 | **200/200** | pending |
+| Pareto Code medium | gpt-6.1-terra | $0.016146 | **200/200** | pending |
+| Pareto Code high | claude-opus-5.5 | $0.101508 | **200/200** | pending |
+
+Spend: $1.18391002 in all, every charge known. OpenRouter $0.48366619, equal to the account usage rise over the block; Architect $0.70024382 from four receipts.
+
+### Observations
+
+- **First block in which all four Architect arms returned a receipt.** Economy took 123.8 s and premium 109.6 s, just under the ~125 s front-end cutoff that cost those arms on earlier blocks.
+- **Architect economy (glm-5.3-flash) wrote a hunk whose trailing context is not in the file:** after the edited `raise`, it skips the `abs` validation block and continues with `def __repr__`. `git apply` rejects it, so it is recorded as no applicable diff under the frozen rule.
+- **Architect premium was the most expensive arm by far** ($0.67, claude-fable-latest) for the same result the cheapest arm got for $0.0004.
+- **Auto Code low served `meta/muse-wonder`,** a model its low tier had not picked on the earlier blocks.

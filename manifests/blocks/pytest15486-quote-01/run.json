@@ -1,6 +1,6 @@
 {
   "experiment_id": "pytest15486-quote-01",
-  "status": "Approved $15.25 by the user at 2026-12-10T23:27Z; started by start_block.py.",
+  "status": "Run 2026-12-10: approved $15.25 at 23:27 UTC, dispatched on all four venues at 23:35:37 UTC. 13 first attempts, 12 test solves; Greptile reviews pending (account out of credits). See README.md.",
   "purpose": "First block on pytest-dev/pytest#15486, the next task in the pre-registered draw after pytest 15571 (xarray 11983 was rejected under check b). Same venues, arms, Architect buyer caps and quote panels as pytest15571-quote-01.",
   "task": "pytest-dev__pytest-15486",
   "repository": "pytest-dev/pytest",

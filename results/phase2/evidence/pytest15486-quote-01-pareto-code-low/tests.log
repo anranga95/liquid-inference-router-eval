@@ -1,0 +1,290 @@
+RESET_HEAD=98b6887efeeb73a0b0e3703c4e313824183a7f8a
+CANDIDATE_APPLY=ok
+TESTPATCH_APPLY=ok
+........................................................................ [ 36%]
+........................................................................ [ 72%]
+........................................................                 [100%]
+==================================== PASSES ====================================
+_____________ TestApprox.test_approx_on_unordered_mapping_matching _____________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-10.0.0.dev94+g98b6887ef, pluggy-1.7.0
+rootdir: /tmp/pytest-of-root/pytest-0/test_approx_on_unordered_mapping_matching0
+collected 1 item
+
+test_approx_on_unordered_mapping_matching.py .                           [100%]
+
+============================== 1 passed in 0.00s ===============================
+__________ TestApprox.test_approx_on_unordered_mapping_with_mismatch ___________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-10.0.0.dev94+g98b6887ef, pluggy-1.7.0
+rootdir: /tmp/pytest-of-root/pytest-0/test_approx_on_unordered_mapping_with_mismatch0
+collected 1 item
+
+test_approx_on_unordered_mapping_with_mismatch.py F                      [100%]
+
+=================================== FAILURES ===================================
+________________ test_approx_on_unordered_mapping_with_mismatch ________________
+
+    def test_approx_on_unordered_mapping_with_mismatch():
+        expected = {"a": 1, "b": 2, "c": 3, "d": 4}
+        actual = {"d": 4, "c": 5, "a": 8, "b": 2}
+>       assert actual == pytest.approx(expected)
+E       AssertionError: assert {'d': 4, 'c':...a': 8, 'b': 2} == approx({'a': ... 4 ± 4.0e-06})
+E         
+E         comparison failed. Mismatched elements: 2 / 4:
+E         Max absolute difference: 7
+E         Max relative difference: 7.0
+E         Index | Obtained | Expected   
+E         a     | 8        | 1 ± 1.0e-06
+E         c     | 5        | 3 ± 3.0e-06
+
+test_approx_on_unordered_mapping_with_mismatch.py:6: AssertionError
+=========================== short test summary info ============================
+FAILED test_approx_on_unordered_mapping_with_mismatch.py::test_approx_on_unordered_mapping_with_mismatch
+============================== 1 failed in 0.01s ===============================
+_____ TestApprox.test_inexact_float_tolerance_warns_once_at_the_call_site ______
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-10.0.0.dev94+g98b6887ef, pluggy-1.7.0
+rootdir: /tmp/pytest-of-root/pytest-0/test_inexact_float_tolerance_warns_once_at_the_call_site0
+collected 1 item
+
+test_inexact_float_tolerance_warns_once_at_the_call_site.py .            [100%]
+
+=============================== warnings summary ===============================
+test_inexact_float_tolerance_warns_once_at_the_call_site.py::test_seq
+  /tmp/pytest-of-root/pytest-0/test_inexact_float_tolerance_warns_once_at_the_call_site0/test_inexact_float_tolerance_warns_once_at_the_call_site.py:6: PytestApproxDecimalToleranceWarning: rel=0.01 cannot be represented exactly as a Decimal and was widened to 0.01000000000000000020816681711721685132943093776702880859375.
+  Pass rel=Decimal('0.01') to compare against the tolerance you wrote.
+    assert values == pytest.approx(values, rel=0.01)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 1 passed, 1 warning in 0.00s =========================
+______________________ TestApprox.test_unicode_plus_minus ______________________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-10.0.0.dev94+g98b6887ef, pluggy-1.7.0
+rootdir: /tmp/pytest-of-root/pytest-0/test_unicode_plus_minus0
+collected 1 item
+
+test_unicode_plus_minus.py F                                             [100%]
+
+=================================== FAILURES ===================================
+___________________________________ test_foo ___________________________________
+
+    def test_foo():
+>       assert [3] == [pytest.approx(4)]
+E       assert [3] == [4 ± 4.0e-06]
+E         
+E         At index 0 diff: 3 != 4 ± 4.0e-06
+E         Use -v to get more diff
+
+test_unicode_plus_minus.py:3: AssertionError
+=========================== short test summary info ============================
+FAILED test_unicode_plus_minus.py::test_foo - assert [3] == [4 ± 4.0e-06]
+============================== 1 failed in 0.00s ===============================
+=========================== short test summary info ============================
+PASSED testing/python/approx.py::TestApprox::test_mixed_nonnumeric_with_explicit_rel
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[rel-None]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[rel-abs-None]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[rel-abs-dict-with-bytes]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[rel-abs-dict-with-string]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[rel-abs-nested-bytes]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[rel-abs-nested-str]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[rel-abs-string]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[rel-dict-with-bytes]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[rel-dict-with-string]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[rel-nested-bytes]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[rel-nested-str]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[rel-string]
+PASSED testing/python/approx.py::TestApprox::test_absolute_tolerance
+PASSED testing/python/approx.py::TestApprox::test_allow_ordered_sequences_only
+PASSED testing/python/approx.py::TestApprox::test_approx_dicts_with_mismatch_on_keys
+PASSED testing/python/approx.py::TestApprox::test_assertion_rewriting_works_with_approx_on_lhs
+PASSED testing/python/approx.py::TestApprox::test_bool
+PASSED testing/python/approx.py::TestApprox::test_comparison_operator_type_error[<=]
+PASSED testing/python/approx.py::TestApprox::test_comparison_operator_type_error[<]
+PASSED testing/python/approx.py::TestApprox::test_comparison_operator_type_error[>=]
+PASSED testing/python/approx.py::TestApprox::test_comparison_operator_type_error[>]
+PASSED testing/python/approx.py::TestApprox::test_complex
+PASSED testing/python/approx.py::TestApprox::test_custom_array_unimplemented_flat[42]
+PASSED testing/python/approx.py::TestApprox::test_custom_array_unimplemented_flat[values1]
+PASSED testing/python/approx.py::TestApprox::test_custom_array_unimplemented_flat[values2]
+PASSED testing/python/approx.py::TestApprox::test_custom_tolerances
+PASSED testing/python/approx.py::TestApprox::test_decimal
+PASSED testing/python/approx.py::TestApprox::test_decimal_approx_float_abs
+PASSED testing/python/approx.py::TestApprox::test_decimal_approx_float_rel
+PASSED testing/python/approx.py::TestApprox::test_decimal_approx_repr
+PASSED testing/python/approx.py::TestApprox::test_decimal_nan_tolerance_raises_value_error
+PASSED testing/python/approx.py::TestApprox::test_decimal_outside_float_range
+PASSED testing/python/approx.py::TestApprox::test_decimal_repr_compare_is_float_free[mapping-divide-by-zero]
+PASSED testing/python/approx.py::TestApprox::test_decimal_repr_compare_is_float_free[mapping]
+PASSED testing/python/approx.py::TestApprox::test_decimal_repr_compare_is_float_free[sequence-divide-by-zero]
+PASSED testing/python/approx.py::TestApprox::test_decimal_repr_compare_is_float_free[sequence]
+PASSED testing/python/approx.py::TestApprox::test_decimal_repr_nan_and_infinity
+PASSED testing/python/approx.py::TestApprox::test_decimal_repr_outside_float_range
+PASSED testing/python/approx.py::TestApprox::test_decimal_repr_shows_effective_tolerance[kwargs0-2.60 \xb1 2.6e-6]
+PASSED testing/python/approx.py::TestApprox::test_decimal_repr_shows_effective_tolerance[kwargs1-2.60 \xb1 2.6e-6]
+PASSED testing/python/approx.py::TestApprox::test_decimal_repr_shows_effective_tolerance[kwargs2-2.60 \xb1 2.6e-2]
+PASSED testing/python/approx.py::TestApprox::test_decimal_repr_shows_effective_tolerance[kwargs3-2.60 \xb1 1.0e-2]
+PASSED testing/python/approx.py::TestApprox::test_decimal_repr_shows_effective_tolerance[kwargs4-2.60 \xb1 1.0e+0]
+PASSED testing/python/approx.py::TestApprox::test_default_tolerances
+PASSED testing/python/approx.py::TestApprox::test_dict
+PASSED testing/python/approx.py::TestApprox::test_dict_decimal
+PASSED testing/python/approx.py::TestApprox::test_dict_differing_lengths
+PASSED testing/python/approx.py::TestApprox::test_dict_for_div_by_zero
+PASSED testing/python/approx.py::TestApprox::test_dict_nonnumeric
+PASSED testing/python/approx.py::TestApprox::test_dict_vs_other
+PASSED testing/python/approx.py::TestApprox::test_dict_wrong_len
+PASSED testing/python/approx.py::TestApprox::test_doctests
+PASSED testing/python/approx.py::TestApprox::test_error_messages_invalid_args
+PASSED testing/python/approx.py::TestApprox::test_error_messages_native_dtypes
+PASSED testing/python/approx.py::TestApprox::test_error_messages_numpy_dtypes
+PASSED testing/python/approx.py::TestApprox::test_error_messages_with_different_verbosity
+PASSED testing/python/approx.py::TestApprox::test_exact_tolerance_does_not_warn[decimal-rel]
+PASSED testing/python/approx.py::TestApprox::test_exact_tolerance_does_not_warn[exactly-representable]
+PASSED testing/python/approx.py::TestApprox::test_exact_tolerance_does_not_warn[float-expected]
+PASSED testing/python/approx.py::TestApprox::test_exact_tolerance_does_not_warn[float-sequence]
+PASSED testing/python/approx.py::TestApprox::test_exact_tolerance_does_not_warn[int-rel]
+PASSED testing/python/approx.py::TestApprox::test_exact_tolerance_does_not_warn[no-tolerance]
+PASSED testing/python/approx.py::TestApprox::test_exactly_equal
+PASSED testing/python/approx.py::TestApprox::test_expected_value_type_error[dict-of-list]
+PASSED testing/python/approx.py::TestApprox::test_expected_value_type_error[dict-of-set]
+PASSED testing/python/approx.py::TestApprox::test_expected_value_type_error[dict-of-tuple]
+PASSED testing/python/approx.py::TestApprox::test_expected_value_type_error[list-of-dict]
+PASSED testing/python/approx.py::TestApprox::test_expected_value_type_error[list-of-set]
+PASSED testing/python/approx.py::TestApprox::test_expected_value_type_error[list-of-tuple]
+PASSED testing/python/approx.py::TestApprox::test_expected_value_type_error[nested-dict]
+PASSED testing/python/approx.py::TestApprox::test_expected_value_type_error[nested-list]
+PASSED testing/python/approx.py::TestApprox::test_expected_value_type_error[tuple-of-dict]
+PASSED testing/python/approx.py::TestApprox::test_expecting_bool
+PASSED testing/python/approx.py::TestApprox::test_expecting_bool_numpy
+PASSED testing/python/approx.py::TestApprox::test_expecting_inf
+PASSED testing/python/approx.py::TestApprox::test_expecting_nan
+PASSED testing/python/approx.py::TestApprox::test_expecting_zero
+PASSED testing/python/approx.py::TestApprox::test_fraction
+PASSED testing/python/approx.py::TestApprox::test_generic_ordered_sequence
+PASSED testing/python/approx.py::TestApprox::test_inexact_float_tolerance_warns[mapping]
+PASSED testing/python/approx.py::TestApprox::test_inexact_float_tolerance_warns[scalar-abs]
+PASSED testing/python/approx.py::TestApprox::test_inexact_float_tolerance_warns[scalar-rel]
+PASSED testing/python/approx.py::TestApprox::test_inexact_float_tolerance_warns[sequence]
+PASSED testing/python/approx.py::TestApprox::test_inf_tolerance
+PASSED testing/python/approx.py::TestApprox::test_inf_tolerance_expecting_zero
+PASSED testing/python/approx.py::TestApprox::test_int
+PASSED testing/python/approx.py::TestApprox::test_list
+PASSED testing/python/approx.py::TestApprox::test_list_decimal
+PASSED testing/python/approx.py::TestApprox::test_list_wrong_len
+PASSED testing/python/approx.py::TestApprox::test_mapping_relative_diff_undefined
+PASSED testing/python/approx.py::TestApprox::test_mixed_decimal_and_float_sequence_does_not_hide_float_operation
+PASSED testing/python/approx.py::TestApprox::test_mixed_nested_containers_raise_instead_of_comparing_unequal[dict-of-list]
+PASSED testing/python/approx.py::TestApprox::test_mixed_nested_containers_raise_instead_of_comparing_unequal[list-of-dict]
+PASSED testing/python/approx.py::TestApprox::test_mixed_nested_containers_raise_instead_of_comparing_unequal[list-of-tuple]
+PASSED testing/python/approx.py::TestApprox::test_mixed_nested_containers_raise_instead_of_comparing_unequal[tuple-of-set]
+PASSED testing/python/approx.py::TestApprox::test_mixed_sequence
+PASSED testing/python/approx.py::TestApprox::test_nan_tolerance
+PASSED testing/python/approx.py::TestApprox::test_negative_tolerance[-1e+100--1e+100]
+PASSED testing/python/approx.py::TestApprox::test_negative_tolerance[-1e+100-1e+100]
+PASSED testing/python/approx.py::TestApprox::test_negative_tolerance[-1e+100-None]
+PASSED testing/python/approx.py::TestApprox::test_negative_tolerance[1e+100--1e+100]
+PASSED testing/python/approx.py::TestApprox::test_negative_tolerance[None--1e+100]
+PASSED testing/python/approx.py::TestApprox::test_negative_tolerance_message
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_dict_repr
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_false_if_unequal[dict-with-string]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_false_if_unequal[nested-str]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_false_if_unequal[string]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_list_repr
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[abs-None]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[abs-dict-with-bytes]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[abs-dict-with-string]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[abs-nested-bytes]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[abs-nested-str]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[abs-string]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[default-None]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[default-dict-with-bytes]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[default-dict-with-string]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[default-nested-bytes]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[default-nested-str]
+PASSED testing/python/approx.py::TestApprox::test_nonnumeric_okay_if_equal[default-string]
+PASSED testing/python/approx.py::TestApprox::test_numpy_actual_not_convertible
+PASSED testing/python/approx.py::TestApprox::test_numpy_array
+PASSED testing/python/approx.py::TestApprox::test_numpy_array_implicit_conversion
+PASSED testing/python/approx.py::TestApprox::test_numpy_array_protocol
+PASSED testing/python/approx.py::TestApprox::test_numpy_array_with_scalar
+PASSED testing/python/approx.py::TestApprox::test_numpy_array_wrong_shape
+PASSED testing/python/approx.py::TestApprox::test_numpy_expecting_inf
+PASSED testing/python/approx.py::TestApprox::test_numpy_expecting_nan
+PASSED testing/python/approx.py::TestApprox::test_numpy_object_dtype[decimal]
+PASSED testing/python/approx.py::TestApprox::test_numpy_object_dtype[float]
+PASSED testing/python/approx.py::TestApprox::test_numpy_object_dtype[fraction]
+PASSED testing/python/approx.py::TestApprox::test_numpy_scalar_with_array
+PASSED testing/python/approx.py::TestApprox::test_numpy_tolerance_args
+PASSED testing/python/approx.py::TestApprox::test_operator_overloading
+PASSED testing/python/approx.py::TestApprox::test_opposite_sign
+PASSED testing/python/approx.py::TestApprox::test_reasonable_defaults
+PASSED testing/python/approx.py::TestApprox::test_relative_tolerance
+PASSED testing/python/approx.py::TestApprox::test_repr_complex_numbers
+PASSED testing/python/approx.py::TestApprox::test_repr_nd_array[5.0-approx(5.0 \xb1 5.0e-06)]
+PASSED testing/python/approx.py::TestApprox::test_repr_nd_array[value1-approx([5.0 \xb1 5.0e-06])]
+PASSED testing/python/approx.py::TestApprox::test_repr_nd_array[value2-approx([[5.0 \xb1 5.0e-06]])]
+PASSED testing/python/approx.py::TestApprox::test_repr_nd_array[value3-approx([[5.0 \xb1 5.0e-06, 6.0 \xb1 6.0e-06]])]
+PASSED testing/python/approx.py::TestApprox::test_repr_nd_array[value4-approx([[5.0 \xb1 5.0e-06], [6.0 \xb1 6.0e-06]])]
+PASSED testing/python/approx.py::TestApprox::test_repr_string
+PASSED testing/python/approx.py::TestApprox::test_scalar_abs_type_validation
+PASSED testing/python/approx.py::TestApprox::test_scalar_rel_type_validation
+PASSED testing/python/approx.py::TestApprox::test_strange_sequence
+PASSED testing/python/approx.py::TestApprox::test_tuple
+PASSED testing/python/approx.py::TestApprox::test_tuple_vs_other
+PASSED testing/python/approx.py::TestApprox::test_tuple_wrong_len
+PASSED testing/python/approx.py::TestApprox::test_zero_tolerance
+PASSED testing/python/approx.py::TestApproxDatetime::test_abs_must_be_timedelta
+PASSED testing/python/approx.py::TestApproxDatetime::test_bool_context_raises
+PASSED testing/python/approx.py::TestApproxDatetime::test_datetime_boundary_exact
+PASSED testing/python/approx.py::TestApproxDatetime::test_datetime_error_message
+PASSED testing/python/approx.py::TestApproxDatetime::test_datetime_exactly_equal
+PASSED testing/python/approx.py::TestApproxDatetime::test_datetime_in_mapping
+PASSED testing/python/approx.py::TestApproxDatetime::test_datetime_in_sequence
+PASSED testing/python/approx.py::TestApproxDatetime::test_datetime_microsecond_tolerance
+PASSED testing/python/approx.py::TestApproxDatetime::test_datetime_ne_operator
+PASSED testing/python/approx.py::TestApproxDatetime::test_datetime_negative_difference
+PASSED testing/python/approx.py::TestApproxDatetime::test_datetime_outside_tolerance
+PASSED testing/python/approx.py::TestApproxDatetime::test_datetime_rejects_rel
+PASSED testing/python/approx.py::TestApproxDatetime::test_datetime_repr
+PASSED testing/python/approx.py::TestApproxDatetime::test_datetime_symmetry
+PASSED testing/python/approx.py::TestApproxDatetime::test_datetime_with_timezone
+PASSED testing/python/approx.py::TestApproxDatetime::test_datetime_within_tolerance
+PASSED testing/python/approx.py::TestApproxDatetime::test_rejects_nan_ok
+PASSED testing/python/approx.py::TestApproxDatetime::test_repr_compare_with_incompatible_type
+PASSED testing/python/approx.py::TestApproxDatetime::test_requires_tolerance
+PASSED testing/python/approx.py::TestApproxDatetime::test_timedelta_abs_must_be_non_negative
+PASSED testing/python/approx.py::TestApproxDatetime::test_timedelta_in_mapping
+PASSED testing/python/approx.py::TestApproxDatetime::test_timedelta_in_sequence
+PASSED testing/python/approx.py::TestApproxDatetime::test_timedelta_outside_tolerance
+PASSED testing/python/approx.py::TestApproxDatetime::test_timedelta_rel_must_be_non_negative
+PASSED testing/python/approx.py::TestApproxDatetime::test_timedelta_rel_must_be_number
+PASSED testing/python/approx.py::TestApproxDatetime::test_timedelta_rel_must_not_be_infinite
+PASSED testing/python/approx.py::TestApproxDatetime::test_timedelta_rel_must_not_be_nan
+PASSED testing/python/approx.py::TestApproxDatetime::test_timedelta_rel_outside_tolerance
+PASSED testing/python/approx.py::TestApproxDatetime::test_timedelta_rel_scales_with_expected
+PASSED testing/python/approx.py::TestApproxDatetime::test_timedelta_rel_with_abs
+PASSED testing/python/approx.py::TestApproxDatetime::test_timedelta_rel_within_tolerance
+PASSED testing/python/approx.py::TestApproxDatetime::test_timedelta_rel_zero
+PASSED testing/python/approx.py::TestApproxDatetime::test_timedelta_repr
+PASSED testing/python/approx.py::TestApproxDatetime::test_timedelta_within_tolerance
+PASSED testing/python/approx.py::TestApproxDatetime::test_timedelta_zero
+PASSED testing/python/approx.py::TestApproxDatetime::test_wrong_type_comparison
+PASSED testing/python/approx.py::TestApproxDatetime::test_yield_comparisons
+PASSED testing/python/approx.py::TestRecursiveSequenceMap::test_map_over_empty_list
+PASSED testing/python/approx.py::TestRecursiveSequenceMap::test_map_over_list
+PASSED testing/python/approx.py::TestRecursiveSequenceMap::test_map_over_mixed_sequence
+PASSED testing/python/approx.py::TestRecursiveSequenceMap::test_map_over_nested_lists
+PASSED testing/python/approx.py::TestRecursiveSequenceMap::test_map_over_scalar
+PASSED testing/python/approx.py::TestRecursiveSequenceMap::test_map_over_sequence_like
+PASSED testing/python/approx.py::TestRecursiveSequenceMap::test_map_over_tuple
+PASSED testing/python/approx.py::TestApprox::test_approx_on_unordered_mapping_matching
+PASSED testing/python/approx.py::TestApprox::test_approx_on_unordered_mapping_with_mismatch
+PASSED testing/python/approx.py::TestApprox::test_inexact_float_tolerance_warns_once_at_the_call_site
+PASSED testing/python/approx.py::TestApprox::test_unicode_plus_minus
+200 passed in 0.52s
+PYTEST_EXIT=0
+DOCKER_EXIT=0
