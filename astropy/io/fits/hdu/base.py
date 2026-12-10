@@ -1192,7 +1192,8 @@ class _ValidHDU(_BaseHDU, _Verify):
         ----------
         when : str, optional
             Comment string for the card that by default represents the
-            time when the checksum was calculated
+            time when the checksum was calculated. If the card already
+            exists, its comment is preserved.
 
         datasum_keyword : str, optional
             The name of the header keyword to store the datasum value in;
@@ -1213,7 +1214,10 @@ class _ValidHDU(_BaseHDU, _Verify):
         cs = self._calculate_datasum()
 
         if when is None:
-            when = f"data unit checksum updated {self._get_timestamp()}"
+            if datasum_keyword in self._header:
+                when = self._header.comments[datasum_keyword]
+            else:
+                when = f"data unit checksum updated {self._get_timestamp()}"
 
         self._header[datasum_keyword] = (str(cs), when)
         return cs
@@ -1235,7 +1239,8 @@ class _ValidHDU(_BaseHDU, _Verify):
         ----------
         when : str, optional
             comment string for the cards; by default the comments
-            will represent the time when the checksum was calculated
+            will represent the time when the checksum was calculated.
+            If the cards already exist, their comments are preserved.
         override_datasum : bool, optional
             add the ``CHECKSUM`` card only
         checksum_keyword : str, optional
@@ -1262,7 +1267,10 @@ class _ValidHDU(_BaseHDU, _Verify):
             data_cs = self._calculate_datasum()
 
         if when is None:
-            when = f"HDU checksum updated {self._get_timestamp()}"
+            if checksum_keyword in self._header:
+                when = self._header.comments[checksum_keyword]
+            else:
+                when = f"HDU checksum updated {self._get_timestamp()}"
 
         # Add the CHECKSUM card to the header with a value of all zeros.
         if datasum_keyword in self._header:
