@@ -61,7 +61,7 @@ def _compare_eq_any(
         case (str(), _) | (_, str()):
             return
         case _ if type(left) is type(right) and (
-            isdatacls(left) or isattrs(left) or isnamedtuple(left)
+            isdatacls(left) or isattrs(left)
         ):
             # Note: unlike dataclasses/attrs, namedtuples compare only the
             # field values, not the type or field names. But this branch
@@ -104,8 +104,6 @@ def _compare_eq_cls(
     elif isattrs(left):
         all_fields = left.__attrs_attrs__  # type: ignore[attr-defined]
         fields_to_check = [field.name for field in all_fields if getattr(field, "eq")]
-    elif isnamedtuple(left):
-        fields_to_check = left._fields  # type: ignore[attr-defined]
     else:
         assert False
 
