@@ -1,0 +1,8 @@
+{
+ "Dockerfile": "a11afc125c2158cd85e7b97948bd488c67fa2c83ce8aa3f247a973dd2e8f87fb",
+ "base.txt": "083733e8fa217add26f3a7aa6cebff9b4744751026d7add8a4247a7a273581a9",
+ "grade_docker.sh": "e95f0009d0a4c413d36348dcbdc337396443678216df66f267aeb624424ba3dd",
+ "grader-image.txt": "9977c93bf80067cdda73a76e9803adda79e2693877bffbb11cbdb58c4285e4b5",
+ "required-tests.json": "8fe35c49f48b712eb59160b59b6bb3b4ecb9be1f70dc059ac546e41e8709a2f7",
+ "test.patch": "1c1b3ccc1c3ffc545ae7d439de6d9a3ff2b38d82d552d04ec7b0e61e564a013a"
+}

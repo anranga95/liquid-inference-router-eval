@@ -1,0 +1,64 @@
+{
+  "experiment_id": "astropy20969-quote-01",
+  "status": "Proposed 2026-12-10; not approved. No paid request may be sent until the user names a figure.",
+  "purpose": "First block on astropy/astropy#20969, the next task in the pre-registered draw after pytest 15486. Same venues, arms, Architect buyer caps and quote panels as pytest15486-quote-01.",
+  "task": "astropy__astropy-20969",
+  "repository": "astropy/astropy",
+  "difficulty": "easy",
+  "replicate": 1,
+  "task_dir": "manifests/astropy/20969",
+  "prompt": "manifests/astropy/20969/prompt.txt",
+  "prompt_sha256": "1e5ab1f7f3afa7ceea0a213f82640ec7aa7e99f90bbd9638fe56ca33203d04ab",
+  "base_commit": "18191a83f71307fe62eaadfb8ad346d98dde626e",
+  "tests_sha256": "eac2cff92928d1e5fa665a708acb0b3e359093b3330642d62d9fa9caa2d0f0d6",
+  "grader_image": "cvi/astropy-20969:grader@sha256:592a87f909e2479d761bf64d582aa73d56716bc9f6cba46d023e4891c8de743b",
+  "production_prefix": "astropy/",
+  "review": {
+    "baseline": "baseline/astropy-20969",
+    "title": "astropy 20969",
+    "commit_message": "Submit empty differential candidate",
+    "body_file": "manifests/astropy/20969/task.md"
+  },
+  "approval": null,
+  "routers": {
+    "architect": {
+      "proposed_usd": 3.5,
+      "arm_caps": {
+        "premium": 2.24,
+        "cheapest": 0.42,
+        "balanced": 0.42,
+        "economy": 0.42
+      }
+    },
+    "auto-code": {
+      "proposed_usd": 3.5
+    },
+    "jev-router": {
+      "proposed_usd": 4.5
+    },
+    "pareto-code": {
+      "proposed_usd": 3.75
+    }
+  },
+  "captures": {
+    "router_candidates": [
+      "anthropic/claude-opus-5.5",
+      "anthropic/claude-sonnet-5.5",
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna",
+      "x-ai/grok-4.7",
+      "openai/gpt-6.1-terra",
+      "google/gemini-4-carbon"
+    ],
+    "block_dispatch": [
+      "google/gemini-4-neon",
+      "openai/gpt-6.2-sol",
+      "google/gemini-4-hydrogen",
+      "anthropic/claude-fable-5.2",
+      "moonshotai/kimi-k3.1-pro",
+      "deepseek/deepseek-v4.1-flash-1017",
+      "meta/muse-wonder",
+      "z-ai/glm-5.3-flash"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+ "rule": "Same pre-registered rule, seed and draw order as manifests/blocks/pytest15439-quote-01/selection.json (fixed 2026-12-10 before any output). This block continues down the same order and takes the next draw that passes checks (a)-(c).",
+ "draw_source": "manifests/blocks/pytest15439-quote-01/selection.json",
+ "position_in_draw_order": 7,
+ "check": {
+  "pr": "astropy/astropy#20969",
+  "result": "accepted",
+  "issue": "astropy/astropy#20968 (opened 2026-11-30T14:08Z by the PR author)",
+  "merged": "2026-12-01T13:41:22Z",
+  "merge_commit": "6d149a9b0e58d68de01cf30ec36000e129867c7f",
+  "base": "18191a83f71307fe62eaadfb8ad346d98dde626e (first parent of the merge)",
+  "eligibility": "bug fix merged after 2026-11-20; one linked issue opened after 2026-07-01; one non-test source file (astropy/coordinates/baseframe.py, +1/-1) plus a changelog entry; platform-independent; not a race",
+  "a": "pass by the letter: the issue has a reproduction and prose; no diff. But the prose states the fix exactly: change the check `if differential_data` to `if differential_data is not None`. This task tests little more than finding that line in a 97 KB file and producing a well-formed diff.",
+  "b": "pass: the one added test (test_regression_skycoord_drops_differentials_from_empty_input) is the issue's reproduction: an empty SkyCoord built with frame= keeps its differentials, so radial_velocity has size 0.",
+  "c": "pass: in the pinned grader the one fail-to-pass test fails on the base and passes with the upstream fix; 46 pass-to-pass tests (all of astropy/coordinates/tests/test_regression.py that run offline; 2 skipped) pass on both; identical across three base and three fixed runs.",
+  "recall_note": "The issue was public from 2026-11-30 and the PR from the same day. Only amazon/ergo-1.0 (2026-12-01) among models seen in these blocks was released after that; its training cutoff is not published."
+ }
+}
