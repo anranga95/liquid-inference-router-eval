@@ -2,7 +2,16 @@
 
 ## Phase 2 collection queue
 
-Codex owns Architect cheapest/economy/balanced/premium; Claude owns Auto Code low/medium/high. xarray 4629 replicate 1: four Architect native arms completed. Each passed 33/33 tests and earned Greptile 5/5 on the submitted commit. Combined settled cost was $0.089393497. The separate $2-cap calibration cost $0.092389732 and excluded offers. [Dashboard and per-arm evidence](https://anranga95.github.io/liquid-inference-router-eval/). Claude owns the three native Auto Code cells. [Block settings and handoff](handoffs/phase2-xarray-4629.md). Next in queue: Astropy 14365 and 14369. Use batch-level preflight and report exceptions to preserve pace. [Frozen inputs, assignment and collection protocol](PHASE-2.md)
+Codex owns Architect cheapest/economy/balanced/premium; Claude owns Auto Code low/medium/high. xarray 4629 replicate 1: four Architect native arms completed. Each passed 33/33 tests and earned Greptile 5/5 on the submitted commit. Combined settled cost was $0.089393497. The separate $2-cap calibration cost $0.092389732 and excluded offers. [Dashboard and per-arm evidence](https://anranga95.github.io/liquid-inference-router-eval/). Claude owns the three native Auto Code cells. [Block settings and handoff](handoffs/phase2-xarray-4629.md). Use batch-level preflight and report exceptions to preserve pace. [Frozen inputs, assignment and collection protocol](PHASE-2.md)
+
+### Astropy native-reasoning batch
+
+[Frozen prompts, tests and Claude handoff](handoffs/phase2-astropy-14365-14369.md). Replicate 1 used one fresh request per arm. The six settled receipts recorded zero buyer-cap exclusions. Two HTTP 524 responses carried no settlement receipt.
+
+| SWE task | Architect first attempts | Greptile by arm | OpenRouter Auto Code |
+|---|---|---|---|
+| [Astropy 14365](https://github.com/astropy/astropy/pull/14365) · medium | cheapest 8/9, economy 8/9, balanced 8/9, premium 9/9 | [cheapest 5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/55), [economy 5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/61), [balanced 5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/56), [premium 5/5](https://github.com/anranga95/liquid-inference-router-eval/pull/57) | Assigned to Claude · low/medium/high |
+| [Astropy 14369](https://github.com/astropy/astropy/pull/14369) · hard | cheapest No applicable diff, economy HTTP 524 timeout, balanced No applicable diff, premium HTTP 524 timeout | No reviewable patch | Assigned to Claude · low/medium/high |
 
 **December inventory.** The [five-pair cost reconciliation](REASONING-AUDIT.md#five-pair-billing-reconciliation) is complete. Future OpenRouter work is scoped to Auto Code configurations. All 17 shared SWE tasks below belong to the archived December protocol. Keep their measured tests, receipts and reviews for reproduction. Cross-venue quality and price rankings are retired pending a reasoning-control study. Repairs and retries remain distinct from first attempts. [Validity decisions and proposed controls](REASONING-AUDIT.md) · [77-request archive](https://github.com/anranga95/liquid-inference-router-eval/blob/results/december-pilot/results/archive/dec09-protocol.csv)
 
