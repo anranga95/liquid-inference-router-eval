@@ -1,0 +1,19 @@
+diff --git a/src/_pytest/fixtures.py b/src/_pytest/fixtures.py
+--- a/src/_pytest/fixtures.py
++++ b/src/_pytest/fixtures.py
+@@ -1476,11 +1476,21 @@ class FixtureDef(Generic[FixtureValue]):
+         # Function-scoped fixtures are always torn down by SetupState at the end
+         # of each test, before any higher-scoped fixture can be torn down or
+         # invalidated, so registering with requested fixtures is not needed and
+         # would only accumulate finalizers on them (#4871).
+-        if self._scope is not Scope.Function:
++        # Note: with indirect parametrization the request scope (which controls
++        # caching/finalization) can be wider than the fixture's declared scope
++        # (e.g. a function-scoped fixture promoted to module scope). In that
++        # case the effective request scope is module, so we must still register
++        # the finalizer with the higher-scoped requested fixtures; otherwise a
++        # finalized parent would keep serving a closed child (#15224).
++        # Only skip registration when *both* scopes are function-scoped.
++        if self._scope is not Scope.Function or request._scope is not Scope.Function:
+             for parent_fixture in requested_fixtures_that_should_finalize_us:
+                 parent_fixture.addfinalizer(finalizer)
