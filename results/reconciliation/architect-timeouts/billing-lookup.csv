@@ -1,0 +1,4 @@
+block,policy,client_request_id,dispatch_utc,timestamp_source,elapsed_s,http_status,job_id,settled_usd,billing_status,receipt_path
+astropy14369-native-01,economy,6dfd47e4fee94a29889e0761584516a6,2026-12-10T00:44:15.040085+00:00,architect_runner_request_file_write,125.34688595915213,524,,,unresolved,results/phase2/evidence/candidate-66/receipt.json
+astropy14369-native-01,premium,2e9cf9a3030c4f47b1b63f9c5d935cbe,2026-12-10T00:44:15.040146+00:00,architect_runner_request_file_write,125.11545279202983,524,,,unresolved,results/phase2/evidence/candidate-68/receipt.json
+astropy14365-quote-02,economy,c19b1cbfaf60426c935a47050bed4266,2026-12-10T03:36:35.365802+00:00,runner_clock,125.08559716702439,524,,,unresolved,results/phase2/evidence/candidate-72/receipt.json
