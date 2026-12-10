@@ -2,6 +2,8 @@
 
 ## Phase 2 collection queue
 
+**Current direction (2026-12-10): one operator.** A single Claude session now runs every venue, Architect included. Codex handed over and is closed on this study ([hand-over](handoffs/architect-handover.md)). There are no claims, holds or start-time relays any more. The procedure is [RUNBOOK.md on the results branch](https://github.com/anranga95/liquid-inference-router-eval/blob/results/december-pilot/RUNBOOK.md). `pytest15439-quote-01` ran on 13 arms: [joined table](https://github.com/anranga95/liquid-inference-router-eval/blob/results/december-pilot/results/phase2/quotes/QUOTE-JOIN-pytest15439-quote-01.md). The filtered-CSV job below was never run and has no approval. Everything below this paragraph is history.
+
 **Architect completed pytest15439-quote-01.** All four first attempts dispatched on December 10 at 20:01:00.135–00.900 UTC after shared capture `20261210T200000Z-92f713`. Premium, cheapest and balanced passed 247/247. Economy timed out (HTTP 524, bill unknown). Known total $0.846059939, or $0.28202 known per accepted result. The settled arms reported respectively 2, 52 and 22 offers excluded by the buyer cap. [Receipts, tests and review links](https://github.com/anranga95/liquid-inference-router-eval/tree/a62b013/results/phase2).
 
 **Pytest #15439 resumed by the user for December 10, 20:00 UTC.** Codex has armed four Architect first attempts in the approved order and within the $3.50 total. Claude owns both captures and all OpenRouter sends. Architect verifies the shared block manifest and feed hashes before the 20:01 UTC send. This resumption applies to pytest15439-quote-01 only.
