@@ -48,7 +48,7 @@ Jev Router is the decision model behind Auto Code, so those two are not independ
 
 In `manifests/<repo>/<number>/`: `prompt.txt`, `task.md` (the problem statement, used as the blind PR body), `test.patch`, `required-tests.json`, `grader-image.txt`, `base.txt`, `grade_docker.sh` and `grader-spec.json` (hashes of the grader files). On GitHub: a `baseline/<task>` branch holding the production files at the base commit. The local Docker image named in `grader-image.txt` must exist on this machine.
 
-`manifests/pytest/15439` is the only task frozen in this form so far. The older Astropy, xarray and pytest tasks have prompts and tests here but used SWE-bench images with a different grader that lives outside the repo (`OpenRouter/run-phase2-astropy/`); repeating one of them means freezing its grader into this form first.
+Frozen in this form so far: `manifests/pytest/15439` and `manifests/astropy/21004` (frozen 2026-12-10; its workspace, discovery runs and Docker build log are in `OpenRouter/run-phase2-astropy21004/`). The older Astropy, xarray and pytest tasks have prompts and tests here but used SWE-bench images with a different grader that lives outside the repo (`OpenRouter/run-phase2-astropy/`); repeating one of them means freezing its grader into this form first.
 
 ## Where things are
 
