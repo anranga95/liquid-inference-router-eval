@@ -1,6 +1,6 @@
 # pytest 15571 · quote-linked block, replicate 1
 
-**Status: proposed 2026-12-10, not approved.** No paid request until the user names a figure.
+**Status: approved $15.25 by the user at 2026-12-10T22:48Z; started by `start_block.py`.**
 
 ## Why this task
 
