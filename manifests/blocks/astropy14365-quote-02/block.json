@@ -18,8 +18,8 @@
     "high"
   ],
   "planned_buyer_cap_usd": 5,
-  "capture_manifest": null,
-  "capture_run_id": null,
+  "capture_manifest": "20261210T033604Z-458cd9/manifest.json",
+  "capture_run_id": "20261210T033604Z-458cd9",
   "endpoint_panels": [
     "moonshotai/kimi-k3.1-pro",
     "deepseek/deepseek-v4.1-flash-1017",
@@ -40,5 +40,6 @@
     "balanced",
     "cheapest",
     "economy"
-  ]
+  ],
+  "modeled_max_usd": 4.4956661855805
 }
