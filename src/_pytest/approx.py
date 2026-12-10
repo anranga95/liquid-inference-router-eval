@@ -19,7 +19,6 @@ import pprint
 import sys
 from typing import Any
 from typing import Generic
-from typing import SupportsAbs
 from typing import TYPE_CHECKING
 from typing import TypeGuard
 from typing import TypeVar
@@ -498,17 +497,15 @@ class ApproxScalar(Approx[ExpectedT]):
         nan_ok: bool,
     ) -> None:
         __tracebackhide__ = True
-        if rel is not None:
-            if not isinstance(rel, (int, float, Decimal)):
-                raise TypeError(
-                    f"relative tolerance for a scalar value must be an int, float or Decimal, "
-                    f"got {type(rel).__name__}"
-                )
-            if not isinstance(expected, SupportsAbs):
-                raise TypeError(
-                    f"expected value must support abs(...) when relative tolerance is used, "
-                    f"got {type(expected).__name__}"
-                )
+        # Only the types of the tolerances are validated here, not whether the
+        # expected value can be used with them: non-numeric expected values
+        # (e.g. None or str) fall back to strict equality in __eq__ and never
+        # have a tolerance computed for them.
+        if rel is not None and not isinstance(rel, (int, float, Decimal)):
+            raise TypeError(
+                f"relative tolerance for a scalar value must be an int, float or Decimal, "
+                f"got {type(rel).__name__}"
+            )
         if abs is not None and not isinstance(abs, (int, float, Decimal)):
             raise TypeError(
                 f"absolute tolerance for a scalar value must be an int, float or Decimal, "
@@ -636,7 +633,8 @@ class ApproxScalar(Approx[ExpectedT]):
         # because we don't want to raise errors about the relative tolerance if
         # we aren't even going to use it.
         rel = self.rel if self.rel is not None else self.DEFAULT_RELATIVE_TOLERANCE
-        # expected is SupportAbs, checked in __init__.
+        # The tolerance is only computed for numeric expected values (see
+        # __repr__ and __eq__), which all support abs(...).
         # The typing here is not exact...
         abs_expected: ExpectedT = abs(self.expected)  # type: ignore[arg-type]
         relative_tolerance: float | Decimal = rel * abs_expected  # type: ignore[operator]
