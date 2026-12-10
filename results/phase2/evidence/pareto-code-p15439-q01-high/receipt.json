@@ -1,0 +1,311 @@
+{
+  "label": "15439-pareto-code-high",
+  "batch": "pytest15439-quote-01",
+  "replicate": 1,
+  "router": "pareto-code",
+  "venue": "OpenRouter Pareto Code",
+  "http_status": 200,
+  "dispatch_utc": "2026-12-10T20:04:20.987+00:00",
+  "t_end_utc": "2026-12-10T20:04:32Z",
+  "client_wall_s": 11.821,
+  "session_id": "orp2-pytest15439-quote-01-pareto-code-high-e5d7a09ec2dc",
+  "generation_id": "gen-1796933061-3FsViDdRsWqQIwr8Gz9S",
+  "request_body_sans_prompt": {
+    "model": "openrouter/pareto-code",
+    "messages": "[frozen prompt, sha256 in block]",
+    "session_id": "orp2-pytest15439-quote-01-pareto-code-high-e5d7a09ec2dc",
+    "plugins": [
+      {
+        "id": "pareto-router",
+        "min_coding_score": 0.8
+      }
+    ]
+  },
+  "request_headers_extra": {
+    "X-OpenRouter-Metadata": "enabled"
+  },
+  "controls_sent": "model=openrouter/pareto-code, model, messages, session_id, plugins[pareto-router].min_coding_score only",
+  "block": {
+    "arm_order": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "arm_order_seed": null,
+    "arm_order_rule": "fixed",
+    "approved_usd": 3.75,
+    "probe_usd": 3.4e-06,
+    "created_utc": "2026-12-10T20:01:00.065+00:00",
+    "credits_before": {
+      "total_credits": 25,
+      "total_usage": 3.282997966
+    },
+    "key_usage_delta_usd": 0.24679329999999977,
+    "exposure": {
+      "usd": 0.2133223,
+      "unknown_bills": 0,
+      "basis": "sum of arm bills"
+    },
+    "stopped": null
+  },
+  "quote_at_dispatch": {
+    "experiment_id": "pytest15439-quote-01",
+    "quote_capture_run_id": "20261210T200000Z-92f713",
+    "quote_capture_role": "block_dispatch",
+    "quote_manifest": "/Users/anr/cxy-collector-data/experiments/pytest15439-quote-01/20261210T200000Z-92f713/manifest.json",
+    "quote_manifest_sha256": "c50b6ae9dcb6806df58d5b85089f5b9bbf5f79c3dbcc696eff580cc0a8965569",
+    "quote_age_at_dispatch_s": 252.9,
+    "clock_offset_s": 0.0,
+    "quote_evidence_at_dispatch": "fresh",
+    "other_pre_captures": [
+      {
+        "run_id": "20261210T195450Z-f0760a",
+        "role": "router_candidates",
+        "manifest_sha256": "d568d8439d9aa635484f11bad9bb53123aa6e3cdbe7c9d6ef285abf120d375e4",
+        "models": [
+          "anthropic/claude-opus-5.5",
+          "anthropic/claude-sonnet-5.5",
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna",
+          "x-ai/grok-4.7",
+          "openai/gpt-6.1-terra",
+          "google/gemini-4-carbon"
+        ],
+        "age_at_dispatch_s": 564.3
+      }
+    ]
+  },
+  "response_headers": {
+    "Date": "Thu, 10 Dec 2026 20:04:24 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "Server-Timing": "cfEdge;dur=29,cfOrigin;dur=0,cfWorker;dur=3006",
+    "Access-Control-Allow-Origin": "*",
+    "X-Generation-Id": "gen-1796933061-3FsViDdRsWqQIwr8Gz9S",
+    "access-control-expose-headers": "WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray",
+    "x-openrouter-release": "api;ba4e5163-8b72-4b90-9550-71af228091f1",
+    "Permissions-Policy": "payment=(self \"https://checkout.stripe.com\" \"https://connect-js.stripe.com\" \"https://js.stripe.com\" \"https://*.js.stripe.com\" \"https://hooks.stripe.com\")",
+    "Referrer-Policy": "no-referrer, strict-origin-when-cross-origin",
+    "X-Content-Type-Options": "nosniff",
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+    "Server": "cloudflare",
+    "CF-RAY": "a67edbafb82e0165-ORD",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "response_sans_reasoning": {
+    "id": "gen-1796933061-3FsViDdRsWqQIwr8Gz9S",
+    "object": "chat.completion",
+    "created": 1796933061,
+    "model": "anthropic/claude-opus-5.5",
+    "provider": "Claude Platform on AWS",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "end_turn",
+        "message": {
+          "role": "assistant",
+          "content": "The parent-registration guard in `FixtureDef.execute` now skips registration only when the fixture is function-scoped in both senses:\n\n- **Declared scope:** `self._scope`.\n- **Effective request scope:** `request._scope`, which indirect parametrization can override.\n\nWhen `parametrize(..., indirect=True, scope=\"module\")` promotes `child` to module scope, `child` stays cached across tests. `SetupState` no longer tears it down after each test. It must therefore register its finalizer on `parent`. Then, when `parent` changes to a new param, `child` is finalized before the old parent and set up again against the new one.\n\nOrdinary function-scoped fixtures still skip registration, so the #4871 optimization is preserved. I have not run the reproduction or the test suite against this diff.\n\n```diff\n--- a/src/_pytest/fixtures.py\n+++ b/src/_pytest/fixtures.py\n@@ -1178,11 +1178,16 @@ class FixtureDef(Generic[FixtureValue]):\n         # We make sure to do this after checking for cached value to avoid\n         # adding our finalizer multiple times. (#12135)\n         finalizer = functools.partial(self.finish, request=request)\n-        # Function-scoped fixtures are always torn down by SetupState at the end\n-        # of each test, before any higher-scoped fixture can be torn down or\n-        # invalidated, so registering with requested fixtures is not needed and\n-        # would only accumulate finalizers on them (#4871).\n-        if self._scope is not Scope.Function:\n+        # Function-scoped fixtures (executed with a function-scoped request) are\n+        # always torn down by SetupState at the end of each test, before any\n+        # higher-scoped fixture can be torn down or invalidated, so registering\n+        # with requested fixtures is not needed and would only accumulate\n+        # finalizers on them (#4871).\n+        # Note that the effective request scope may differ from the declared\n+        # fixture scope, e.g. when promoted via indirect parametrization with an\n+        # explicit ``scope``; in that case the fixture is cached across tests and\n+        # must be finalized when a requested fixture is torn down.\n+        if self._scope is not Scope.Function or request._scope is not Scope.Function:\n             for parent_fixture in requested_fixtures_that_should_finalize_us:\n                 parent_fixture.addfinalizer(finalizer)\n \n```",
+          "refusal": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 37823,
+      "completion_tokens": 1244,
+      "total_tokens": 39067,
+      "cost": 0.176172,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.176172,
+        "upstream_inference_prompt_cost": 0.151292,
+        "upstream_inference_completions_cost": 0.02488
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 436,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "openrouter_metadata": {
+      "requested": "openrouter/pareto-code",
+      "strategy": "pareto",
+      "region": "ORD",
+      "summary": "strategy=pareto, available=12, selected=Claude Platform on AWS",
+      "attempt": 1,
+      "is_byok": false,
+      "endpoints": {
+        "total": 29,
+        "available": [
+          {
+            "provider": "Claude Platform on AWS",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": true
+          },
+          {
+            "provider": "Amazon Bedrock",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          },
+          {
+            "provider": "Anthropic",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          },
+          {
+            "provider": "Azure",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          },
+          {
+            "provider": "Azure",
+            "model": "anthropic/claude-fable-5.2-20261109",
+            "selected": false
+          },
+          {
+            "provider": "Anthropic",
+            "model": "anthropic/claude-fable-5.2-20261109",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "anthropic/claude-fable-5.2-20261109",
+            "selected": false
+          },
+          {
+            "provider": "OpenAI",
+            "model": "openai/gpt-6.2-astra-20261117",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "openai/gpt-6.2-astra-20261117",
+            "selected": false
+          },
+          {
+            "provider": "Azure",
+            "model": "openai/gpt-6.2-astra-20261117",
+            "selected": false
+          },
+          {
+            "provider": "Amazon Bedrock",
+            "model": "openai/gpt-6.2-astra-20261117",
+            "selected": false
+          }
+        ]
+      },
+      "generation_time": 11658,
+      "pipeline": [
+        {
+          "type": "plugin",
+          "name": "pareto-router",
+          "summary": "Routed to anthropic/claude-opus-5.5-20260921",
+          "data": {
+            "resolved_to": "anthropic/claude-opus-5.5-20260921",
+            "tier_requested": "high",
+            "tier_actual": "high",
+            "fallback_models": [
+              "anthropic/claude-fable-5.2-20261109",
+              "openai/gpt-6.2-astra-20261117"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "raw_response_sha256": "236d95952ab75db45400f915ef9158681c3b72dde1a2e3c9393d7b7e2adb682c",
+  "response_body_lost": false,
+  "generation_record": {
+    "data": {
+      "created_at": "2026-12-10T20:04:21.103Z",
+      "model": "anthropic/claude-opus-5.5-20260921",
+      "app_id": null,
+      "external_user": null,
+      "streamed": true,
+      "cancelled": false,
+      "latency": 3159,
+      "moderation_latency": null,
+      "generation_time": 11658,
+      "tokens_prompt": 27284,
+      "tokens_completion": 726,
+      "native_tokens_prompt": 37823,
+      "native_tokens_completion": 1244,
+      "native_tokens_completion_images": null,
+      "native_tokens_reasoning": 436,
+      "native_tokens_cached": 0,
+      "num_media_prompt": null,
+      "num_input_audio_prompt": null,
+      "num_media_completion": 0,
+      "num_search_results": null,
+      "num_fetches": null,
+      "web_search_engine": null,
+      "origin": "",
+      "is_byok": false,
+      "finish_reason": "stop",
+      "native_finish_reason": "end_turn",
+      "service_tier": "default",
+      "usage": 0.176172,
+      "router": "openrouter/pareto-code",
+      "user_agent": "Python-urllib/3.9",
+      "http_referer": null,
+      "request_id": "req-1796933061-C0Gjpv5V950wRm4iw2n0",
+      "session_id": "orp2-pytest15439-quote-01-pareto-code-high-e5d7a09ec2dc",
+      "preset_id": null,
+      "api_type": "completions",
+      "id": "gen-1796933061-3FsViDdRsWqQIwr8Gz9S",
+      "upstream_id": "msg_011ChteLvKqa3j3FgB1bxmJ7",
+      "provider_responses": [
+        {
+          "endpoint_id": "3a2388bc-3740-4e64-a1f5-4e301726b6b9",
+          "id": "msg_011ChteLvKqa3j3FgB1bxmJ7",
+          "is_byok": false,
+          "latency": 187,
+          "model_permaslug": "anthropic/claude-opus-5.5-20260921",
+          "provider_name": "Claude Platform on AWS",
+          "status": 200
+        }
+      ],
+      "total_cost": 0.176172,
+      "cache_discount": null,
+      "upstream_inference_cost": 0,
+      "provider_name": "Claude Platform on AWS",
+      "response_cache_source_id": null,
+      "data_region": "global",
+      "workspace_id": "6737c622-6769-53e1-8e26-a78b4fca176e",
+      "billed_duration_ms": null
+    }
+  },
+  "gateway_routing": null,
+  "gateway_log": null,
+  "extraction": {
+    "task": "15439",
+    "label": "15439-pareto-code-high",
+    "status": "applicable",
+    "paths": [
+      "src/_pytest/fixtures.py"
+    ]
+  },
+  "grade": {
+    "tests_required": 247,
+    "tests_passed": 247,
+    "test_exit": 0,
+    "candidate_apply": "ok",
+    "failing": [],
+    "solved": true
+  }
+}
