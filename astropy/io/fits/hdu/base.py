@@ -1349,6 +1349,9 @@ class _ValidHDU(_BaseHDU, _Verify):
         keywords with equivalent semantics given by the ``checksum_keyword``
         and ``datasum_keyword`` arguments--see for example ``CompImageHDU``
         for an example of why this might need to be overridden).
+
+        Existing card comments are retained; new cards receive the default
+        timestamp comments.
         """
         # If the data is loaded it isn't necessarily 'modified', but we have no
         # way of knowing for sure
@@ -1371,10 +1374,29 @@ class _ValidHDU(_BaseHDU, _Verify):
             )
         ):
             if self._output_checksum == "datasum":
-                self.add_datasum(datasum_keyword=datasum_keyword)
+                when = (
+                    self._header.comments[datasum_keyword]
+                    if datasum_keyword in self._header
+                    else None
+                )
+                self.add_datasum(when=when, datasum_keyword=datasum_keyword)
             elif self._output_checksum:
+                datasum_when = (
+                    self._header.comments[datasum_keyword]
+                    if datasum_keyword in self._header
+                    else None
+                )
+                checksum_when = (
+                    self._header.comments[checksum_keyword]
+                    if checksum_keyword in self._header
+                    else None
+                )
+                self.add_datasum(when=datasum_when, datasum_keyword=datasum_keyword)
                 self.add_checksum(
-                    checksum_keyword=checksum_keyword, datasum_keyword=datasum_keyword
+                    when=checksum_when,
+                    override_datasum=True,
+                    checksum_keyword=checksum_keyword,
+                    datasum_keyword=datasum_keyword,
                 )
 
     def _get_timestamp(self):
