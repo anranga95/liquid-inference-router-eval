@@ -1,0 +1,123 @@
+{
+  "batch": "xarray4629-native-01",
+  "task": "pydata__xarray-4629",
+  "repository": "pydata/xarray",
+  "difficulty": "easy",
+  "replicate": 1,
+  "venue": "OpenRouter Auto Code",
+  "policy": "medium",
+  "model": "google/gemini-4-neon-20261118",
+  "provider": "Google",
+  "hardware": null,
+  "base_commit": "a41edc7bf5302f2ea327943c0c48c532b12009bc",
+  "prompt_sha256": "f3ba96a347d4c2bdc39d1b7839839cee342661989c90521f71ca500ca0de5777",
+  "tests_sha256": "dfbdfc07f51e4f2ce8fe91769c6a7b4e357e784ed48b6cd8a9dc4bef421ef733",
+  "grader_image": "swebench/sweb.eval.x86_64.pydata_1776_xarray-4629@sha256:033589865b8522fd28ad477db28dccb4fcfcc3e56174bbc95e7996b2a948135b",
+  "request_id": "gen-1796863453-Z90EYQigqW2b5cawsbss",
+  "receipt_url": "https://github.com/anranga95/liquid-inference-router-eval/blob/results/december-pilot/results/phase2/evidence/openrouter-x4629-n01-medium/receipt.json",
+  "requested_effort": null,
+  "effective_effort": "medium",
+  "reasoning_budget": null,
+  "output_limit": null,
+  "effective_output_limit": null,
+  "input_tokens": 5406,
+  "output_tokens": 981,
+  "reasoning_tokens": 843,
+  "cached_tokens": 0,
+  "quote_input_per_m": null,
+  "quote_output_per_m": null,
+  "settled_usd": 0.030933,
+  "latency_s": 10.394,
+  "status": "Applied",
+  "tests_passed": 33,
+  "tests_required": 33,
+  "test_exit": 0,
+  "greptile_score": 5,
+  "reviewed_commit": "b329b984fdc65de9a370b9a10f32a30b3e763d22",
+  "pr_url": "https://github.com/anranga95/liquid-inference-router-eval/pull/59",
+  "patch_commit": "b329b984fdc65de9a370b9a10f32a30b3e763d22",
+  "protocol_version": "2",
+  "requested_endpoint": "openrouter/auto-code",
+  "echoed_tier": "auto-code",
+  "model_revision": "google/gemini-4-neon-20261118",
+  "deployment": "cbc1d01f-e431-41ec-9abb-36c1a5b10cb4",
+  "quote_timestamp": null,
+  "cache_write_tokens": 0,
+  "visible_output_tokens": 138,
+  "finish_reason": "stop",
+  "provider_filters": null,
+  "eligible_models": [
+    "google/gemini-4-hydrogen-20261112",
+    "google/gemini-4-neon-20261118",
+    "openai/gpt-6.2-sol-20261117",
+    "openai/gpt-6.2-sol-20261117",
+    "google/gemini-4-neon-20261118",
+    "meta/muse-wonder-20261012"
+  ],
+  "reasoning_budget_accepted": null,
+  "hard_budget_usd": null,
+  "fees_usd": null,
+  "credits_usd": null,
+  "first_token_s": 2.632,
+  "patch_url": "https://github.com/anranga95/liquid-inference-router-eval/pull/59/files",
+  "test_log_url": "https://github.com/anranga95/liquid-inference-router-eval/blob/results/december-pilot/results/phase2/evidence/openrouter-x4629-n01-medium/tests.log",
+  "review_url": "https://github.com/anranga95/liquid-inference-router-eval/pull/59",
+  "native_finish_reason": "STOP",
+  "openrouter_request_id": "req-1796863453-WIXsSYPrvlcpUjtR2H8d",
+  "session_id": "orp2x4629-8a6da661fa93d8ed",
+  "cost_tier_requested": "medium",
+  "cost_tier_accepted": true,
+  "router_policy_version": "jev-code-edit-weights-20261208",
+  "router_pool_model_count": 19,
+  "router_selection_probabilities": [
+    {
+      "model": "google/gemini-4-hydrogen-20261112",
+      "effort": "high",
+      "probability": 0.26879373376474863
+    },
+    {
+      "model": "google/gemini-4-neon-20261118",
+      "effort": "medium",
+      "probability": 0.27010400156793096
+    },
+    {
+      "model": "openai/gpt-6.2-sol-20261117",
+      "effort": "high",
+      "probability": 1.9403850955968034e-05
+    },
+    {
+      "model": "openai/gpt-6.2-sol-20261117",
+      "effort": "xhigh",
+      "probability": 6.401626650761706e-07
+    },
+    {
+      "model": "google/gemini-4-neon-20261118",
+      "effort": "high",
+      "probability": 0.19597138014663448
+    },
+    {
+      "model": "meta/muse-wonder-20261012",
+      "effort": "high",
+      "probability": 0.26511084050706485
+    }
+  ],
+  "router_estimated_output_tokens": 2048,
+  "router_provider_rule": "none",
+  "router_applied_model_lists": {
+    "models": null,
+    "excluded_models": null
+  },
+  "generation_time_s": 10.026,
+  "response_usage_cost_usd": 0.030933,
+  "candidate_id": "cand-e44e6d",
+  "account_restrictions": {
+    "key_limit_usd": 250,
+    "credit_balance_before_usd": 24.747200937,
+    "saved_routing_lists_applied": false,
+    "allowed_data_regions": [
+      "global"
+    ]
+  },
+  "first_attempt": true,
+  "synthetic": false
+}

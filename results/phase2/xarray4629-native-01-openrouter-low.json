@@ -1,0 +1,117 @@
+{
+  "batch": "xarray4629-native-01",
+  "task": "pydata__xarray-4629",
+  "repository": "pydata/xarray",
+  "difficulty": "easy",
+  "replicate": 1,
+  "venue": "OpenRouter Auto Code",
+  "policy": "low",
+  "model": "meta/muse-wonder-20261012",
+  "provider": "Google",
+  "hardware": null,
+  "base_commit": "a41edc7bf5302f2ea327943c0c48c532b12009bc",
+  "prompt_sha256": "f3ba96a347d4c2bdc39d1b7839839cee342661989c90521f71ca500ca0de5777",
+  "tests_sha256": "dfbdfc07f51e4f2ce8fe91769c6a7b4e357e784ed48b6cd8a9dc4bef421ef733",
+  "grader_image": "swebench/sweb.eval.x86_64.pydata_1776_xarray-4629@sha256:033589865b8522fd28ad477db28dccb4fcfcc3e56174bbc95e7996b2a948135b",
+  "request_id": "gen-1796863437-oHAfBTr5AJ1B0GJ9GJDA",
+  "receipt_url": "https://github.com/anranga95/liquid-inference-router-eval/blob/results/december-pilot/results/phase2/evidence/openrouter-x4629-n01-low/receipt.json",
+  "requested_effort": null,
+  "effective_effort": "high",
+  "reasoning_budget": null,
+  "output_limit": null,
+  "effective_output_limit": null,
+  "input_tokens": 4748,
+  "output_tokens": 813,
+  "reasoning_tokens": 698,
+  "cached_tokens": 0,
+  "quote_input_per_m": null,
+  "quote_output_per_m": null,
+  "settled_usd": 0.035252,
+  "latency_s": 5.319,
+  "status": "Applied",
+  "tests_passed": 33,
+  "tests_required": 33,
+  "test_exit": 0,
+  "greptile_score": 5,
+  "reviewed_commit": "867fe5f4ed0a56e2af65856816861f28239b4b98",
+  "pr_url": "https://github.com/anranga95/liquid-inference-router-eval/pull/58",
+  "patch_commit": "867fe5f4ed0a56e2af65856816861f28239b4b98",
+  "protocol_version": "2",
+  "requested_endpoint": "openrouter/auto-code",
+  "echoed_tier": "auto-code-low",
+  "model_revision": "meta/muse-wonder-20261012",
+  "deployment": "342bffac-3dba-42e8-882c-84dfaa7f73b1",
+  "quote_timestamp": null,
+  "cache_write_tokens": 0,
+  "visible_output_tokens": 115,
+  "finish_reason": "stop",
+  "provider_filters": null,
+  "eligible_models": [
+    "google/gemini-4-hydrogen-20261112",
+    "google/gemini-4-neon-20261118",
+    "openai/gpt-6.2-sol-20261117",
+    "google/gemini-4-neon-20261118",
+    "meta/muse-wonder-20261012"
+  ],
+  "reasoning_budget_accepted": null,
+  "hard_budget_usd": null,
+  "fees_usd": null,
+  "credits_usd": null,
+  "first_token_s": 4.782,
+  "patch_url": "https://github.com/anranga95/liquid-inference-router-eval/pull/58/files",
+  "test_log_url": "https://github.com/anranga95/liquid-inference-router-eval/blob/results/december-pilot/results/phase2/evidence/openrouter-x4629-n01-low/tests.log",
+  "review_url": "https://github.com/anranga95/liquid-inference-router-eval/pull/58",
+  "native_finish_reason": "completed",
+  "openrouter_request_id": "req-1796863437-GSN19gb2WoT8y1VeQHRW",
+  "session_id": "orp2x4629-a01d7a50ae6fdacc",
+  "cost_tier_requested": "low",
+  "cost_tier_accepted": true,
+  "router_policy_version": "jev-code-edit-weights-20261208",
+  "router_pool_model_count": 19,
+  "router_selection_probabilities": [
+    {
+      "model": "google/gemini-4-hydrogen-20261112",
+      "effort": "high",
+      "probability": 0.32979507090401317
+    },
+    {
+      "model": "google/gemini-4-neon-20261118",
+      "effort": "medium",
+      "probability": 0.29459232031199406
+    },
+    {
+      "model": "openai/gpt-6.2-sol-20261117",
+      "effort": "high",
+      "probability": 3.6742155100042114e-07
+    },
+    {
+      "model": "google/gemini-4-neon-20261118",
+      "effort": "high",
+      "probability": 0.037941738140088735
+    },
+    {
+      "model": "meta/muse-wonder-20261012",
+      "effort": "high",
+      "probability": 0.33767050322235304
+    }
+  ],
+  "router_estimated_output_tokens": 2048,
+  "router_provider_rule": "none",
+  "router_applied_model_lists": {
+    "models": null,
+    "excluded_models": null
+  },
+  "generation_time_s": 4.782,
+  "response_usage_cost_usd": 0.035252,
+  "candidate_id": "cand-c6395a",
+  "account_restrictions": {
+    "key_limit_usd": 250,
+    "credit_balance_before_usd": 24.747200937,
+    "saved_routing_lists_applied": false,
+    "allowed_data_regions": [
+      "global"
+    ]
+  },
+  "first_attempt": true,
+  "synthetic": false
+}
