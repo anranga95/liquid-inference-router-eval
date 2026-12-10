@@ -1,0 +1,162 @@
+I use the experiment dashboard to select requests for a research report. Add an accessible “Export CSV” button to the searchable attempts table. It should download attempts.csv containing the table's column headings and exactly the currently visible rows in displayed order. Export the displayed cell text, trimming surrounding whitespace, and leave missing values as displayed. Search, filters and Reset should affect the download just as they affect the table. If the selection is empty, download the headings alone. Preserve commas, quotation marks, Unicode and embedded line breaks so a spreadsheet can read each cell correctly. Keep the existing filters working and include the feature in the generated dashboard. Return a unified diff against the supplied base.
+
+--- dashboard/page.html ---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Router experiment log</title><style>$styles</style></head>
+<body><main><header><a href="https://github.com/anranga95/liquid-inference-router-eval">anranga95 / liquid-inference-router-eval</a><h1>Router experiment log</h1><a href="https://github.com/anranga95/liquid-inference-router-eval/blob/main/SWE-TASKS.md">Codex / Claude task tracker</a></header>
+<section class="overview"><h2>Reasoning-control audit</h2><div class="hero"><article><h3>All logged requests</h3><strong>$requests_total</strong><p>$architect_total Architect · $openrouter_total OpenRouter</p></article><article><h3>Cross-venue quality ranking</h3><strong>Paused</strong><p>The output ceiling and provider filters affected which models could finish.</p></article></div><p><a href="https://github.com/anranga95/liquid-inference-router-eval/blob/main/REASONING-AUDIT.md">Audit findings and experiment status</a></p></section>
+<details><summary>Archived December comparison · spend and solves under the original limits</summary><section class="overview"><h2>Cost per solved task</h2><div class="hero">$hero_cards</div><p class="note">Spend includes failed first attempts. Ratios use $settled_pairs of $pair_count matched balanced / Auto Code medium tasks with both charges settled. Request totals include all policies, pilots, repairs, retries and timeouts.</p></section>
+<section class="scoreboard"><h2>Matched first attempts</h2>
+<p>$task_count shared tasks · One request per policy per task · 8,192 tokens · &#36;0.10 cap</p>
+<div class="frame"><table><thead><tr><th>Platform</th><th>Policy</th><th>Solves</th><th>Spend</th><th>Cost / solve</th><th>Median time</th><th>Greptile mean</th></tr></thead><tbody>$scoreboard_rows</tbody></table></div>
+<p class="note">Each task enters after both platforms report both policies with the same base, prompt and test fingerprint. Spend includes failures. Greptile averages cover reviewed patches only. The #1308 runs used different Python minor versions.</p>
+<details><summary>Matched receipts and models</summary><div class="frame"><table><thead><tr><th>Task / ledger</th><th>Platform</th><th>Policy</th><th>Model</th><th>Solved</th><th>USD</th><th>Greptile / 5</th></tr></thead><tbody>$evidence_rows</tbody></table></div></details></section>
+</details>
+<h2>Architect request log</h2><p>$log_summary</p><p class="note">$repair_summary</p>
+<nav><label>Search<input id="query" type="search" placeholder="Task, model or request ID"></label><label>Difficulty<select id="difficulty"><option value="">All difficulties</option><option>easy</option><option>medium</option><option>hard</option><option>unrated</option></select></label><label>Policy<select id="policy"><option value="">All policies</option>$policy_options</select></label><label>Tests<select id="tests"><option value="">All results</option><option>Passed</option><option>Failed</option><option>No code</option><option>Invalid patch</option><option>HTTP 524 timeout</option></select></label><label>Attempt<select id="kind"><option value="">All attempts</option><option>Original</option><option>Rerun</option><option>Repair</option></select></label><button id="clear">Reset</button><output id="count" aria-live="polite"></output></nav><div class="frame" tabindex="0" aria-label="Scrollable experiment records"><table id="attempts"><thead><tr><th>Attempt / receipt</th><th>Task / source</th><th>Difficulty</th><th>Candidate code</th><th>LI policy</th><th>Served model</th><th>Tests</th><th>Greptile</th><th>Cost (USD)</th><th>Time</th><th>Follow-up</th><th>Original + repair</th></tr></thead><tbody>$attempt_rows</tbody></table><p id="empty" hidden>No matching requests.</p></div>
+<p class="note">Difficulty reflects SWE-bench human repair-time estimates. Cost per solve uses all charges in the filtered rows. Newest requests first. Open an attempt for its receipt. The hard Astropy reference fix passed 71/72 in this environment; its refraction test failed in IERS time interpolation. Original + repair shows total spend on that pair, including unsuccessful retries.</p></main><script>$filters</script></body></html>
+
+--- dashboard/filters.js ---
+const byId = id => document.getElementById(id);
+const attempts = [...document.querySelectorAll('#attempts tbody tr')];
+const selects = ['policy', 'tests', 'kind', 'difficulty'];
+
+function filterAttempts() {
+  const query = byId('query').value.trim().toLowerCase();
+  let visible = 0;
+  let solves = 0;
+  let spend = 0;
+  let unsettled = false;
+  for (const row of attempts) {
+    const matches = selects.every(key => !byId(key).value || byId(key).value === row.dataset[key]);
+    row.hidden = !matches || !row.textContent.toLowerCase().includes(query);
+    if (row.hidden) continue;
+    visible++;
+    if (row.dataset.cost === '') unsettled = true;
+    else spend += Number(row.dataset.cost);
+    if (row.dataset.tests === 'Passed') solves++;
+  }
+  const perSolve = unsettled ? 'unsettled' : solves ? '$' + (spend / solves).toFixed(6) : 'undefined';
+  byId('count').textContent = visible + ' of ' + attempts.length + ' requests · ' +
+    solves + ' solved · ' + perSolve + ' per solve';
+  byId('empty').hidden = visible !== 0;
+}
+document.querySelector('nav').addEventListener('input', filterAttempts);
+byId('clear').addEventListener('click', () => {
+  for (const control of document.querySelectorAll('nav input, nav select')) control.value = '';
+  filterAttempts();
+});
+filterAttempts();
+
+--- dashboard/styles.css ---
+*{box-sizing:border-box}
+body{margin:0;background:#f8f9f6;color:#20342f;font:14px/1.45 system-ui,sans-serif}
+main{max-width:1520px;margin:auto;padding:clamp(16px,3vw,48px)}
+header{border-bottom:2px solid #254d42;padding-bottom:18px}
+h1{font:normal clamp(32px,4vw,52px)/1.1 Georgia;margin:10px 0}
+header a,summary,a{color:#17634e}
+header a{font:13px monospace}
+p{margin:6px 0}
+nav{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin:16px 0}
+label{font-size:12px;font-weight:600}
+input,select,button{font:inherit;padding:7px 10px;border:1px solid #b6c5bd;border-radius:5px;background:white;color:inherit;display:block}
+input{min-width:210px}
+output{margin-left:auto}
+.frame{overflow:auto;max-height:68vh;background:white;border:1px solid #bdcbc3;border-radius:6px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+td:nth-child(2){max-width:340px;white-space:normal;min-width:160px}
+td,th{white-space:nowrap;text-align:left;padding:7px 11px;border-bottom:1px solid #e0e5df}
+th{position:sticky;top:0;background:#254b40;color:white;font-size:12px;z-index:1}
+tr:nth-child(even){background:#f5f7f4}
+small{font-size:11px;color:#52655b}
+summary,button{cursor:pointer}
+.good{color:#176444}
+.bad{color:#953c24}
+.note{color:#52655b;font-size:12px;margin-top:10px}
+details p{white-space:normal;max-width:320px;overflow-wrap:anywhere}
+#empty{padding:16px}
+
+.scoreboard{margin:20px 0 32px}.scoreboard h2{font:normal 28px Georgia;margin:0}.scoreboard .frame{margin:10px 0}.scoreboard details{padding:6px 0} h2{margin-bottom:0}
+
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:12px}
+.hero article{padding:18px;background:#e7efe8;border-top:3px solid #28604d}
+.hero article:last-child{background:#eeeee8;border-color:#69726b}
+.hero h3{margin:0 0 8px;font-size:15px}.hero strong{font:normal 36px Georgia}.overview .note{margin-top:10px}
+
+--- scripts/render_log.py ---
+"""Build the standalone, offline experiment log."""
+from string import Template
+from phase2 import render as render_research
+from scoreboard import headline, render_scoreboard
+import csv
+import json
+from decimal import Decimal
+from html import escape
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1] / "results"
+repo = "anranga95/liquid-inference-router-eval"
+rows = [r for r in csv.DictReader((root / "requests.csv").open()) if r["repository"] in (repo, "astropy/astropy", "pydata/xarray", "pytest-dev/pytest")]
+tasks = {t["instance_id"]:t for t in json.loads((root.parent/"manifests/difficulty-sample.json").read_text())["tasks"]}
+by_id = {r["request_id"]: r for r in rows}
+children = {r["parent_request"]: r for r in rows if r.get("parent_request")}
+reruns = {"candidate-4":"candidate-9", "candidate-6":"candidate-10"}
+reruns.update({by_id[r["rerun_of"]]["candidate"]: r["candidate"] for r in rows if r.get("rerun_of")})
+def usd(value):
+    return f"${Decimal(value):.9f}" if value != '' else 'Unsettled'
+def options(values):
+    return ''.join(f'<option>{escape(v)}</option>' for v in sorted(set(values)))
+fixed = sum(r["passed"] == "True" for r in children.values())
+repair_ids = set(children) | {r["request_id"] for r in children.values()}
+repair_spend = sum(Decimal(by_id[k]["settled_usd"]) for k in repair_ids)
+fix_cost = usd(repair_spend / fixed) if fixed else "undefined (0 fixes)"
+attempts = []
+for r in reversed(rows):
+    parent = by_id.get(r.get("parent_request"))
+    child = children.get(r["request_id"])
+    tag = r["candidate"]
+    kind = "Repair" if parent else "Rerun" if tag in reruns.values() else "Original"
+    result = "Passed" if r["passed"] == "True" else "Failed" if r["test_exit"] else "No code"
+    follow = "—"
+    chain = "—"
+    if parent or child:
+        first, retry = (parent,r) if parent else (r,child)
+        total = Decimal(retry["settled_usd"])
+        ancestor = first
+        while ancestor:
+            total += Decimal(ancestor["settled_usd"])
+            ancestor = by_id.get(ancestor["parent_request"])
+        chain = usd(total)
+        follow = ("Fixed" if retry["passed"]=="True" else "Unfixed")+" · "+(first if parent else retry)["candidate"]
+    elif tag in reruns: follow = "Reran → "+reruns[tag]
+    elif kind=="Rerun": follow = "From "+next(k for k,v in reruns.items() if v==tag)
+    score = escape(r["confidence_out_of_5"]+"/5" if r["confidence_out_of_5"] else r["review_status"])
+    if r["pr"]: score=f'<a href="{escape(r["pr"])}">{score}</a>'
+    receipt = ''.join(f'<p><b>{k}</b> {escape(v)}</p>' for k,v in [('Request',r['request_id']),('LI job',r['job_id']),('Cap',r['buyer_cap_usd']+' USD'),('Output tokens',r['output_tokens']+' / '+r['output_limit']),('Finish',r['finish']),('Reviewed commit',r['reviewed_commit'] or '—')])
+    t=tasks.get(r['task'])
+    band=r.get('difficulty') or 'unrated'
+    base_url=f'https://github.com/{repo}'
+    if t:
+        n=t['instance_id'].split('-')[-1]
+        project=r["repository"].split("/")[-1]
+        task_cell=f'<strong>{escape(project.capitalize())} · {escape(t["task"].splitlines()[0])}</strong><br><a href="{base_url}/blob/results/december-pilot/manifests/{project}/{n}/task.md">SWE-bench {n}</a> · <a href="{t["issue"]}">Issue</a> · <a href="{t["reference_pr"]}">Upstream fix</a>'
+    else:
+        task_cell=f'<a href="{base_url}/blob/{r["base_commit"]}/tasks/{r["task"]}.py">{escape(r["task"])} specification</a>'
+    code=f'<a href="{r["pr"]}/files">PR #{r["pr"].split("/")[-1]} diff</a>' if r["pr"] else '—'
+    if r.get('submission')=='No applicable diff': result='Invalid patch'
+    if r.get('submission', '').startswith('HTTP '): result = escape(r['submission'])
+    counts=f' {r["tests_passed"]}/{r["test_count"]}' if r.get("tests_passed") else ''
+    cells=[f'<details><summary>{tag}</summary>{receipt}</details>',task_cell,band,code,r['route'],r['model'],f'<b class="{"good" if result=="Passed" else "bad"}">{result}{counts}</b>',score,usd(r['settled_usd']),f'{float(r["client_seconds"]):.2f} s',follow,chain]
+    attempts.append(f'<tr data-difficulty="{band}" data-cost="{r["settled_usd"]}" data-policy="{escape(r["route"])}" data-tests="{result}" data-kind="{kind}">'+''.join('<td>'+c+'</td>' for c in cells)+'</tr>')
+assets = root.parent / "dashboard"
+page = Template((assets / "page.html").read_text()).substitute(
+    {**render_scoreboard(root), **headline(root)},
+    styles=(assets / "styles.css").read_text(), filters=(assets / "filters.js").read_text(),
+    attempt_rows="".join(attempts), policy_options=options(r["route"] for r in rows),
+    log_summary=f"{len(rows)} requests · {sum(r['passed']=='True' for r in rows)} passing submissions · {usd(sum(Decimal(r['settled_usd']) for r in rows if r['settled_usd']))} settled",
+    repair_summary=f"Repairs: {fixed}/{len(children)} fixed · {usd(repair_spend)} including originals · cost per fix: {fix_cost}",
+)
+for output in (root / "experiment-log.html", root.parent / "docs/archive.html"):
+    output.write_text(page)
+
+(root.parent / "docs/index.html").write_text(render_research(root, assets))
