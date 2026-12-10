@@ -9,6 +9,9 @@ from string import Template
 ARMS = {
     "Architect": ["cheapest", "economy", "balanced", "premium"],
     "OpenRouter Auto Code": ["low", "medium", "high"],
+    "TypeSafe Jev Router": ["low", "medium", "high"],
+    "OpenRouter Pareto Code": ["low", "medium", "high"],
+    "Cloudflare AI Gateway Auto": ["default"],
 }
 FIELDS = """batch task repository difficulty replicate venue policy model provider hardware
 base_commit prompt_sha256 tests_sha256 grader_image request_id receipt_url

@@ -119,6 +119,38 @@ class Join(unittest.TestCase):
         self.assertEqual(lost['policy_confirmation'], 'requested only: response body lost')
         self.assertFalse(lost['solved'])
 
+    def test_other_routers_state_their_own_endpoint_and_setting(self):
+        when = (T0 + timedelta(minutes=1)).isoformat()
+        books = self.scheduled()
+        jev = quote_link.join_one(record('TypeSafe Jev Router', dispatch_utc=when, policy='high', echoed_tier='high'), books, ALIASES)
+        odd = quote_link.join_one(record('TypeSafe Jev Router', dispatch_utc=when, policy='high', echoed_tier='jev-high'), books, ALIASES)
+        pareto = quote_link.join_one(record('OpenRouter Pareto Code', dispatch_utc=when, policy='medium', router_setting_value=0.5,
+                                            router_strategy='pareto'), books, ALIASES)
+        self.assertEqual(jev['requested_policy'], 'typesafe/jev-router cost_tier=high')
+        self.assertTrue(jev['policy_confirmation'].startswith('confirmed'))
+        self.assertTrue(odd['policy_confirmation'].startswith('unverified'))
+        self.assertEqual(pareto['requested_policy'], 'openrouter/pareto-code min_coding_score=0.5')
+        self.assertTrue(pareto['policy_confirmation'].startswith('requested only'))
+        self.assertEqual(pareto['quote_coverage'], 'endpoint_panel')  # an OpenRouter-hosted router is priced from OpenRouter's books
+
+    def test_cloudflare_has_no_own_book_and_openrouter_is_only_a_reprice(self):
+        aliases = [dict(ALIASES[0], served_ids=ALIASES[0]['served_ids'] + ['pub/model-a'])]
+        row = quote_link.join_one(record('Cloudflare AI Gateway Auto', dispatch_utc=(T0 + timedelta(minutes=1)).isoformat(), policy='default',
+                                         model='pub/model-a', provider='pub', bill_basis='gateway log estimate'), self.scheduled(), aliases)
+        self.assertEqual((row['requested_policy'], row['policy_confirmation']),
+                         ('cloudflare/auto (no setting)', 'no setting to confirm: the router takes none'))
+        self.assertEqual((row['quote_coverage'], row['quote_implied_usd'], row['bill_minus_quote_usd']), ('no_own_venue_book', None, None))
+        self.assertEqual(row['hypothetical_reprice_openrouter_usd'], Decimal('0.0045'))
+        self.assertIn('Bill basis: gateway log estimate.', row['notes'])
+
+    def test_unknown_bill_stays_unknown_in_the_ratios(self):
+        when = (T0 + timedelta(minutes=1)).isoformat()
+        rows = [quote_link.join_one(record('OpenRouter Pareto Code', dispatch_utc=when, settled_usd=s), self.scheduled(), ALIASES)
+                for s in (0.0035, None)]
+        line = quote_link.summarise(rows, ('venue', 'policy'))[0]
+        self.assertIn('1 unknown', line[5])
+        self.assertEqual(line[6], 'unresolved: unknown charge')
+
     def test_no_dispatch_time_means_no_quote_join(self):
         row = quote_link.join_one(record('Architect', model=None, input_tokens=None, output_tokens=None, settled_usd=None),
                                   self.scheduled(), ALIASES)
@@ -148,6 +180,23 @@ class Join(unittest.TestCase):
         tampered.write_bytes(tampered.read_bytes() + b'x')
         with self.assertRaises(SystemExit):
             quote_link.join_one(linked, quote_link.Books(collector_data=self.root / 'data'), ALIASES)
+
+    def test_endpoint_panel_from_an_earlier_supplementary_capture_is_used_and_aged(self):
+        books, _ = self.coordinated(T0)
+        data = self.root / 'data'
+        early = T0 - timedelta(seconds=310)
+        folder = data / 'experiments' / 'block-01' / 'run-0'
+        path = book(folder / 'books', 'openrouter-pub_model-a', early, PANEL)
+        (folder / 'manifest.json').write_text(json.dumps({'experiment_id': 'block-01', 'run_id': 'run-0', 'phase': 'pre', 'feeds': [
+            {'feed': 'openrouter-pub_model-a', 'outcome': 'saved', 'file': str(path.relative_to(data)), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}]}))
+        (quote_link.QUOTES / 'block-01.json').write_text(json.dumps({'max_quote_age_s': 300, 'captures': []}))
+        linked = record('TypeSafe Jev Router', experiment_id='block-01', quote_capture_run_id='run-1',
+                        dispatch_utc=(T0 + timedelta(seconds=60)).isoformat())
+        without = quote_link.join_one(linked, books, ALIASES)
+        with_panel = quote_link.join_one(dict(linked, quote_panel_capture_run_id='run-0'), books, ALIASES)
+        self.assertEqual((without['quote_coverage'], with_panel['quote_coverage']), ('catalog_only', 'endpoint_panel'))
+        self.assertEqual((with_panel['quote_age_s'], with_panel['quote_freshness']), (60.0, 'fresh'))  # the catalog book is the block capture's
+        self.assertIn('supplementary capture run-0, received 370 s before dispatch, over the 300 s limit: stale.', with_panel['notes'])
 
     def test_capture_received_after_dispatch_is_not_a_pre_request_quote(self):
         books, _ = self.coordinated(T0)

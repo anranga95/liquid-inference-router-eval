@@ -1,6 +1,6 @@
-"""One coordinated, quote-linked native Auto Code block.
+"""One coordinated, quote-linked block of native router arms.
 
-Two steps, so Codex and Claude share one pre-dispatch quote context:
+Three steps, so Codex and Claude share one pre-dispatch quote context:
 
   capture   ask the Cloudflare Worker collector for one experiment capture
             (cxy-collector/worker/capture_experiment.py, run locally), mirror it
@@ -9,20 +9,30 @@ Two steps, so Codex and Claude share one pre-dispatch quote context:
             Date header. Public quote GETs only; no spend. The retired Mac mini
             path (--host <ssh alias>) is kept only to reproduce old blocks.
 
-  dispatch  one fresh Auto Code request per tier, in an order randomised before
-            any request. Before each arm it re-reads the ledger, measures the
-            quote age at that arm's dispatch and records it. A stale or missing
-            capture never blocks the treatment: the arm is dispatched and its
-            quote evidence is labelled stale or missing. No retries, repairs,
-            output limits, reasoning hints, price or provider filters.
+  dispatch  one fresh request per arm of one router (--router, default
+            auto-code). The router's model slug, plugin id and plugin setting
+            come from ROUTERS below. Arm order is randomised before any request,
+            except where the router's definition fixes it. Before each arm it
+            re-reads the ledger, measures the quote age at that arm's dispatch
+            and records it. A stale or missing capture never blocks the
+            treatment: the arm is dispatched and its quote evidence is labelled
+            stale or missing. No retries, repairs, output limits, reasoning
+            hints, price or provider filters.
+
+  probe     one tiny request ("Reply with ok", 64-token limit) at a router's
+            first arm setting, to check that the slug, plugin id and metadata
+            fields are accepted before the block. Paid: its bill counts toward
+            that router's approved exposure.
 
   python3 scripts/openrouter_block.py capture --experiment-id astropy14365-native-02 --model google/gemini-4-neon ...
   python3 scripts/openrouter_block.py dispatch --experiment-id astropy14365-native-02 --replicate 2 --task astropy14365 \
-      --prompt ../run-phase2-astropy/prompts/14365.prompt.txt --prompt-sha256 <hex> --approved-usd 1.00 [--dry-run]
+      --prompt ../run-phase2-astropy/prompts/14365.prompt.txt --prompt-sha256 <hex> --approved-usd 1.00 [--router pareto-code] [--dry-run]
 
 Without --dry-run, dispatch spends money. --approved-usd is the agreed exposure
-for these three arms and the stop condition checked between arms; an Auto Code
-tier is not a spending cap, so one arm can overshoot it.
+for this router's arms and the stop condition checked between arms; a router
+setting is not a spending cap, so one arm can overshoot it. Exposure is summed
+from each arm's own bill, so routers can run side by side on a shared key. An
+arm whose bill is unknown is never counted as zero.
 """
 import argparse
 import hashlib
@@ -31,7 +41,6 @@ import os
 import pathlib
 import random
 import secrets
-import shlex
 import subprocess
 import sys
 import time
@@ -44,7 +53,27 @@ CAPTURES = QUOTES / 'captures'
 sys.path.insert(0, str(HERE))
 import quote_link  # noqa: E402
 
-TIERS = ('low', 'medium', 'high')
+# One entry per router. `arms` maps the arm label (used in file names and records) to the value
+# sent in the plugin setting; a router with no setting has one arm. `order` is 'shuffle' (randomised
+# before any request) or 'fixed' (the listed order, when the vendor documents an order effect).
+ROUTERS = {
+    'auto-code': {'venue': 'OpenRouter Auto Code', 'transport': 'openrouter', 'model': 'openrouter/auto-code',
+                  'plugin': 'auto-router', 'setting': 'cost_tier',
+                  'arms': {'low': 'low', 'medium': 'medium', 'high': 'high'}, 'order': 'shuffle'},
+    'jev-router': {'venue': 'TypeSafe Jev Router', 'transport': 'openrouter', 'model': 'typesafe/jev-router',
+                   'plugin': 'jev-router', 'setting': 'cost_tier',
+                   'arms': {'low': 'low', 'medium': 'medium', 'high': 'high'}, 'order': 'shuffle'},
+    # min_coding_score picks a tier (< 0.33 low, 0.33 to < 0.66 medium, >= 0.66 high). Tiers are nested and a
+    # session keeps its model while that model stays in the tier's shortlist, so arms run low, medium, high.
+    'pareto-code': {'venue': 'OpenRouter Pareto Code', 'transport': 'openrouter', 'model': 'openrouter/pareto-code',
+                    'plugin': 'pareto-router', 'setting': 'min_coding_score',
+                    'arms': {'low': 0.2, 'medium': 0.5, 'high': 0.8}, 'order': 'fixed'},
+    # No setting exists. Sent to the account's own AI Gateway, not to OpenRouter.
+    'cloudflare-auto': {'venue': 'Cloudflare AI Gateway Auto', 'transport': 'cloudflare', 'model': 'cloudflare/auto',
+                        'plugin': None, 'setting': None, 'arms': {'default': None}, 'order': 'fixed'},
+}
+PROBE_PROMPT = 'Reply with ok'
+PROBE_MAX_TOKENS = 64
 MAX_QUOTE_AGE_S = 300  # pre-registered: half the longest Architect ask validity seen (597 s)
 
 
@@ -170,78 +199,261 @@ def freshness(experiment_id, dispatch):
              'fresh' if age <= limit else f'stale: {age:.0f} s old, over {limit} s')
     if not pre.get('capture_complete') and state == 'fresh':
         state = 'fresh but incomplete capture'
+    # Other captures completed before this dispatch, e.g. a supplementary endpoint-panel capture. The collector
+    # spaces captures five minutes apart, so these are older than the one above and are reported with their age.
+    others = [{'run_id': c['run_id'], 'role': c.get('role'), 'manifest_sha256': c['manifest_sha256'], 'models': c.get('models'),
+               'age_at_dispatch_s': round(dispatch.timestamp() + offset - quote_link.ts(c['completed_utc']).timestamp(), 1)}
+              for c in ledger['captures'] if c['phase'] == 'pre' and c.get('manifest') and c.get('completed_utc')
+              and c['run_id'] != pre['run_id'] and quote_link.ts(c['completed_utc']).timestamp() <= dispatch.timestamp() + offset]
     return {'quote_capture_run_id': pre['run_id'], 'quote_capture_role': pre.get('role'), 'quote_manifest': pre['manifest'],
             'quote_manifest_sha256': pre['manifest_sha256'], 'quote_age_at_dispatch_s': age,
-            'clock_offset_s': offset, 'quote_evidence_at_dispatch': state}
+            'clock_offset_s': offset, 'quote_evidence_at_dispatch': state, 'other_pre_captures': others}
+
+
+def arm_order(router, seed):
+    """Arm labels in dispatch order: the listed order when fixed, else shuffled by the seed."""
+    order = list(ROUTERS[router]['arms'])
+    if ROUTERS[router]['order'] == 'shuffle':
+        random.Random(seed).shuffle(order)
+    return order
+
+
+def request_body(router, label, prompt, session_id):
+    """The whole request body for one arm: model, messages, session ID and the router's one plugin setting."""
+    r = ROUTERS[router]
+    body = {'model': r['model'], 'messages': [{'role': 'user', 'content': prompt}]}
+    if r['transport'] == 'openrouter':
+        body['session_id'] = session_id
+    if r['plugin']:
+        body['plugins'] = [{'id': r['plugin'], r['setting']: r['arms'][label]}]
+    return body
+
+
+def request_headers(router):
+    if ROUTERS[router]['transport'] == 'cloudflare':
+        return {'cf-aig-skip-cache': 'true'}  # a cached reply would be neither routed nor billed
+    return {'X-OpenRouter-Metadata': 'enabled'}
+
+
+def controls(router):
+    r = ROUTERS[router]
+    sent = 'model, messages' + (', session_id' if r['transport'] == 'openrouter' else '')
+    return f"model={r['model']}, {sent}" + (f", plugins[{r['plugin']}].{r['setting']} only" if r['plugin'] else ' only; the router has no setting')
+
+
+def new_session_id(experiment_id, router, label):
+    # Auto Code keeps the format of earlier blocks; other routers name themselves.
+    scope = label if router == 'auto-code' else f'{router}-{label}'
+    return f'orp2-{experiment_id}-{scope}-' + secrets.token_hex(6)
+
+
+def out_dir(base, experiment_id, router):
+    """Auto Code keeps the block folder of earlier blocks; every other router gets its own subfolder."""
+    root = pathlib.Path(base) / experiment_id
+    return root if router == 'auto-code' else root / router
+
+
+def arm_bill(arm):
+    """(USD, source) for one dispatched arm. USD is None when no bill is known; unknown is never zero."""
+    gen = ((arm.get('generation_record') or {}).get('data') or {}).get('total_cost')
+    if gen is not None:
+        return float(gen), 'openrouter_generation_record'
+    log = arm.get('gateway_log') or {}
+    if log.get('cost') is not None:
+        return float(log['cost']), 'cloudflare_gateway_log_estimate'
+    if arm.get('response_usage_cost_usd') is not None:
+        return float(arm['response_usage_cost_usd']), 'response_usage_cost'
+    return None, None
+
+
+def exposure(arms, key_usage_delta=None):
+    """Spend so far for the stop rule. If any arm's bill is unknown, fall back to the larger of the known
+    sum and the key's usage rise (which may include other traffic on a shared key, so it overstates)."""
+    bills = [arm_bill(a)[0] for a in arms]
+    known = sum(b for b in bills if b is not None)
+    unknown = sum(b is None for b in bills)
+    if not unknown:
+        return {'usd': known, 'unknown_bills': 0, 'basis': 'sum of arm bills'}
+    if key_usage_delta is None:
+        return {'usd': None, 'unknown_bills': unknown, 'basis': 'unknown: an arm has no bill and no key usage is available'}
+    return {'usd': max(known, key_usage_delta), 'unknown_bills': unknown,
+            'basis': 'larger of known arm bills and key usage rise (an arm bill is unknown)'}
+
+
+def header(headers, name):
+    return next((v for k, v in (headers or {}).items() if k.lower() == name.lower()), None)
+
+
+def send(router, body, timeout=3600):
+    """POST one request and collect everything billed or routed about it. Never retried."""
+    if ROUTERS[router]['transport'] == 'cloudflare':
+        import cf_gateway_client as cf
+        r = cf.post_chat(body, headers=request_headers(router), timeout=timeout)
+        route = cf.routing(r['headers'])
+        log = None
+        for _ in range(24 if route.get('log_id') else 0):  # the log entry is written after the response
+            status, raw = cf.get_log(route['log_id'])
+            if status == 200:
+                log = cf.summarise_log(json.loads(raw))
+                if log.get('cost') is not None:
+                    break
+            time.sleep(5)
+        return r, {'gateway_routing': route, 'gateway_log': log, 'request_id': route.get('request_id') or route.get('log_id')}
+    from or_client import post, get
+    r = post('/chat/completions', body, headers=request_headers(router), timeout=timeout)
+    try:
+        gid = json.loads(r['raw']).get('id')
+    except Exception:
+        gid = None
+    gen = None
+    for _ in range(60 if gid else 0):
+        s, g = get(f'/generation?id={gid}')
+        if s == 200:
+            gen = json.loads(g)
+            break
+        time.sleep(5)
+    return r, {'generation_id': gid, 'generation_record': gen, 'request_id': gid}
+
+
+def arm_entry(router, label, body, r, extra, quote, t, session_id, experiment_id):
+    try:
+        parsed = json.loads(r['raw'])
+    except Exception:
+        parsed = {}
+    usage = (parsed.get('usage') or {}) if isinstance(parsed, dict) else {}
+    return {'experiment_id': experiment_id, 'router': router, 'router_model': ROUTERS[router]['model'],
+            'venue': ROUTERS[router]['venue'], 'arm': label,
+            'request_body_sans_prompt': {**body, 'messages': '[frozen prompt, sha256 in block]'},
+            'request_headers_extra': request_headers(router), **quote, 'dispatch_utc': iso(t),
+            'dispatch_time_source': 'runner_clock_before_post', 'session_id': session_id, **extra,
+            'http_status': r['status'], 'wall_s': r['wall_s'], 't_end_utc': r['t_end'],
+            'raw_sha256': hashlib.sha256(r['raw']).hexdigest(), 'response_model': parsed.get('model') if isinstance(parsed, dict) else None,
+            'response_usage_cost_usd': usage.get('cost'),
+            'headers': {k: v for k, v in r['headers'].items() if k.lower() not in ('set-cookie', 'authorization', 'cf-aig-authorization')}}
+
+
+def account_state(router):
+    """Balance context before spending. Read-only."""
+    if ROUTERS[router]['transport'] == 'cloudflare':
+        import cf_gateway_client as cf
+        return {'cloudflare': cf.describe(), 'note': 'No balance endpoint is read; Unified Billing credits are checked by the account owner.'}
+    from or_client import get
+    status, raw = get('/credits')
+    return json.loads(raw).get('data') if status == 200 else {'http_status': status}
+
+
+def key_usage(router):
+    if ROUTERS[router]['transport'] != 'openrouter':
+        return None
+    from or_client import get
+    return json.loads(get('/key')[1])['data']['usage']
+
+
+def probe(a):
+    """One tiny paid request at the router's first arm setting. Checks identifiers only; not an experimental arm."""
+    router = a.router
+    out = out_dir(a.out, a.experiment_id, router)
+    path = out / 'probe.json'
+    if path.exists():
+        sys.exit(f'{path} exists: this router was already probed for this block.')
+    label = list(ROUTERS[router]['arms'])[0]
+    session_id = f'orp2-{a.experiment_id}-{router}-probe-' + secrets.token_hex(6)
+    body = {**request_body(router, label, PROBE_PROMPT, session_id), 'max_tokens': PROBE_MAX_TOKENS}
+    plan = {'experiment_id': a.experiment_id, 'router': router, 'arm_setting_checked': label,
+            'request_body': body, 'request_headers_extra': request_headers(router), 'created_utc': iso(now())}
+    print(json.dumps({'probe_plan': plan}, indent=2))
+    if a.dry_run:
+        print('dry run: no request sent')
+        return
+    (out / 'responses').mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(plan, indent=2))  # claims the probe before sending
+    t = now()
+    r, extra = send(router, body, timeout=600)
+    with open(out / 'responses' / f'probe.{session_id}.raw', 'xb') as f:
+        f.write(r['raw'])
+    entry = arm_entry(router, 'probe', body, r, extra, {}, t, session_id, a.experiment_id)
+    entry['request_body_sans_prompt'] = body
+    usd, source = arm_bill(entry)
+    try:
+        meta = json.loads(r['raw']).get('openrouter_metadata') or {}
+    except Exception:
+        meta = {}
+    plan.update(entry, bill_usd=usd, bill_source=source, metadata_strategy=meta.get('strategy'),
+                metadata_stage_names=[s.get('name') for s in meta.get('pipeline') or []])
+    path.write_text(json.dumps(plan, indent=2))
+    print(json.dumps({'router': router, 'status': r['status'], 'served': plan.get('response_model') or (extra.get('gateway_routing') or {}).get('routed_model'),
+                      'strategy': plan['metadata_strategy'], 'stages': plan['metadata_stage_names'],
+                      'billed': usd if usd is not None else 'unknown'}))
 
 
 def dispatch(a):
+    router = a.router
+    if a.quotes_dir:  # read the ledger another checkout wrote; this run never writes it
+        global QUOTES
+        QUOTES = pathlib.Path(a.quotes_dir).resolve()
     prompt = pathlib.Path(a.prompt).read_bytes()
     if hashlib.sha256(prompt).hexdigest() != a.prompt_sha256:
         sys.exit('prompt hash mismatch: nothing dispatched')
-    out = pathlib.Path(a.out) / a.experiment_id
-    (out / 'responses').mkdir(parents=True, exist_ok=True)
+    out = out_dir(a.out, a.experiment_id, router)
     block_path = out / 'block.json'
     if block_path.exists() and not a.dry_run:
         sys.exit(f'{block_path} exists: this block was already started. Use a new replicate and experiment ID.')
 
     seed = a.seed if a.seed is not None else secrets.randbelow(2 ** 31)
-    order = list(TIERS)
-    random.Random(seed).shuffle(order)
+    order = arm_order(router, seed)
+    spent_before, probe_path = 0.0, out / 'probe.json'
+    if probe_path.exists():  # a probe's bill counts toward this router's exposure
+        spent_before = json.loads(probe_path.read_text()).get('bill_usd')
+        if spent_before is None:
+            sys.exit(f'{probe_path} has no known bill. Reconcile it before dispatching; an unknown charge is not zero.')
     block = {'experiment_id': a.experiment_id, 'task': a.task, 'replicate': a.replicate, 'prompt_sha256': a.prompt_sha256,
-             'approved_usd': a.approved_usd, 'arm_order': order, 'arm_order_seed': seed,
-             'controls': 'model=openrouter/auto-code, messages, session_id, plugins[auto-router].cost_tier only',
+             'router': router, 'router_model': ROUTERS[router]['model'], 'venue': ROUTERS[router]['venue'],
+             'approved_usd': a.approved_usd, 'probe_usd': spent_before, 'arm_order': order,
+             'arm_order_seed': seed if ROUTERS[router]['order'] == 'shuffle' else None,
+             'arm_order_rule': ROUTERS[router]['order'], 'controls': controls(router),
+             'requests': {label: {**request_body(router, label, '', '<fresh per arm>'), 'messages': '[frozen prompt]'} for label in order},
              'created_utc': iso(now()), 'quote_at_plan': freshness(a.experiment_id, now()), 'arms': {}}
     print(json.dumps({'plan': block}, indent=2))
-    from or_client import post, get
-    status, raw = get('/credits')
-    block['credits_before'] = json.loads(raw).get('data') if status == 200 else {'http_status': status}
+    block['credits_before'] = account_state(router)
     if a.dry_run:
         print(json.dumps({'credits_before': block['credits_before']}))
         print('dry run: no request sent')
         return
+    if (block['credits_before'].get('cloudflare') or {}).get('configured') is False:
+        sys.exit('Cloudflare AI Gateway is not configured: ' + block['credits_before']['cloudflare']['detail'] + '. Nothing dispatched.')
+    (out / 'responses').mkdir(parents=True, exist_ok=True)
     block_path.write_text(json.dumps(block, indent=2))
 
-    usage0 = json.loads(get('/key')[1])['data']['usage']
-    for tier in order:
-        spent = json.loads(get('/key')[1])['data']['usage'] - usage0
-        if spent >= a.approved_usd:
-            block['stopped'] = f'approved exposure reached before {tier}: ${spent:.6f}'
+    usage0 = key_usage(router)
+    for label in order:
+        delta = None if usage0 is None else key_usage(router) - usage0
+        spent = exposure(block['arms'].values(), delta)
+        if spent['usd'] is None or spent['usd'] + spent_before >= a.approved_usd:
+            block['stopped'] = (f"approved exposure reached or unverifiable before {label}: "
+                                f"{'unknown' if spent['usd'] is None else '$%.6f' % (spent['usd'] + spent_before)} ({spent['basis']})")
             break
         try:  # a second session cannot claim the same cell
-            claim = os.open(out / f'{tier}.claim', os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            claim = os.open(out / f'{label}.claim', os.O_CREAT | os.O_EXCL | os.O_WRONLY)
         except FileExistsError:
-            sys.exit(f'{tier} already claimed; not dispatching it again')
-        session_id = f'orp2-{a.experiment_id}-{tier}-' + secrets.token_hex(6)
+            sys.exit(f'{label} already claimed; not dispatching it again')
+        session_id = new_session_id(a.experiment_id, router, label)
         os.write(claim, session_id.encode())
         os.close(claim)
-        body = {'model': 'openrouter/auto-code', 'messages': [{'role': 'user', 'content': prompt.decode('utf-8')}],
-                'session_id': session_id, 'plugins': [{'id': 'auto-router', 'cost_tier': tier}]}
+        body = request_body(router, label, prompt.decode('utf-8'), session_id)
         t = now()
         quote = freshness(a.experiment_id, t)
-        r = post('/chat/completions', body, headers={'X-OpenRouter-Metadata': 'enabled'}, timeout=3600)
-        with open(out / 'responses' / f'{tier}.{session_id}.raw', 'xb') as f:  # unique name, written once
+        r, extra = send(router, body)
+        with open(out / 'responses' / f'{label}.{session_id}.raw', 'xb') as f:  # unique name, written once
             f.write(r['raw'])
-        try:
-            gid = json.loads(r['raw']).get('id')
-        except Exception:
-            gid = None
-        gen = None
-        for _ in range(60 if gid else 0):
-            s, g = get(f'/generation?id={gid}')
-            if s == 200:
-                gen = json.loads(g)
-                break
-            time.sleep(5)
-        block['arms'][tier] = {'experiment_id': a.experiment_id, **quote, 'dispatch_utc': iso(t),
-                               'dispatch_time_source': 'runner_clock_before_post', 'session_id': session_id,
-                               'generation_id': gid, 'http_status': r['status'], 'wall_s': r['wall_s'], 't_end_utc': r['t_end'],
-                               'raw_sha256': hashlib.sha256(r['raw']).hexdigest(), 'generation_record': gen,
-                               'headers': {k: v for k, v in r['headers'].items() if k.lower() not in ('set-cookie', 'authorization')}}
+        block['arms'][label] = arm_entry(router, label, body, r, extra, quote, t, session_id, a.experiment_id)
         block_path.write_text(json.dumps(block, indent=2))
-        print(json.dumps({'tier': tier, 'status': r['status'], 'generation': gid, 'quote': quote['quote_evidence_at_dispatch'],
-                          'billed': ((gen or {}).get('data') or {}).get('total_cost')}))
-    block['key_usage_delta_usd'] = json.loads(get('/key')[1])['data']['usage'] - usage0
+        usd, source = arm_bill(block['arms'][label])
+        print(json.dumps({'router': router, 'arm': label, 'status': r['status'], 'request': extra.get('request_id'),
+                          'quote': quote['quote_evidence_at_dispatch'], 'billed': usd if usd is not None else 'unknown',
+                          'bill_source': source}))
+    if usage0 is not None:
+        block['key_usage_delta_usd'] = key_usage(router) - usage0
+    block['exposure'] = exposure(block['arms'].values(), block.get('key_usage_delta_usd'))
     block_path.write_text(json.dumps(block, indent=2))
 
 
@@ -255,7 +467,8 @@ def main():
     c.add_argument('--host', default='worker', help="'worker' (Cloudflare Worker client, default) or the SSH alias of a retired collector host")
     c.add_argument('--capture-cmd', default='cxy-collector/capture-experiment')
     c.set_defaults(run=capture)
-    d = sub.add_parser('dispatch', help='the three Auto Code arms (paid unless --dry-run)')
+    d = sub.add_parser('dispatch', help="one router's arms (paid unless --dry-run)")
+    d.add_argument('--router', choices=sorted(ROUTERS), default='auto-code', help='which router these arms go to (default: auto-code)')
     d.add_argument('--experiment-id', required=True)
     d.add_argument('--replicate', type=int, required=True)
     d.add_argument('--task', required=True)
@@ -264,8 +477,15 @@ def main():
     d.add_argument('--approved-usd', type=float, required=True)
     d.add_argument('--out', default=str(REPO.parent / 'run-phase2-linked' / 'blocks'))
     d.add_argument('--seed', type=int, default=None)
+    d.add_argument('--quotes-dir', help='folder holding the block\'s quote ledger, when the capture was recorded in another worktree')
     d.add_argument('--dry-run', action='store_true', help='plan, freshness and credit check only; no paid request')
     d.set_defaults(run=dispatch)
+    pr = sub.add_parser('probe', help='one tiny request to check a router\'s identifiers (paid unless --dry-run)')
+    pr.add_argument('--experiment-id', required=True)
+    pr.add_argument('--router', choices=sorted(ROUTERS), required=True)
+    pr.add_argument('--out', default=str(REPO.parent / 'run-phase2-linked' / 'blocks'))
+    pr.add_argument('--dry-run', action='store_true', help='print the request only; nothing is sent')
+    pr.set_defaults(run=probe)
     a = p.parse_args()
     a.run(a)
 

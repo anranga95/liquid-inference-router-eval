@@ -277,11 +277,29 @@ def solved(r):
 # What each Auto Code tier echoes in the response's model field when accepted.
 OPENROUTER_ECHO = {'low': 'auto-code-low', 'medium': 'auto-code', 'high': 'auto-code-high'}
 
+# Every venue a record may name, in report order. `book` is the captured price book that is the venue's own:
+# Cloudflare bills at provider list price and publishes no book the collector captures.
+VENUES = {
+    'Architect': {'short': 'Architect', 'book': 'liquid'},
+    'OpenRouter Auto Code': {'short': 'OpenRouter', 'book': 'openrouter', 'endpoint': 'openrouter/auto-code', 'setting': 'cost_tier'},
+    'TypeSafe Jev Router': {'short': 'Jev Router', 'book': 'openrouter', 'endpoint': 'typesafe/jev-router', 'setting': 'cost_tier'},
+    'OpenRouter Pareto Code': {'short': 'Pareto Code', 'book': 'openrouter', 'endpoint': 'openrouter/pareto-code', 'setting': 'min_coding_score'},
+    'Cloudflare AI Gateway Auto': {'short': 'Cloudflare Auto', 'book': None, 'endpoint': 'cloudflare/auto', 'setting': None},
+}
+ARMS = ['cheapest', 'economy', 'balanced', 'premium', 'low', 'medium', 'high', 'default']
+
 
 def requested_policy(record, receipt):
     if record['venue'] == 'Architect':
         return (receipt.get('request_settings') or {}).get('model') or f"architect.auto:{record['policy']}"
-    return f"{record.get('requested_endpoint') or 'openrouter/auto-code'} cost_tier={record.get('cost_tier_requested') or record['policy']}"
+    venue = VENUES[record['venue']]
+    endpoint = record.get('requested_endpoint') or venue['endpoint']
+    if not venue['setting']:
+        return f'{endpoint} (no setting)'
+    value = record.get('router_setting_value')
+    if value is None:
+        value = record.get('cost_tier_requested') or record['policy']
+    return f"{endpoint} {venue['setting']}={value}"
 
 
 def policy_confirmation(record, receipt):
@@ -290,10 +308,20 @@ def policy_confirmation(record, receipt):
         if not receipt.get('request_id') or receipt.get('http_status') != 200:
             return 'requested only: no response'
         return 'requested only: receipt does not echo the policy'
-    echo, want = record.get('echoed_tier'), OPENROUTER_ECHO.get(record['policy'])
+    lost = 'lost' in (record.get('status') or '').lower()
+    if record['venue'] == 'Cloudflare AI Gateway Auto':
+        return 'no setting to confirm: the router takes none'
+    if record['venue'] == 'OpenRouter Pareto Code':
+        if record.get('router_strategy') == 'pareto':
+            return 'requested only: metadata reports the pareto strategy, not the tier'
+        return 'requested only: response body lost' if lost else 'requested only: no echo'
+    echo = record.get('echoed_tier')
     if echo is None:
-        return 'requested only: response body lost' if 'lost' in (record.get('status') or '').lower() else 'requested only: no echo'
-    return f'confirmed: response echoed {echo}' if echo == want else f'mismatch: response echoed {echo}'
+        return 'requested only: response body lost' if lost else 'requested only: no echo'
+    if record['venue'] == 'OpenRouter Auto Code':
+        return f'confirmed: response echoed {echo}' if echo == OPENROUTER_ECHO.get(record['policy']) else f'mismatch: response echoed {echo}'
+    # Jev Router documents no echo values, so only a literal echo of the requested tier confirms it.
+    return f'confirmed: response echoed {echo}' if echo == record['policy'] else f'unverified: response echoed {echo}; no echo value is documented'
 
 
 def join_one(record, books, aliases):
@@ -313,6 +341,8 @@ def join_one(record, books, aliases):
     ch = charges(record, receipt)
     row.update(billed_before_promotion_usd=ch['pre_adjustment'], fee_usd=ch['fee'], promotion_usd=ch['promotion'])
     notes = []
+    if record.get('bill_basis'):
+        notes.append(f"Bill basis: {record['bill_basis']}.")
     blank = dict.fromkeys(('quote_context', 'quote_manifest_sha256', 'quote_book', 'quote_received_utc', 'quote_age_s', 'quote_coverage',
                            'quote_freshness', 'quote_identity', 'model_match', 'provider_match', 'quote_valid_until', 'quote_expiry_at_dispatch',
                            'offers_listed', 'offers_unexpired_at_dispatch', 'quote_in_per_m', 'quote_out_per_m',
@@ -368,6 +398,7 @@ def join_one(record, books, aliases):
     cached, output = record.get('cached_tokens') or 0, record.get('output_tokens')
     liquid, catalog, vercel = book('liquid'), book('openrouter'), book('vercel')
     is_architect = record['venue'] == 'Architect'
+    has_own_book = VENUES.get(record['venue'], {}).get('book', 'openrouter') is not None
     own = liquid if is_architect else catalog
     if manifest and own is None:
         notes.append('Coordinated capture was received after this dispatch or lacks this book; executable quote evidence missing.')
@@ -437,8 +468,26 @@ def join_one(record, books, aliases):
                                           f"{(near['in'] - billed_in) / billed_in:+.1%} from the nearest ask ({near['in']:.4g}/1M)")
                     notes.append('Nearest ask differs from the billed rate by more than the 0.5% matching tolerance.')
         notes.append('Public offers carry no offer or supplier ID; identity is by model and rate only.')
+    elif not has_own_book:
+        row.update(quote_coverage='no_own_venue_book', quote_expiry_at_dispatch='no venue price book captured',
+                   model_match='model name listed in the OpenRouter catalog' if or_q else 'model not in the OpenRouter catalog book',
+                   provider_match='not applicable: no venue price book')
+        notes.append('No price book of this venue is captured. The book shown is the OpenRouter catalog, used only for the '
+                     'cross-venue repricing column; it is not this venue\'s quote.')
     else:
-        panel = book('openrouter-' + (or_q['id'] if or_q else '').replace('/', '_')) if or_q else None
+        feed = 'openrouter-' + (or_q['id'] if or_q else '').replace('/', '_')
+        panel = book(feed) if or_q else None
+        if or_q and panel is None and manifest and record.get('quote_panel_capture_run_id'):
+            # The collector takes at most eight panels per capture, five minutes apart, so extra models sit in an earlier capture.
+            extra, _ = books.manifest(row['experiment_id'], record['quote_panel_capture_run_id'])
+            found = books.manifest_book(extra, feed) if extra else None
+            if found and found['received'] <= when:
+                panel = found
+                panel_age = (when - found['received']).total_seconds()
+                ledger_file = QUOTES / f"{row['experiment_id']}.json"
+                limit = json.loads(ledger_file.read_text()).get('max_quote_age_s') if ledger_file.exists() else None
+                notes.append(f"Endpoint panel comes from the supplementary capture {record['quote_panel_capture_run_id']}, received "
+                             f"{panel_age:.0f} s before dispatch" + (f', over the {limit} s limit: stale.' if limit is not None and panel_age > limit else '.'))
         hits, listed = openrouter_endpoints(panel, record.get('provider')) if panel else ([], 0)
         endpoint, how = pick_endpoint(hits, row['settled_usd'], uncached, cached, output)
         q = endpoint or or_q
@@ -465,7 +514,7 @@ def join_one(record, books, aliases):
             values = [v for v in (priced(o, uncached, cached, output) for o in offers) if v is not None]
             if values:
                 row.update(hypothetical_reprice_architect_low_usd=min(values), hypothetical_reprice_architect_high_usd=max(values))
-        if is_architect:
+        if is_architect or not has_own_book:
             row['hypothetical_reprice_openrouter_usd'] = priced(or_q, uncached, cached, output)
         row['hypothetical_reprice_vercel_usd'] = priced(v_q, uncached, cached, output)
     row['notes'] = ' '.join(notes)
@@ -557,8 +606,10 @@ def quote_cells(r):
 
 def spend_ledger(rows):
     lines = []
-    for venue in ('Architect', 'OpenRouter Auto Code'):
+    for venue in VENUES:
         group = [r for r in rows if r['venue'] == venue]
+        if not group and venue not in ('Architect', 'OpenRouter Auto Code'):
+            continue
         known = sum((r['settled_usd'] for r in group if r['settled_usd'] is not None), Decimal(0))
         unknown = [r for r in group if r['settled_usd'] is None]
         before = sum((r['billed_before_promotion_usd'] for r in group if r['billed_before_promotion_usd'] is not None), Decimal(0))
@@ -585,8 +636,8 @@ def join(args):
     books = Books(args.scheduled, args.collector_data)
     records = [json.loads(p.read_text()) for p in sorted(ROOT.glob('*.json'))]
     records = [r for r in records if r.get('first_attempt', True) and not r.get('synthetic') and args.batches in r['batch']]
-    order = {'Architect': 0, 'OpenRouter Auto Code': 1}
-    arms = ['cheapest', 'economy', 'balanced', 'premium', 'low', 'medium', 'high']
+    order = {venue: i for i, venue in enumerate(VENUES)}
+    arms = ARMS
     blocks = ['xarray4629', 'astropy14365', 'astropy14369']
     records.sort(key=lambda r: (blocks.index(r['batch'].split('-')[0]) if r['batch'].split('-')[0] in blocks else 9, r['batch'],
                                 order[r['venue']], arms.index(r['policy'])))
@@ -598,7 +649,14 @@ def join(args):
         w.writeheader()
         w.writerows({k: ('' if v is None else v) for k, v in r.items()} for r in rows)
 
-    short = {'Architect': 'Architect', 'OpenRouter Auto Code': 'OpenRouter'}
+    short = {venue: spec['short'] for venue, spec in VENUES.items()}
+    others = sorted({r['venue'] for r in rows} - {'Architect', 'OpenRouter Auto Code'}, key=list(VENUES).index)
+    no_book_legend = ("- `no_own_venue_book`: the venue publishes no price book the collector captures (Cloudflare AI Gateway). Its bill is the "
+                      "gateway log's estimate; the OpenRouter catalog appears only as a cross-venue reprice.\n"
+                      if any(VENUES[r['venue']]['book'] is None for r in rows) else '')
+    more_scope = (' This block also has one fresh first attempt per setting of ' + ', '.join(
+        f"{v} (`{VENUES[v]['endpoint']}`" + (f", `{VENUES[v]['setting']}` only)" if VENUES[v]['setting'] else ', no setting)') for v in others)
+        + '. Jev Router is the decision model behind Auto Code, so those two are not independent routers.') if others else ''
     detail = []
     for r in rows:
         settled = ('unknown: no receipt' if r['settled_usd'] is None else money(r['settled_usd'], 9)
@@ -612,7 +670,7 @@ def join(args):
                        f"{r['latency_s']:.1f} s", settled, test_result(r), greptile(r), evidence, *quote_cells(r)))
     hypo = [(r['batch'].split('-')[0], short[r['venue']] + ' ' + r['policy'], r['model'], money(r['billed_before_promotion_usd']),
              'own venue' if r['venue'] == 'Architect' else '—' if r['hypothetical_reprice_architect_low_usd'] is None else money(r['hypothetical_reprice_architect_low_usd']) if r['hypothetical_reprice_architect_low_usd'] == r['hypothetical_reprice_architect_high_usd'] else f"{money(r['hypothetical_reprice_architect_low_usd'])} – {money(r['hypothetical_reprice_architect_high_usd'])}",
-             money(r['hypothetical_reprice_openrouter_usd']) if r['venue'] == 'Architect' else 'own venue',
+             money(r['hypothetical_reprice_openrouter_usd']) if VENUES[r['venue']]['book'] != 'openrouter' else 'own venue',
              money(r['hypothetical_reprice_vercel_usd'])) for r in rows if r['input_tokens'] is not None]
     coverage = {}
     for r in rows:
@@ -624,7 +682,7 @@ def join(args):
 
 Generated by `python3 scripts/quote_link.py join` from the attempt records in `results/phase2/*.json`, their receipts and the quote books. {len(rows)} first attempts, {sum(r['solved'] for r in rows)} test solves, {sum(r['reviewed_solve'] for r in rows)} reviewed solves (test solve plus Greptile 5/5). {'Some rows use a coordinated pre-dispatch capture; the rest say which source they use.' if prospective else 'No row is a prospective quote experiment: these blocks ran before coordinated cross-venue captures existed. Architect rows use the offer book the Architect runner saved just before sending; Auto Code rows use the scheduled 15-minute archive.'} Quotes are advertised list prices and expiring asks, not execution prices.
 
-**In scope:** native Auto Code (cost_tier only) and native Architect Auto policies, one fresh first attempt per cell. **Out of scope:** the 77 archived December requests and the five historical Architect-balanced / OpenRouter general-Auto Kimi pairs, which used other protocols (output ceilings, price filters, general Auto). Repairs, retries, duplicates and calibrations are listed only in the spend ledger.
+**In scope:** native Auto Code (cost_tier only) and native Architect Auto policies, one fresh first attempt per cell.{more_scope} **Out of scope:** the 77 archived December requests and the five historical Architect-balanced / OpenRouter general-Auto Kimi pairs, which used other protocols (output ceilings, price filters, general Auto). Repairs, retries, duplicates and calibrations are listed only in the spend ledger.
 
 ## How to read it
 
@@ -662,7 +720,7 @@ Every charge in these three blocks, with lines that are not first attempts kept 
 - `catalog_only`: OpenRouter's model-level catalog price. No endpoint panel covered the selected model, so the provider-level price is unobserved.
 - `architect_runner_preflight`: the Liquid book the Architect runner saved before sending, hash-checked against the reconciliation CSV. It is not a coordinated cross-venue capture.
 - `no_model_reported`: HTTP 524 with no receipt. A book preceded dispatch, but with no served model there is no applicable quote or charge.
-
+{no_book_legend}
 ## Hypothetical repricing (not observed executions)
 
 The same token counts valued at another venue's list price from the same book. Another venue could have chosen a different model, reasoned differently, cached differently or failed. Architect columns show the lowest and highest listed ask for that model name, excluding the exchange fee, whether or not the ask had expired. Revision, precision, region, service tier and latency terms are not matched.

@@ -1,0 +1,87 @@
+{
+  "experiment_id": "pytest15439-quote-01",
+  "status": "Proposed. Extra budget not approved. Nothing sent.",
+  "adds_to": "manifests/blocks/pytest15439-quote-01/block.json (unchanged by this file)",
+  "identifiers_checked_utc": "2026-12-10T18:50Z",
+  "identifiers_source": [
+    "https://openrouter.ai/api/v1/models",
+    "https://openrouter.ai/docs/guides/routing/routers/jev-router.md",
+    "https://openrouter.ai/docs/guides/routing/routers/pareto-router.md",
+    "https://openrouter.ai/docs/guides/routing/routers/router-metadata.md",
+    "https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/"
+  ],
+  "identifiers_exercised": false,
+  "routers": {
+    "jev-router": {
+      "venue": "TypeSafe Jev Router",
+      "transport": "openrouter",
+      "model": "typesafe/jev-router",
+      "plugin": "jev-router",
+      "setting": "cost_tier",
+      "arms": {
+        "low": "low",
+        "medium": "medium",
+        "high": "high"
+      },
+      "order": "shuffle"
+    },
+    "pareto-code": {
+      "venue": "OpenRouter Pareto Code",
+      "transport": "openrouter",
+      "model": "openrouter/pareto-code",
+      "plugin": "pareto-router",
+      "setting": "min_coding_score",
+      "arms": {
+        "low": 0.2,
+        "medium": 0.5,
+        "high": 0.8
+      },
+      "order": "fixed"
+    },
+    "cloudflare-auto": {
+      "venue": "Cloudflare AI Gateway Auto",
+      "transport": "cloudflare",
+      "model": "cloudflare/auto",
+      "plugin": null,
+      "setting": null,
+      "arms": {
+        "default": null
+      },
+      "order": "fixed"
+    }
+  },
+  "proposed_caps_usd": {
+    "jev-router": 4.5,
+    "pareto-code": 3.75,
+    "cloudflare-auto": 1.25,
+    "total": 9.5,
+    "total_without_cloudflare": 8.25
+  },
+  "approved_usd": null,
+  "captures": {
+    "block_dispatch": "the shared capture in block.json, at T",
+    "router_candidates": {
+      "when": "T minus 310 s (the collector spaces captures 300 s apart)",
+      "panel": [
+        "anthropic/claude-opus-5.5",
+        "anthropic/claude-sonnet-5.5",
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-6-luna",
+        "x-ai/grok-4.7",
+        "openai/gpt-6.1-terra",
+        "google/gemini-4-carbon"
+      ],
+      "note": "About 370 s old at dispatch, over max_quote_age_s 300: provider-level price from it is labelled stale."
+    }
+  },
+  "cloudflare_setup": {
+    "ready": false,
+    "needs": [
+      "authenticated AI Gateway with logging on",
+      "Unified Billing credits",
+      "API token with AI Gateway Run and AI Gateway Read",
+      "~/.config/cloudflare-aig.env"
+    ]
+  },
+  "not_run": []
+}
