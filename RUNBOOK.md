@@ -62,9 +62,10 @@ In `manifests/<repo>/<number>/`: `prompt.txt`, `task.md` (the problem statement,
 
 - **The quote collector takes one experiment capture per five minutes, across all experiments, with no override.** Do not start two blocks within six minutes of each other. Each capture holds at most eight endpoint panels.
 - **A router's later arms can be older than the 300-second quote limit**, because arms within a router run in sequence. They are labelled stale, not dropped.
-- **The Architect path in the shared runner has not yet sent a paid request.** Its request bytes match what Codex sent for pytest 15439, and Codex's four raw responses replay through the record builder with the same model, tokens and charges. The first paid block is its first live use.
-- **Four Architect timeouts have unknown charges** (pytest 15439 economy, Astropy 14369 economy and premium, Astropy 14365 quote-02 economy). On 2026-12-10 the user decided not to pursue them with Architect billing. They stay unknown in the records and their ratios stay unresolved.
+- **The Architect path in the shared runner first ran on `pytest15439-quote-02`** (2026-12-10). Its request bodies equal Codex's replicate-1 bodies byte for byte, and the same policies served the same models. The HTTP client differs (`urllib`, not `requests`). See [that block's notes](manifests/blocks/pytest15439-quote-02/README.md).
+- **Architect economy has returned HTTP 524 after about 125 s on the last four blocks.** That is the arm's result: no retry, charge unknown.
+- **Five Architect timeouts have unknown charges** (pytest 15439 economy in both replicates, Astropy 14369 economy and premium, Astropy 14365 quote-02 economy). On 2026-12-10 the user decided not to pursue them with Architect billing. They stay unknown in the records and their ratios stay unresolved.
 - **Cloudflare Auto has never run.** It needs an AI Gateway with logging on, Unified Billing credits, an API token with AI Gateway Run and Read, and `~/.config/cloudflare-aig.env`. Only the account owner can set that up.
 - **`openrouter/auto`** (the general router) is not in the table. It was offered once and not approved.
 - **The filtered-CSV task** on branch `codex/architect-next-crossover` was never run and has no approval.
-- **History:** `manifests/blocks/pytest15439-quote-01/` is the last block run under two operators and the worked example of `run.json`.
+- **History:** `manifests/blocks/pytest15439-quote-01/` is the last block run under two operators. `manifests/blocks/pytest15439-quote-02/` is the first single-operator block and the worked example of `run.json`.
