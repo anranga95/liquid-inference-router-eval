@@ -311,11 +311,12 @@ def policy_confirmation(record, receipt):
     lost = 'lost' in (record.get('status') or '').lower()
     if record['venue'] == 'Cloudflare AI Gateway Auto':
         return 'no setting to confirm: the router takes none'
-    if record['venue'] == 'OpenRouter Pareto Code':
-        if record.get('router_strategy') == 'pareto':
-            return 'requested only: metadata reports the pareto strategy, not the tier'
-        return 'requested only: response body lost' if lost else 'requested only: no echo'
     echo = record.get('echoed_tier')
+    if record['venue'] == 'OpenRouter Pareto Code':
+        # The pareto-router metadata stage reports the tier it served (tier_actual); an empty tier is replaced by a neighbour.
+        if echo is None:
+            return 'requested only: response body lost' if lost else 'requested only: no echo'
+        return f'confirmed: router served tier {echo}' if echo == record['policy'] else f'mismatch: router served tier {echo}'
     if echo is None:
         return 'requested only: response body lost' if lost else 'requested only: no echo'
     if record['venue'] == 'OpenRouter Auto Code':

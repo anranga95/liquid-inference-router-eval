@@ -1,6 +1,6 @@
 {
   "experiment_id": "pytest15439-quote-01",
-  "status": "Proposed. Extra budget not approved. Nothing sent.",
+  "status": "Approved for $9.50. Jev Router and Pareto Code identifier checks passed. Arms not dispatched. Cloudflare not set up.",
   "adds_to": "manifests/blocks/pytest15439-quote-01/block.json (unchanged by this file)",
   "identifiers_checked_utc": "2026-12-10T18:50Z",
   "identifiers_source": [
@@ -10,7 +10,11 @@
     "https://openrouter.ai/docs/guides/routing/routers/router-metadata.md",
     "https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/"
   ],
-  "identifiers_exercised": false,
+  "identifiers_exercised": {
+    "jev-router": true,
+    "pareto-code": true,
+    "cloudflare-auto": false
+  },
   "routers": {
     "jev-router": {
       "venue": "TypeSafe Jev Router",
@@ -57,7 +61,14 @@
     "total": 9.5,
     "total_without_cloudflare": 8.25
   },
-  "approved_usd": null,
+  "approved_usd": {
+    "jev-router": 4.5,
+    "pareto-code": 3.75,
+    "cloudflare-auto": 1.25,
+    "total": 9.5,
+    "source": "user in Claude chat (router-arms session), 2026-12-10 19:05 UTC: \"Approve $9.50\", answering the proposed $4.50 + $3.75 + $1.25 split",
+    "not_covered": "openrouter/auto was offered as a separate line and was not approved; it is not run."
+  },
   "captures": {
     "block_dispatch": "the shared capture in block.json, at T",
     "router_candidates": {
@@ -83,5 +94,77 @@
       "~/.config/cloudflare-aig.env"
     ]
   },
-  "not_run": []
+  "not_run": [],
+  "identifier_checks": {
+    "jev-router": {
+      "dispatch_utc": "2026-12-10T19:05:49.571+00:00",
+      "http_status": 200,
+      "generation_id": "gen-1796929549-tiUBhQwX1uJqVilzJ1zg",
+      "served_model": "meta/muse-spark-1.2-20260805",
+      "provider": "Meta",
+      "bill_usd": 0.00014125,
+      "bill_source": "openrouter_generation_record",
+      "metadata_strategy": "direct",
+      "metadata_stage": "jev-router",
+      "setting_echo": {
+        "cost_tier": "low"
+      },
+      "raw_sha256": "6014988a6f674983c9c3a08c6ca9e315f73500df3a117f2c26dfbc5053bd2584",
+      "stage_fields": [
+        "answers",
+        "candidates",
+        "classification_input_modalities",
+        "cost_estimate",
+        "cost_tier",
+        "estimated_input_tokens",
+        "estimated_output_tokens",
+        "evaluations",
+        "executor_floor",
+        "floor",
+        "input_modalities",
+        "input_tokens",
+        "output_tokens",
+        "pipeline",
+        "pool_generated_at",
+        "pool_model_count",
+        "pool_source",
+        "profile_advantage",
+        "provider_allowlist_fallback_models",
+        "provider_rule",
+        "question_rule_ids",
+        "reason",
+        "reconsidered",
+        "resolved_models",
+        "selected_tier_prior",
+        "selection_probabilities",
+        "session",
+        "signal_vector",
+        "version"
+      ],
+      "policy_version": "jev-code-edit-weights-20261208",
+      "pool_model_count": 13
+    },
+    "pareto-code": {
+      "dispatch_utc": "2026-12-10T19:06:06.280+00:00",
+      "http_status": 200,
+      "generation_id": "gen-1796929566-YKHRD814tPaecKEqDiFF",
+      "served_model": "anthropic/claude-haiku-5.5-20261007",
+      "provider": "Claude Platform on AWS",
+      "bill_usd": 3.4e-06,
+      "bill_source": "openrouter_generation_record",
+      "metadata_strategy": "pareto",
+      "metadata_stage": "pareto-router",
+      "setting_echo": {
+        "tier_requested": "low",
+        "tier_actual": "low",
+        "resolved_to": "anthropic/claude-haiku-5.5-20261007",
+        "fallback_models": [
+          "openai/gpt-6.1-terra-20261026",
+          "google/gemini-4-neon-20261118"
+        ]
+      },
+      "raw_sha256": "49fc511e8c2f535aca000e91ccb5b142fab563a27e11c4680ca2144805fc6ae9"
+    }
+  },
+  "identifier_checks_total_usd": 0.00014465
 }

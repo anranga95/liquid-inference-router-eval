@@ -1,8 +1,8 @@
 # pytest 15439 · three more routers on the quote-linked block
 
-**Status: proposed. The extra budget is not approved and nothing here has been sent or spent.** This adds arms to [the block plan](README.md); it does not change the seven arms already approved there. Machine-readable copy: [router-arms.json](router-arms.json).
+**Status: approved, not dispatched.** The user approved $9.50 on 2026-12-10 at 19:05 UTC ($4.50 Jev Router, $3.75 Pareto Code, $1.25 Cloudflare Auto). `openrouter/auto` was offered as a separate line and not approved. This adds arms to [the block plan](README.md); it does not change the seven arms already approved there. Machine-readable copy: [router-arms.json](router-arms.json).
 
-Identifiers below were re-read from the vendors' live docs and the public OpenRouter catalog on 2026-12-10 (18:50 UTC). No request has exercised them yet.
+Identifiers below were re-read from the vendors' live docs and the public OpenRouter catalog on 2026-12-10 (18:50 UTC). The two OpenRouter-hosted routers were then checked with one tiny request each; Cloudflare has not been exercised.
 
 ## What this adds
 
@@ -35,6 +35,18 @@ Routers inside coding products (Cursor, GitHub Copilot) are out of scope. `openr
 | Cloudflare router fee | "free in beta" | The Auto Router page states no fee and no beta. Recorded as "none documented" |
 | Second quote capture | "at the same time" | **Not possible.** The collector spaces captures five minutes apart across all experiment IDs, with no override |
 
+## Identifier checks (2026-12-10, 19:06 UTC)
+
+One request per router: "Reply with ok", 64-token limit, lowest setting, its own session. These are not experimental arms. Their bills count toward each router's cap.
+
+| Router | Result | Served | Setting echoed in metadata | Bill |
+|---|---|---|---|---|
+| Jev Router | HTTP 200 | `meta/muse-spark-1.2-20260805` (Meta) | `jev-router` stage, `cost_tier: "low"` | $0.00014125 |
+| Pareto Code | HTTP 200 | `anthropic/claude-haiku-5.5-20261007` | `pareto-router` stage, `tier_requested: "low"`, `tier_actual: "low"` | $0.0000034 |
+| Cloudflare Auto | not run | | | gateway not set up |
+
+Two things the docs did not say. Pareto's metadata does echo the tier, in a `pareto-router` stage with `tier_requested`, `tier_actual`, `resolved_to` and `fallback_models`, so a Pareto tier can be confirmed and a step into a neighbouring tier would show. Jev Router echoes the tier literally (`low`), where Auto Code echoes `auto-code-low`. Jev Router reported policy version `jev-code-edit-weights-20261208`, the same string Auto Code reported in the previous block.
+
 ## Request bodies
 
 Chat completions, the frozen prompt as one user message, non-streaming. No output limit, reasoning hint, price or provider filter.
@@ -60,7 +72,7 @@ header  cf-aig-authorization: Bearer <token>      header  cf-aig-skip-cache: tru
 |---|---|---|
 | Router | `venue`, `requested_endpoint` and `router_setting_value` on the record | the same, with no setting |
 | Served model | generation record, else response `model` | `cf-aig-routed-model` header |
-| Why it was chosen | Jev: `candidates`, `reason`, effort and the echoed `cost_tier` in the `jev-router` metadata stage. Pareto: `strategy: "pareto"` only; the tier is not echoed | `cf-aig-routing-reason` header |
+| Why it was chosen | Jev: `candidates`, `reason`, effort and the echoed `cost_tier` in the `jev-router` metadata stage. Pareto: `strategy: "pareto"` and the `pareto-router` stage's `tier_actual` and `fallback_models` | `cf-aig-routing-reason` header |
 | Tokens | generation record | response `usage`, checked against the gateway log |
 | Bill | OpenRouter generation record `total_cost` | gateway log `cost`. Cloudflare calls it an estimate, so the record says so and list price times tokens is shown beside it |
 
@@ -73,7 +85,7 @@ A bill that cannot be read stays unknown. It is never entered as zero, and any r
 - **Jev Router order is randomised** before any request, like Auto Code.
 - **Routers run side by side, arms within a router in sequence.** Otherwise nine OpenRouter arms in a row would put most of them past the 300-second quote age.
 - **Stop rule.** Each router's runner sums its own arms' bills and stops before the next arm once the router's cap is reached. An arm with no known bill falls back to the key's usage rise, which can only overstate. One arm can still overshoot, because no output limit is sent.
-- **One identifier check per router** before the block: `openrouter_block.py probe` sends "Reply with ok" with a 64-token limit at the lowest setting, on its own session. It is paid, and its bill counts toward that router's cap.
+- **One identifier check per router** before the block: `openrouter_block.py probe` sends "Reply with ok" with a 64-token limit at the lowest setting, on its own session. It is paid, and its bill counts toward that router's cap. Done for Jev Router and Pareto Code; the Cloudflare check waits on the gateway.
 - **No retries.** A timeout or lost body is that arm's result.
 
 ## Quote capture
@@ -119,7 +131,7 @@ At 10k output tokens the seven arms would cost about $1.50 in total. The caps ar
 
 ## Needed before dispatch
 
-1. **Approval of a figure**: $9.50 for all seven arms or $8.25 without Cloudflare. Until then no request is sent, the identifier checks included.
+1. ~~Approval of a figure.~~ Done: $9.50 for all seven arms.
 2. **Cloudflare setup by the account owner.** Not started; `~/.config/cloudflare-aig.env` does not exist.
    - An AI Gateway with authentication on (new gateways have it) and logging on.
    - Unified Billing credits loaded. Cloudflare adds 5% to credit purchases and needs a non-prepaid card. Without credits or stored provider keys the pool shrinks.

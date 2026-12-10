@@ -125,12 +125,17 @@ class Join(unittest.TestCase):
         jev = quote_link.join_one(record('TypeSafe Jev Router', dispatch_utc=when, policy='high', echoed_tier='high'), books, ALIASES)
         odd = quote_link.join_one(record('TypeSafe Jev Router', dispatch_utc=when, policy='high', echoed_tier='jev-high'), books, ALIASES)
         pareto = quote_link.join_one(record('OpenRouter Pareto Code', dispatch_utc=when, policy='medium', router_setting_value=0.5,
-                                            router_strategy='pareto'), books, ALIASES)
+                                            echoed_tier='medium'), books, ALIASES)
+        moved = quote_link.join_one(record('OpenRouter Pareto Code', dispatch_utc=when, policy='medium', router_setting_value=0.5,
+                                           echoed_tier='high'), books, ALIASES)
+        silent = quote_link.join_one(record('OpenRouter Pareto Code', dispatch_utc=when, policy='medium', router_setting_value=0.5), books, ALIASES)
         self.assertEqual(jev['requested_policy'], 'typesafe/jev-router cost_tier=high')
         self.assertTrue(jev['policy_confirmation'].startswith('confirmed'))
         self.assertTrue(odd['policy_confirmation'].startswith('unverified'))
         self.assertEqual(pareto['requested_policy'], 'openrouter/pareto-code min_coding_score=0.5')
-        self.assertTrue(pareto['policy_confirmation'].startswith('requested only'))
+        self.assertEqual(pareto['policy_confirmation'], 'confirmed: router served tier medium')
+        self.assertTrue(moved['policy_confirmation'].startswith('mismatch'))
+        self.assertTrue(silent['policy_confirmation'].startswith('requested only'))
         self.assertEqual(pareto['quote_coverage'], 'endpoint_panel')  # an OpenRouter-hosted router is priced from OpenRouter's books
 
     def test_cloudflare_has_no_own_book_and_openrouter_is_only_a_reprice(self):
