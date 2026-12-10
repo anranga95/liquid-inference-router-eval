@@ -1371,10 +1371,25 @@ class _ValidHDU(_BaseHDU, _Verify):
             )
         ):
             if self._output_checksum == "datasum":
-                self.add_datasum(datasum_keyword=datasum_keyword)
+                when = (
+                    self._header.comments[datasum_keyword]
+                    if datasum_keyword in self._header
+                    else None
+                )
+                self.add_datasum(when=when, datasum_keyword=datasum_keyword)
             elif self._output_checksum:
+                # Automatic updates should retain comments already present on
+                # the checksum cards, including comments set explicitly with
+                # add_checksum(when=...).
+                when = (
+                    self._header.comments[checksum_keyword]
+                    if checksum_keyword in self._header
+                    else None
+                )
                 self.add_checksum(
-                    checksum_keyword=checksum_keyword, datasum_keyword=datasum_keyword
+                    when=when,
+                    checksum_keyword=checksum_keyword,
+                    datasum_keyword=datasum_keyword,
                 )
 
     def _get_timestamp(self):
