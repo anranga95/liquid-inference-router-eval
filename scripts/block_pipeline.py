@@ -142,6 +142,15 @@ def extract(b, a):
         print(label, r['status'], r.get('paths', ''))
 
 
+def error_status(http_status, body):
+    """Record status for an arm without HTTP 200: the code, then why if the response says (524 is Cloudflare's origin timeout)."""
+    if not http_status:
+        return 'No response (timeout or network error); not graded'
+    err = body.get('error') if isinstance(body.get('error'), dict) else {}
+    reason = 'timeout' if http_status == 524 else str(err.get('code') or '')
+    return f'HTTP {http_status} {reason}'.rstrip()
+
+
 # ---------------------------------------------------------------- grade
 
 def grade(b, a):
@@ -295,8 +304,7 @@ def records(b, a):
         gr = load(b.work / 'grades' / b.number / f'{label}.json')
         applied = bool(gr) and gr.get('candidate_apply') == 'ok'
         if a_['http_status'] != 200:
-            status = (f"HTTP {a_['http_status']}" + (' timeout' if a_['http_status'] == 524 else '')  # 524: Cloudflare's origin timeout
-                      if a_['http_status'] else 'No response (timeout or network error); not graded')
+            status = error_status(a_['http_status'], j)
         else:
             status = STATUS.get(pa.get('status'), pa.get('status') or 'Not extracted')
         rv, pr = revs.get(label, {}), prs.get(label, {})

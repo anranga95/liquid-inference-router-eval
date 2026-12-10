@@ -70,6 +70,13 @@ class Join(unittest.TestCase):
         book(history, 'openrouter', T0 + timedelta(minutes=30), {'data': []})  # later book must never be used
         return quote_link.Books(scheduled=history)
 
+    def test_a_test_solve_without_a_greptile_score_is_pending_not_unreviewed(self):
+        base = {'status': 'Applied', 'tests_passed': 3, 'tests_required': 3, 'test_exit': 0}
+        self.assertIsNone(quote_link.reviewed_solve({**base, 'greptile_score': None}))
+        self.assertTrue(quote_link.reviewed_solve({**base, 'greptile_score': 5}))
+        self.assertFalse(quote_link.reviewed_solve({**base, 'greptile_score': 4}))
+        self.assertFalse(quote_link.reviewed_solve({'status': 'No applicable diff', 'tests_passed': None, 'tests_required': 3, 'test_exit': None}))
+
     def test_scheduled_context_uses_newest_book_before_dispatch_and_endpoint_price(self):
         row = quote_link.join_one(record('OpenRouter Auto Code', dispatch_utc=(T0 + timedelta(minutes=10)).isoformat()),
                                   self.scheduled(), ALIASES)

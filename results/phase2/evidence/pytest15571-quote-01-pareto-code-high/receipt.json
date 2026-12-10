@@ -1,0 +1,319 @@
+{
+  "label": "pareto-code-high",
+  "batch": "pytest15571-quote-01",
+  "replicate": 1,
+  "router": "pareto-code",
+  "venue": "OpenRouter Pareto Code",
+  "request_id": "gen-1796943459-FDI2AjMNzGPYHB3qyrmP",
+  "http_status": 200,
+  "dispatch_utc": "2026-12-10T22:57:39.008+00:00",
+  "t_end_utc": "2026-12-10T22:57:46Z",
+  "client_wall_s": 7.795,
+  "session_id": "orp2-pytest15571-quote-01-pareto-code-high-5469efd06f04",
+  "generation_id": "gen-1796943459-FDI2AjMNzGPYHB3qyrmP",
+  "request_settings": {
+    "model": "openrouter/pareto-code",
+    "exchange": null
+  },
+  "request_body_sans_prompt": {
+    "model": "openrouter/pareto-code",
+    "messages": "[frozen prompt, sha256 in block]",
+    "session_id": "orp2-pytest15571-quote-01-pareto-code-high-5469efd06f04",
+    "plugins": [
+      {
+        "id": "pareto-router",
+        "min_coding_score": 0.8
+      }
+    ]
+  },
+  "request_headers_extra": {
+    "X-OpenRouter-Metadata": "enabled"
+  },
+  "controls_sent": "model=openrouter/pareto-code, model, messages, session_id, plugins[pareto-router].min_coding_score only",
+  "block": {
+    "arm_order": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "arm_order_seed": null,
+    "arm_order_rule": "fixed",
+    "approved_usd": 3.75,
+    "probe_usd": 0.0,
+    "created_utc": "2026-12-10T22:56:45.224+00:00",
+    "credits_before": {
+      "total_credits": 25,
+      "total_usage": 7.715143486
+    },
+    "key_usage_delta_usd": 0.04309425000000022,
+    "exposure": {
+      "usd": 0.033196750000000004,
+      "unknown_bills": 0,
+      "basis": "sum of arm bills"
+    },
+    "stopped": null
+  },
+  "quote_at_dispatch": {
+    "experiment_id": "pytest15571-quote-01",
+    "quote_capture_run_id": "20261210T225545Z-37c96a",
+    "quote_capture_role": "block_dispatch",
+    "quote_manifest": "/Users/anr/cxy-collector-data/experiments/pytest15571-quote-01/20261210T225545Z-37c96a/manifest.json",
+    "quote_manifest_sha256": "9d034db8c9ca0e4c8483def998dab728062270e377a54b89125276981a052bbd",
+    "quote_age_at_dispatch_s": 107.4,
+    "clock_offset_s": 0.0,
+    "quote_evidence_at_dispatch": "fresh",
+    "other_pre_captures": [
+      {
+        "run_id": "20261210T225035Z-e2812c",
+        "role": "router_candidates",
+        "manifest_sha256": "6c1a0397f02912290150c9370dc5c1152d6bf3a0110229d6c7c639e48a8a33e6",
+        "models": [
+          "anthropic/claude-opus-5.5",
+          "anthropic/claude-sonnet-5.5",
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna",
+          "x-ai/grok-4.7",
+          "openai/gpt-6.1-terra",
+          "google/gemini-4-carbon"
+        ],
+        "age_at_dispatch_s": 417.8
+      }
+    ]
+  },
+  "response_headers": {
+    "Date": "Thu, 10 Dec 2026 22:57:42 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "Server-Timing": "cfEdge;dur=3,cfOrigin;dur=0,cfWorker;dur=3011",
+    "Access-Control-Allow-Origin": "*",
+    "X-Generation-Id": "gen-1796943459-FDI2AjMNzGPYHB3qyrmP",
+    "access-control-expose-headers": "WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray",
+    "x-openrouter-release": "api;28f7ef75-ad8a-4c6f-8c17-9eaa300b03b8",
+    "Permissions-Policy": "payment=(self \"https://checkout.stripe.com\" \"https://connect-js.stripe.com\" \"https://js.stripe.com\" \"https://*.js.stripe.com\" \"https://hooks.stripe.com\")",
+    "Referrer-Policy": "no-referrer, strict-origin-when-cross-origin",
+    "X-Content-Type-Options": "nosniff",
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+    "Server": "cloudflare",
+    "CF-RAY": "a67fd98b6df1549d-ORD",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "response_sans_reasoning": {
+    "id": "gen-1796943459-FDI2AjMNzGPYHB3qyrmP",
+    "object": "chat.completion",
+    "created": 1796943459,
+    "model": "anthropic/claude-opus-5.5",
+    "provider": "Claude Platform on AWS",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "end_turn",
+        "message": {
+          "role": "assistant",
+          "content": "The fix is to skip the dataclass/attrs/namedtuple branch when the operands are classes rather than instances.\n\n## Cause\n\nFor two classes, `type(left) is type(right)` holds because both are `type`. `dataclasses.is_dataclass()` and the `__attrs_attrs__` check also return true for the class itself. So `_compare_eq_cls` reads field values off the class objects, which causes two problems:\n\n- **No default:** the attribute doesn't exist on the class, so you get the `AttributeError`.\n- **With a default:** the class attribute holds the default value. Both sides then compare equal, and pytest reports \"identical items\".\n\n## Fix\n\nAdd a `not isinstance(left, type)` guard to the branch. Two classes then fall through to the generic handling, which yields no specialised explanation. That matches how any other pair of unequal classes is reported.\n\nThe drill-down case (`Holder(kind=A) == Holder(kind=B)`) is fixed by the same guard, because `_compare_eq_cls` recurses through `_compare_eq_any`.\n\n```diff\n--- a/src/_pytest/assertion/_compare_any.py\n+++ b/src/_pytest/assertion/_compare_any.py\n@@ -60,8 +60,15 @@ def _compare_eq_any(\n             return\n         case (str(), _) | (_, str()):\n             return\n-        case _ if type(left) is type(right) and (\n-            isdatacls(left) or isattrs(left) or isnamedtuple(left)\n+        case _ if (\n+            type(left) is type(right)\n+            # Classes themselves (e.g. two dataclass/attrs classes) also pass\n+            # the dataclass/attrs checks, and ``type(A) is type(B)`` holds for\n+            # any two classes; only instances should be compared field-wise.\n+            and not isinstance(left, type)\n+            and (isdatacls(left) or isattrs(left) or isnamedtuple(left))\n         ):\n             # Note: unlike dataclasses/attrs, namedtuples compare only the\n             # field values, not the type or field names. But this branch\n```",
+          "refusal": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 2840,
+      "completion_tokens": 814,
+      "total_tokens": 3654,
+      "cost": 0.02764,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.02764,
+        "upstream_inference_prompt_cost": 0.01136,
+        "upstream_inference_completions_cost": 0.01628
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 116,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "openrouter_metadata": {
+      "requested": "openrouter/pareto-code",
+      "strategy": "pareto",
+      "region": "ORD",
+      "summary": "strategy=pareto, available=12, selected=Claude Platform on AWS",
+      "attempt": 1,
+      "is_byok": false,
+      "endpoints": {
+        "total": 29,
+        "available": [
+          {
+            "provider": "Claude Platform on AWS",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": true
+          },
+          {
+            "provider": "Amazon Bedrock",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          },
+          {
+            "provider": "Anthropic",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          },
+          {
+            "provider": "Azure",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          },
+          {
+            "provider": "Anthropic",
+            "model": "anthropic/claude-fable-5.2-20261109",
+            "selected": false
+          },
+          {
+            "provider": "Azure",
+            "model": "anthropic/claude-fable-5.2-20261109",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "anthropic/claude-fable-5.2-20261109",
+            "selected": false
+          },
+          {
+            "provider": "OpenAI",
+            "model": "openai/gpt-6.2-astra-20261117",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "openai/gpt-6.2-astra-20261117",
+            "selected": false
+          },
+          {
+            "provider": "Azure",
+            "model": "openai/gpt-6.2-astra-20261117",
+            "selected": false
+          },
+          {
+            "provider": "Amazon Bedrock",
+            "model": "openai/gpt-6.2-astra-20261117",
+            "selected": false
+          }
+        ]
+      },
+      "generation_time": 7653,
+      "pipeline": [
+        {
+          "type": "plugin",
+          "name": "pareto-router",
+          "summary": "Routed to anthropic/claude-opus-5.5-20260921",
+          "data": {
+            "resolved_to": "anthropic/claude-opus-5.5-20260921",
+            "tier_requested": "high",
+            "tier_actual": "high",
+            "fallback_models": [
+              "anthropic/claude-fable-5.2-20261109",
+              "openai/gpt-6.2-astra-20261117"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "raw_response_sha256": "95fa37f0d8dc9512e533f08af2fa3cfed777aae6caad6bf432e4ee7f50587856",
+  "response_body_lost": false,
+  "generation_record": {
+    "data": {
+      "created_at": "2026-12-10T22:57:39.108Z",
+      "model": "anthropic/claude-opus-5.5-20260921",
+      "app_id": null,
+      "external_user": null,
+      "streamed": true,
+      "cancelled": false,
+      "latency": 2830,
+      "moderation_latency": null,
+      "generation_time": 7653,
+      "tokens_prompt": 1974,
+      "tokens_completion": 562,
+      "native_tokens_prompt": 2840,
+      "native_tokens_completion": 814,
+      "native_tokens_completion_images": null,
+      "native_tokens_reasoning": 116,
+      "native_tokens_cached": 0,
+      "num_media_prompt": null,
+      "num_input_audio_prompt": null,
+      "num_media_completion": 0,
+      "num_search_results": null,
+      "num_fetches": null,
+      "web_search_engine": null,
+      "origin": "",
+      "is_byok": false,
+      "finish_reason": "stop",
+      "native_finish_reason": "end_turn",
+      "service_tier": "default",
+      "usage": 0.02764,
+      "router": "openrouter/pareto-code",
+      "user_agent": "Python-urllib/3.9",
+      "http_referer": null,
+      "request_id": "req-1796943459-bdlYK50XU4owJ0RSHn75",
+      "session_id": "orp2-pytest15571-quote-01-pareto-code-high-5469efd06f04",
+      "preset_id": null,
+      "api_type": "completions",
+      "id": "gen-1796943459-FDI2AjMNzGPYHB3qyrmP",
+      "upstream_id": "msg_011ChtsZQBVNgKiyokRkT5NS",
+      "provider_responses": [
+        {
+          "endpoint_id": "3a2388bc-3740-4e64-a1f5-4e301726b6b9",
+          "id": "msg_011ChtsZQBVNgKiyokRkT5NS",
+          "is_byok": false,
+          "latency": 157,
+          "model_permaslug": "anthropic/claude-opus-5.5-20260921",
+          "provider_name": "Claude Platform on AWS",
+          "status": 200
+        }
+      ],
+      "total_cost": 0.02764,
+      "cache_discount": null,
+      "upstream_inference_cost": 0,
+      "provider_name": "Claude Platform on AWS",
+      "response_cache_source_id": null,
+      "data_region": "global",
+      "workspace_id": "6737c622-6769-53e1-8e26-a78b4fca176e",
+      "billed_duration_ms": null
+    }
+  },
+  "gateway_routing": null,
+  "gateway_log": null,
+  "exchange": null,
+  "charge": null,
+  "timing": null,
+  "settlement": null,
+  "extraction": {
+    "label": "pareto-code-high",
+    "status": "applicable",
+    "paths": [
+      "src/_pytest/assertion/_compare_any.py"
+    ]
+  },
+  "grade": {
+    "tests_required": 213,
+    "tests_passed": 213,
+    "test_exit": 0,
+    "candidate_apply": "ok",
+    "failing": [],
+    "solved": true
+  }
+}

@@ -1,6 +1,6 @@
 {
   "experiment_id": "pytest15571-quote-01",
-  "status": "Approved $15.25 by the user at 2026-12-10T22:48Z; started by start_block.py.",
+  "status": "Run 2026-12-10: approved $15.25, dispatched on all four venues at 22:56:45 UTC. 13 first attempts, 9 test solves; Greptile scored 2 of 10 PRs before running out of credits. See README.md.",
   "purpose": "First block on pytest-dev/pytest#15571, the next task in the pre-registered draw after astropy 21004. Same venues, arms, Architect buyer caps and quote panels as astropy21004-quote-01.",
   "task": "pytest-dev__pytest-15571",
   "repository": "pytest-dev/pytest",

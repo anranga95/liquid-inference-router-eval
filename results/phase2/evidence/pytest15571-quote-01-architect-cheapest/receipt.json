@@ -1,0 +1,880 @@
+{
+  "label": "architect-cheapest",
+  "batch": "pytest15571-quote-01",
+  "replicate": 1,
+  "router": "architect",
+  "venue": "Architect",
+  "request_id": "c341ba185d3d75b1c65f168d5346a74f",
+  "http_status": 200,
+  "dispatch_utc": "2026-12-10T22:56:45.999+00:00",
+  "t_end_utc": "2026-12-10T22:56:52Z",
+  "client_wall_s": 6.167,
+  "session_id": "c341ba185d3d75b1c65f168d5346a74f",
+  "generation_id": null,
+  "request_settings": {
+    "model": "architect.auto:cheapest",
+    "exchange": {
+      "cap_usd": 0.42,
+      "response_cache": false
+    }
+  },
+  "request_body_sans_prompt": {
+    "model": "architect.auto:cheapest",
+    "messages": "[frozen prompt, sha256 in block]",
+    "exchange": {
+      "cap_usd": 0.42,
+      "response_cache": false
+    }
+  },
+  "request_headers_extra": {
+    "x-architect-explain": "true",
+    "x-session-id": "c341ba185d3d75b1c65f168d5346a74f"
+  },
+  "controls_sent": "model=architect.auto:<policy>, messages, exchange.cap_usd, exchange.response_cache=false only",
+  "block": {
+    "arm_order": [
+      "premium",
+      "economy",
+      "balanced",
+      "cheapest"
+    ],
+    "arm_order_seed": 1602513419,
+    "arm_order_rule": "shuffle",
+    "approved_usd": 3.5,
+    "probe_usd": 0.0,
+    "created_utc": "2026-12-10T22:56:45.224+00:00",
+    "credits_before": {
+      "architect": {
+        "configured": true
+      },
+      "note": "No balance or ledger is read. The buyer cap in each body is the only spending guard the exchange applies."
+    },
+    "key_usage_delta_usd": null,
+    "exposure": {
+      "usd": 3.080244673,
+      "unknown_bills": 3,
+      "basis": "known arm bills plus the full buyer cap of each unbilled arm"
+    },
+    "stopped": null
+  },
+  "quote_at_dispatch": {
+    "experiment_id": "pytest15571-quote-01",
+    "quote_capture_run_id": "20261210T225545Z-37c96a",
+    "quote_capture_role": "block_dispatch",
+    "quote_manifest": "/Users/anr/cxy-collector-data/experiments/pytest15571-quote-01/20261210T225545Z-37c96a/manifest.json",
+    "quote_manifest_sha256": "9d034db8c9ca0e4c8483def998dab728062270e377a54b89125276981a052bbd",
+    "quote_age_at_dispatch_s": 54.4,
+    "clock_offset_s": 0.0,
+    "quote_evidence_at_dispatch": "fresh",
+    "other_pre_captures": [
+      {
+        "run_id": "20261210T225035Z-e2812c",
+        "role": "router_candidates",
+        "manifest_sha256": "6c1a0397f02912290150c9370dc5c1152d6bf3a0110229d6c7c639e48a8a33e6",
+        "models": [
+          "anthropic/claude-opus-5.5",
+          "anthropic/claude-sonnet-5.5",
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna",
+          "x-ai/grok-4.7",
+          "openai/gpt-6.1-terra",
+          "google/gemini-4-carbon"
+        ],
+        "age_at_dispatch_s": 364.8
+      }
+    ]
+  },
+  "response_headers": {
+    "Date": "Thu, 10 Dec 2026 22:56:52 GMT",
+    "Content-Type": "application/json",
+    "Content-Length": "6944",
+    "Connection": "close",
+    "access-control-allow-origin": "*",
+    "access-control-expose-headers": "*",
+    "Server": "cloudflare",
+    "vary": "origin, access-control-request-method, access-control-request-headers",
+    "x-architect-cap-usd": "0.010472905",
+    "x-architect-job-id": "job_01a2622c6467721196b4243d9a4b09bd",
+    "x-liquid-cap-usd": "0.010472905",
+    "x-liquid-job-id": "job_01a2622c6467721196b4243d9a4b09bd",
+    "cf-cache-status": "DYNAMIC",
+    "Server-Timing": "cfCacheStatus;desc=\"DYNAMIC\"",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=zJGW6S0GO1IQzaoIdL4MwTnvwTUwH%2F22Y%2BzURNNyhpT1cEcq9QGm8CPPDBYDlaDrI76gIqNDHobFwnfPxS7L2PApJjjGdfVjvI5ZC5Xjmn0mCOGekjI4GcQAXUJYa9365nLFCYti3sqLIcN8Sj5D\"}]}",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "CF-RAY": "a67fd8406bc4e9de-CMH",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "response_sans_reasoning": {
+    "id": "chatcmpl-01a2622c7bed777199d6892da8668201",
+    "object": "chat.completion",
+    "created": 1796943412,
+    "model": "gemini-2.5-flash-lite",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```diff\n--- a/src/_pytest/assertion/_compare_any.py\n+++ b/src/_pytest/assertion/_compare_any.py\n@@ -60,7 +60,7 @@\n         case (str(), _) | (_, str()):\n             return\n         case _ if type(left) is type(right) and (\n-            isdatacls(left) or isattrs(left) or isnamedtuple(left)\n+            isdatacls(left) or isattrs(left)\n         ):\n             # Note: unlike dataclasses/attrs, namedtuples compare only the\n             # field values, not the type or field names. But this branch\n@@ -97,8 +97,6 @@\n     elif isattrs(left):\n         all_fields = left.__attrs_attrs__  # type: ignore[attr-defined]\n         fields_to_check = [field.name for field in all_fields if getattr(field, \"eq\")]\n-    elif isnamedtuple(left):\n-        fields_to_check = left._fields  # type: ignore[attr-defined]\n     else:\n         assert False\n \n\n```"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 2067,
+      "completion_tokens": 260,
+      "total_tokens": 2327,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "exchange": {
+      "job_id": "job_01a2622c6467721196b4243d9a4b09bd",
+      "provider_slug": "architect",
+      "offer_id": "1e9952f8-b1c3-41ef-a6d8-e691d46ba530",
+      "status": "settled",
+      "created_at": "2026-12-10T22:56:50.816324705+00:00",
+      "settled_at": "2026-12-10T22:56:52.174281746+00:00",
+      "charge": {
+        "cap_usd": 0.010472905,
+        "cap_nanos": 10472905,
+        "estimated_usd": 0.000597469,
+        "estimated_nanos": 597469,
+        "supplier_usd": 0.000233022,
+        "supplier_nanos": 233022,
+        "fee_usd": 1.1651e-05,
+        "fee_nanos": 11651,
+        "credits_usd": 0.0,
+        "credits_nanos": 0,
+        "total_usd": 0.000244673,
+        "total_nanos": 244673,
+        "split": {
+          "input": {
+            "tokens": 2067,
+            "usd": 0.000162774
+          },
+          "cache_read": {
+            "tokens": 0,
+            "usd": 0.0
+          },
+          "cache_write": {
+            "tokens": 0,
+            "usd": 0.0
+          },
+          "output": {
+            "tokens": 260,
+            "usd": 8.1899e-05
+          }
+        }
+      },
+      "usage": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 260,
+        "pricing": [
+          {
+            "billable": "input.text",
+            "quantity": 2067,
+            "unit": "mtok",
+            "usd": 0.000155023
+          },
+          {
+            "billable": "output.text",
+            "quantity": 260,
+            "unit": "mtok",
+            "usd": 7.7999e-05
+          }
+        ],
+        "prompt_tokens": 2067,
+        "tokens_cache_write": 0,
+        "tokens_cached": 0,
+        "tokens_in": 2067,
+        "tokens_out": 260
+      },
+      "timing": {
+        "ttft_ms": 5464,
+        "completion_ms": 5990,
+        "exchange_ms": 4632,
+        "first_event_ms": 5464,
+        "provider_ttft_ms": 832,
+        "generation_ms": 526,
+        "tokens_per_second": 494.296577946768,
+        "ttft_limit_ms": 10000,
+        "ttft_deadline_ms": 10191,
+        "promised_ttft_ms": 1500,
+        "service": "met"
+      },
+      "addressing": {
+        "requested": "architect.auto",
+        "match_type": "router",
+        "target": {
+          "kind": "router",
+          "name": "architect.auto"
+        },
+        "router": "architect.auto",
+        "router_version": null,
+        "served_model": "gemini-2.5-flash-lite",
+        "served_precision": "provider-managed",
+        "candidates_eligible": 21,
+        "synthetic": false,
+        "unverified": false,
+        "probe": false,
+        "restricted_to_provider": false
+      },
+      "routing": {
+        "provider_id": "805445a7-0e40-4c1b-9baf-7b3b01e30e42",
+        "clearing_rule": "first_price",
+        "offers_considered": 686,
+        "offers_eligible": 21,
+        "single_supplier": false,
+        "eligibility": {
+          "excluded": [
+            {
+              "provider": "architect",
+              "reason": "superseded_by_own_offer",
+              "count": 402
+            },
+            {
+              "provider": "architect",
+              "reason": "context_too_large",
+              "count": 55
+            },
+            {
+              "provider": "architect",
+              "reason": "cap_exceeds_buyer_cap",
+              "count": 43
+            },
+            {
+              "provider": "empiriolabs",
+              "reason": "retention_policy",
+              "count": 37
+            },
+            {
+              "provider": "munitoai",
+              "reason": "superseded_by_own_offer",
+              "count": 11
+            },
+            {
+              "provider": "empiriolabs",
+              "reason": "context_too_large",
+              "count": 10
+            },
+            {
+              "provider": "blackfuel",
+              "reason": "superseded_by_own_offer",
+              "count": 8
+            },
+            {
+              "provider": "fortytwo",
+              "reason": "service_too_slow",
+              "count": 8
+            },
+            {
+              "provider": "tensorx",
+              "reason": "superseded_by_own_offer",
+              "count": 8
+            },
+            {
+              "provider": "empiriolabs",
+              "reason": "superseded_by_own_offer",
+              "count": 7
+            },
+            {
+              "provider": "greenference",
+              "reason": "context_too_large",
+              "count": 7
+            },
+            {
+              "provider": "zro",
+              "reason": "service_too_slow",
+              "count": 6
+            },
+            {
+              "provider": "akash",
+              "reason": "service_too_slow",
+              "count": 5
+            },
+            {
+              "provider": "boundless",
+              "reason": "superseded_by_own_offer",
+              "count": 5
+            },
+            {
+              "provider": "relaygpu",
+              "reason": "retention_policy",
+              "count": 5
+            },
+            {
+              "provider": "sokkan",
+              "reason": "superseded_by_own_offer",
+              "count": 5
+            },
+            {
+              "provider": "empiriolabs",
+              "reason": "service_too_slow",
+              "count": 4
+            },
+            {
+              "provider": "engy",
+              "reason": "retention_policy",
+              "count": 4
+            },
+            {
+              "provider": "empiriolabs",
+              "reason": "output_bound_unsupported",
+              "detail": "asked 32768, accepts 0 to 10000",
+              "count": 3
+            },
+            {
+              "provider": "zerogpu",
+              "reason": "superseded_by_own_offer",
+              "count": 3
+            },
+            {
+              "provider": "amazee-ai",
+              "reason": "service_too_slow",
+              "count": 2
+            },
+            {
+              "provider": "elastixai",
+              "reason": "service_too_slow",
+              "count": 2
+            },
+            {
+              "provider": "engy",
+              "reason": "service_too_slow",
+              "count": 2
+            },
+            {
+              "provider": "engy",
+              "reason": "superseded_by_own_offer",
+              "count": 2
+            },
+            {
+              "provider": "marin",
+              "reason": "superseded_by_own_offer",
+              "count": 2
+            },
+            {
+              "provider": "marscompute",
+              "reason": "superseded_by_own_offer",
+              "count": 2
+            },
+            {
+              "provider": "zro",
+              "reason": "superseded_by_own_offer",
+              "count": 2
+            },
+            {
+              "provider": "akash",
+              "reason": "recently_failed",
+              "count": 1,
+              "offer_id": "cfaa3ef2-ef89-48bc-95dd-5805d0919d51"
+            },
+            {
+              "provider": "alpha-sh",
+              "reason": "context_too_large",
+              "count": 1,
+              "offer_id": "d013501d-5a2d-44e8-9fdb-ecbbfc248d76"
+            },
+            {
+              "provider": "alpha-sh",
+              "reason": "output_bound_unsupported",
+              "detail": "asked 32768, accepts 0 to 16384",
+              "count": 1,
+              "offer_id": "8a8332e4-d786-4dc8-9d5d-35721a4fbef5"
+            },
+            {
+              "provider": "architect",
+              "reason": "service_too_slow",
+              "count": 1,
+              "offer_id": "65e9bf12-1cdb-47ef-9fc5-3d455e8d076c"
+            },
+            {
+              "provider": "corvex",
+              "reason": "superseded_by_own_offer",
+              "count": 1,
+              "offer_id": "ca1fd685-1d52-478d-a470-6ad2b11f93b8"
+            },
+            {
+              "provider": "empiriolabs",
+              "reason": "output_bound_unsupported",
+              "detail": "asked 32768, accepts 0 to 16000",
+              "count": 1,
+              "offer_id": "adf5fe55-fde6-49ba-93a0-41f5443bff99"
+            },
+            {
+              "provider": "empiriolabs",
+              "reason": "output_bound_unsupported",
+              "detail": "asked 32768, accepts 0 to 16384",
+              "count": 1,
+              "offer_id": "387f0034-0855-4737-ac3b-500b9f02bef5"
+            },
+            {
+              "provider": "greenference",
+              "reason": "output_bound_unsupported",
+              "detail": "asked 32768, accepts 0 to 16384",
+              "count": 1,
+              "offer_id": "adc5ce64-fe8c-42a0-9574-8e2bbae9e71e"
+            },
+            {
+              "provider": "greenference",
+              "reason": "output_bound_unsupported",
+              "detail": "asked 32768, accepts 0 to 8192",
+              "count": 1,
+              "offer_id": "b7c5f620-9264-4fc2-857d-589f2b30ade0"
+            },
+            {
+              "provider": "greenference",
+              "reason": "retention_policy",
+              "count": 1,
+              "offer_id": "a5d0d8b7-afba-4c78-bc62-5554332eb9d8"
+            },
+            {
+              "provider": "infercom",
+              "reason": "superseded_by_own_offer",
+              "count": 1,
+              "offer_id": "4573c3e3-9309-48a1-89b8-14830ac9d96d"
+            },
+            {
+              "provider": "luminal",
+              "reason": "service_too_slow",
+              "count": 1,
+              "offer_id": "1103898a-92e4-4a66-9e88-ff3d3ed464e5"
+            },
+            {
+              "provider": "relaygpu",
+              "reason": "output_bound_unsupported",
+              "detail": "asked 32768, accepts 0 to 16384",
+              "count": 1,
+              "offer_id": "367bb564-75d3-468d-8ff1-2df06a956955"
+            },
+            {
+              "provider": "tensorx",
+              "reason": "cap_exceeds_buyer_cap",
+              "count": 1,
+              "offer_id": "efe5e81b-c517-415c-975a-72c8a431e032"
+            },
+            {
+              "provider": "valar",
+              "reason": "superseded_by_own_offer",
+              "count": 1,
+              "offer_id": "0f11cf6d-7c15-43d4-8113-46efd22cc678"
+            }
+          ]
+        }
+      },
+      "finish_reason": "stop"
+    }
+  },
+  "raw_response_sha256": "cb342f98eabbbbc491a053ae8455bdcaf66748a6367ae3383a00248d4550c8b3",
+  "response_body_lost": false,
+  "generation_record": null,
+  "gateway_routing": null,
+  "gateway_log": null,
+  "exchange": {
+    "job_id": "job_01a2622c6467721196b4243d9a4b09bd",
+    "provider_slug": "architect",
+    "offer_id": "1e9952f8-b1c3-41ef-a6d8-e691d46ba530",
+    "status": "settled",
+    "created_at": "2026-12-10T22:56:50.816324705+00:00",
+    "settled_at": "2026-12-10T22:56:52.174281746+00:00",
+    "charge": {
+      "cap_usd": 0.010472905,
+      "cap_nanos": 10472905,
+      "estimated_usd": 0.000597469,
+      "estimated_nanos": 597469,
+      "supplier_usd": 0.000233022,
+      "supplier_nanos": 233022,
+      "fee_usd": 1.1651e-05,
+      "fee_nanos": 11651,
+      "credits_usd": 0.0,
+      "credits_nanos": 0,
+      "total_usd": 0.000244673,
+      "total_nanos": 244673,
+      "split": {
+        "input": {
+          "tokens": 2067,
+          "usd": 0.000162774
+        },
+        "cache_read": {
+          "tokens": 0,
+          "usd": 0.0
+        },
+        "cache_write": {
+          "tokens": 0,
+          "usd": 0.0
+        },
+        "output": {
+          "tokens": 260,
+          "usd": 8.1899e-05
+        }
+      }
+    },
+    "usage": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "completion_tokens": 260,
+      "pricing": [
+        {
+          "billable": "input.text",
+          "quantity": 2067,
+          "unit": "mtok",
+          "usd": 0.000155023
+        },
+        {
+          "billable": "output.text",
+          "quantity": 260,
+          "unit": "mtok",
+          "usd": 7.7999e-05
+        }
+      ],
+      "prompt_tokens": 2067,
+      "tokens_cache_write": 0,
+      "tokens_cached": 0,
+      "tokens_in": 2067,
+      "tokens_out": 260
+    },
+    "timing": {
+      "ttft_ms": 5464,
+      "completion_ms": 5990,
+      "exchange_ms": 4632,
+      "first_event_ms": 5464,
+      "provider_ttft_ms": 832,
+      "generation_ms": 526,
+      "tokens_per_second": 494.296577946768,
+      "ttft_limit_ms": 10000,
+      "ttft_deadline_ms": 10191,
+      "promised_ttft_ms": 1500,
+      "service": "met"
+    },
+    "addressing": {
+      "requested": "architect.auto",
+      "match_type": "router",
+      "target": {
+        "kind": "router",
+        "name": "architect.auto"
+      },
+      "router": "architect.auto",
+      "router_version": null,
+      "served_model": "gemini-2.5-flash-lite",
+      "served_precision": "provider-managed",
+      "candidates_eligible": 21,
+      "synthetic": false,
+      "unverified": false,
+      "probe": false,
+      "restricted_to_provider": false
+    },
+    "routing": {
+      "provider_id": "805445a7-0e40-4c1b-9baf-7b3b01e30e42",
+      "clearing_rule": "first_price",
+      "offers_considered": 686,
+      "offers_eligible": 21,
+      "single_supplier": false,
+      "eligibility": {
+        "excluded": [
+          {
+            "provider": "architect",
+            "reason": "superseded_by_own_offer",
+            "count": 402
+          },
+          {
+            "provider": "architect",
+            "reason": "context_too_large",
+            "count": 55
+          },
+          {
+            "provider": "architect",
+            "reason": "cap_exceeds_buyer_cap",
+            "count": 43
+          },
+          {
+            "provider": "empiriolabs",
+            "reason": "retention_policy",
+            "count": 37
+          },
+          {
+            "provider": "munitoai",
+            "reason": "superseded_by_own_offer",
+            "count": 11
+          },
+          {
+            "provider": "empiriolabs",
+            "reason": "context_too_large",
+            "count": 10
+          },
+          {
+            "provider": "blackfuel",
+            "reason": "superseded_by_own_offer",
+            "count": 8
+          },
+          {
+            "provider": "fortytwo",
+            "reason": "service_too_slow",
+            "count": 8
+          },
+          {
+            "provider": "tensorx",
+            "reason": "superseded_by_own_offer",
+            "count": 8
+          },
+          {
+            "provider": "empiriolabs",
+            "reason": "superseded_by_own_offer",
+            "count": 7
+          },
+          {
+            "provider": "greenference",
+            "reason": "context_too_large",
+            "count": 7
+          },
+          {
+            "provider": "zro",
+            "reason": "service_too_slow",
+            "count": 6
+          },
+          {
+            "provider": "akash",
+            "reason": "service_too_slow",
+            "count": 5
+          },
+          {
+            "provider": "boundless",
+            "reason": "superseded_by_own_offer",
+            "count": 5
+          },
+          {
+            "provider": "relaygpu",
+            "reason": "retention_policy",
+            "count": 5
+          },
+          {
+            "provider": "sokkan",
+            "reason": "superseded_by_own_offer",
+            "count": 5
+          },
+          {
+            "provider": "empiriolabs",
+            "reason": "service_too_slow",
+            "count": 4
+          },
+          {
+            "provider": "engy",
+            "reason": "retention_policy",
+            "count": 4
+          },
+          {
+            "provider": "empiriolabs",
+            "reason": "output_bound_unsupported",
+            "detail": "asked 32768, accepts 0 to 10000",
+            "count": 3
+          },
+          {
+            "provider": "zerogpu",
+            "reason": "superseded_by_own_offer",
+            "count": 3
+          },
+          {
+            "provider": "amazee-ai",
+            "reason": "service_too_slow",
+            "count": 2
+          },
+          {
+            "provider": "elastixai",
+            "reason": "service_too_slow",
+            "count": 2
+          },
+          {
+            "provider": "engy",
+            "reason": "service_too_slow",
+            "count": 2
+          },
+          {
+            "provider": "engy",
+            "reason": "superseded_by_own_offer",
+            "count": 2
+          },
+          {
+            "provider": "marin",
+            "reason": "superseded_by_own_offer",
+            "count": 2
+          },
+          {
+            "provider": "marscompute",
+            "reason": "superseded_by_own_offer",
+            "count": 2
+          },
+          {
+            "provider": "zro",
+            "reason": "superseded_by_own_offer",
+            "count": 2
+          },
+          {
+            "provider": "akash",
+            "reason": "recently_failed",
+            "count": 1,
+            "offer_id": "cfaa3ef2-ef89-48bc-95dd-5805d0919d51"
+          },
+          {
+            "provider": "alpha-sh",
+            "reason": "context_too_large",
+            "count": 1,
+            "offer_id": "d013501d-5a2d-44e8-9fdb-ecbbfc248d76"
+          },
+          {
+            "provider": "alpha-sh",
+            "reason": "output_bound_unsupported",
+            "detail": "asked 32768, accepts 0 to 16384",
+            "count": 1,
+            "offer_id": "8a8332e4-d786-4dc8-9d5d-35721a4fbef5"
+          },
+          {
+            "provider": "architect",
+            "reason": "service_too_slow",
+            "count": 1,
+            "offer_id": "65e9bf12-1cdb-47ef-9fc5-3d455e8d076c"
+          },
+          {
+            "provider": "corvex",
+            "reason": "superseded_by_own_offer",
+            "count": 1,
+            "offer_id": "ca1fd685-1d52-478d-a470-6ad2b11f93b8"
+          },
+          {
+            "provider": "empiriolabs",
+            "reason": "output_bound_unsupported",
+            "detail": "asked 32768, accepts 0 to 16000",
+            "count": 1,
+            "offer_id": "adf5fe55-fde6-49ba-93a0-41f5443bff99"
+          },
+          {
+            "provider": "empiriolabs",
+            "reason": "output_bound_unsupported",
+            "detail": "asked 32768, accepts 0 to 16384",
+            "count": 1,
+            "offer_id": "387f0034-0855-4737-ac3b-500b9f02bef5"
+          },
+          {
+            "provider": "greenference",
+            "reason": "output_bound_unsupported",
+            "detail": "asked 32768, accepts 0 to 16384",
+            "count": 1,
+            "offer_id": "adc5ce64-fe8c-42a0-9574-8e2bbae9e71e"
+          },
+          {
+            "provider": "greenference",
+            "reason": "output_bound_unsupported",
+            "detail": "asked 32768, accepts 0 to 8192",
+            "count": 1,
+            "offer_id": "b7c5f620-9264-4fc2-857d-589f2b30ade0"
+          },
+          {
+            "provider": "greenference",
+            "reason": "retention_policy",
+            "count": 1,
+            "offer_id": "a5d0d8b7-afba-4c78-bc62-5554332eb9d8"
+          },
+          {
+            "provider": "infercom",
+            "reason": "superseded_by_own_offer",
+            "count": 1,
+            "offer_id": "4573c3e3-9309-48a1-89b8-14830ac9d96d"
+          },
+          {
+            "provider": "luminal",
+            "reason": "service_too_slow",
+            "count": 1,
+            "offer_id": "1103898a-92e4-4a66-9e88-ff3d3ed464e5"
+          },
+          {
+            "provider": "relaygpu",
+            "reason": "output_bound_unsupported",
+            "detail": "asked 32768, accepts 0 to 16384",
+            "count": 1,
+            "offer_id": "367bb564-75d3-468d-8ff1-2df06a956955"
+          },
+          {
+            "provider": "tensorx",
+            "reason": "cap_exceeds_buyer_cap",
+            "count": 1,
+            "offer_id": "efe5e81b-c517-415c-975a-72c8a431e032"
+          },
+          {
+            "provider": "valar",
+            "reason": "superseded_by_own_offer",
+            "count": 1,
+            "offer_id": "0f11cf6d-7c15-43d4-8113-46efd22cc678"
+          }
+        ]
+      }
+    },
+    "finish_reason": "stop"
+  },
+  "charge": {
+    "cap_usd": 0.010472905,
+    "cap_nanos": 10472905,
+    "estimated_usd": 0.000597469,
+    "estimated_nanos": 597469,
+    "supplier_usd": 0.000233022,
+    "supplier_nanos": 233022,
+    "fee_usd": 1.1651e-05,
+    "fee_nanos": 11651,
+    "credits_usd": 0.0,
+    "credits_nanos": 0,
+    "total_usd": 0.000244673,
+    "total_nanos": 244673,
+    "split": {
+      "input": {
+        "tokens": 2067,
+        "usd": 0.000162774
+      },
+      "cache_read": {
+        "tokens": 0,
+        "usd": 0.0
+      },
+      "cache_write": {
+        "tokens": 0,
+        "usd": 0.0
+      },
+      "output": {
+        "tokens": 260,
+        "usd": 8.1899e-05
+      }
+    }
+  },
+  "timing": {
+    "ttft_ms": 5464,
+    "completion_ms": 5990,
+    "exchange_ms": 4632,
+    "first_event_ms": 5464,
+    "provider_ttft_ms": 832,
+    "generation_ms": 526,
+    "tokens_per_second": 494.296577946768,
+    "ttft_limit_ms": 10000,
+    "ttft_deadline_ms": 10191,
+    "promised_ttft_ms": 1500,
+    "service": "met"
+  },
+  "settlement": {
+    "settled_at": "2026-12-10T22:56:52.174281746+00:00"
+  },
+  "extraction": {
+    "label": "architect-cheapest",
+    "status": "applicable",
+    "paths": [
+      "src/_pytest/assertion/_compare_any.py"
+    ]
+  },
+  "grade": {
+    "tests_required": 213,
+    "tests_passed": 211,
+    "test_exit": 1,
+    "candidate_apply": "ok",
+    "failing": [
+      "testing/test_assertion.py::TestAssert_reprcompare_dataclass::test_comparing_dataclass_types",
+      "testing/test_assertion.py::TestAssert_reprcompare_namedtuple::test_namedtuple"
+    ],
+    "solved": false
+  }
+}

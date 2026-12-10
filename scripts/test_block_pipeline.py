@@ -85,6 +85,13 @@ class ManifestChecks(unittest.TestCase):
 
 
 class Observed(unittest.TestCase):
+    def test_an_error_status_names_the_reason_when_the_response_gives_one(self):
+        self.assertEqual(bp.error_status(524, {}), 'HTTP 524 timeout')
+        busy = {'error': {'code': 'overloaded', 'retryable': True}}
+        self.assertEqual(bp.error_status(503, busy), 'HTTP 503 overloaded')
+        self.assertEqual(bp.error_status(502, {'error': 'text'}), 'HTTP 502')
+        self.assertTrue(bp.error_status(None, {}).startswith('No response'))
+
     def test_architect_timeout_has_no_model_and_an_unknown_bill(self):
         o = bp.observed('architect', {'session_id': 'abc', 'exchange_charge_usd': None, 'buyer_cap_usd': 0.42}, {})
         self.assertEqual((o['model'], o['settled_usd'], o['fees_usd'], o['request_id']), (None, None, None, 'abc'))
