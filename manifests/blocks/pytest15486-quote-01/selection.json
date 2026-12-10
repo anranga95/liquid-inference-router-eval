@@ -1,0 +1,28 @@
+{
+ "rule": "Same pre-registered rule, seed and draw order as manifests/blocks/pytest15439-quote-01/selection.json (fixed 2026-12-10 before any output). This block continues down the same order and takes the next draw that passes checks (a)-(c).",
+ "draw_source": "manifests/blocks/pytest15439-quote-01/selection.json",
+ "position_in_draw_order": 6,
+ "checks": [
+  {
+   "pr": "pydata/xarray#11983",
+   "position_in_draw_order": 5,
+   "result": "rejected",
+   "rule": "b",
+   "reason": "One fail-to-pass case added to TestLazyArray.test_normalize_indexer asserts that normalize_indexer(slice(-4, None, -1), 3) == slice(0, 0, 1). Issue #11981 never names normalize_indexer or normalize_slice, nor this canonical form; a correct fix that returned another empty slice (slice(0, 0), slice(0, 0, -1), slice(2, 2, -1)) or fixed the slice composition elsewhere would fail it. The other added tests are behavioural and described by the issue. Checked from the PR diff and the base test file; no grader was built."
+  },
+  {
+   "pr": "pytest-dev/pytest#15486",
+   "position_in_draw_order": 6,
+   "result": "accepted",
+   "issue": "pytest-dev/pytest#15412 (opened 2026-11-17)",
+   "merged": "2026-11-29T06:18:24Z",
+   "merge_commit": "c04305d82d23fba9f9a9440b61f999eaeac03e87",
+   "base": "98b6887efeeb73a0b0e3703c4e313824183a7f8a (only parent of the squash merge)",
+   "eligibility": "bug fix merged after 2026-11-20; one linked issue opened after 2026-07-01; one non-test source file (src/_pytest/approx.py, +2/-7) plus a changelog entry; platform-independent; not a race",
+   "a": "pass: the issue has a reproduction, a traceback and prose; no diff. It links the two code locations and suggests requiring abs() only for numeric expected values.",
+   "b": "pass. test_nonnumeric_okay_if_equal gains a tolerance parameter (default, rel, abs, rel+abs) over the existing non-numeric values (None, strings, bytes, nested in lists and dicts): equal non-numeric values with an explicit tolerance must compare equal, which is the issue's case generalised. test_mixed_nonnumeric_with_explicit_rel is the issue's example plus a check that rel is still applied to the numeric neighbour. The removed test (test_scalar_rel_abs_expected_validation, approx(object(), rel=1) raising) is not graded, so a fix that keeps some validation for numeric values is not penalised.",
+   "c": "pass: in the pinned grader 13 fail-to-pass cases fail on the base and pass with the upstream fix; 187 pass-to-pass cases (all of testing/python/approx.py) pass on both; identical across three base and three fixed runs.",
+   "recall_note": "The issue was public from 2026-11-17 and an earlier, closed PR for it (pytest-dev/pytest#15413) from 2026-11-18. Models released after that (Gemini 4 Neon 2026-11-18, amazon/ergo-1.0 2026-12-01) may have seen either; training cutoffs are not published. The merged PR branch (claude/project-thread-mg8z1l) shows the fix was written with Claude."
+  }
+ ]
+}

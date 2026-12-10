@@ -1,0 +1,64 @@
+{
+  "experiment_id": "pytest15486-quote-01",
+  "status": "Proposed 2026-12-10; not approved. No paid request may be sent until the user names a figure.",
+  "purpose": "First block on pytest-dev/pytest#15486, the next task in the pre-registered draw after pytest 15571 (xarray 11983 was rejected under check b). Same venues, arms, Architect buyer caps and quote panels as pytest15571-quote-01.",
+  "task": "pytest-dev__pytest-15486",
+  "repository": "pytest-dev/pytest",
+  "difficulty": "easy",
+  "replicate": 1,
+  "task_dir": "manifests/pytest/15486",
+  "prompt": "manifests/pytest/15486/prompt.txt",
+  "prompt_sha256": "c767804dd1e16a394ec12841dce5cde808b787662224683b888b51d153a97ded",
+  "base_commit": "98b6887efeeb73a0b0e3703c4e313824183a7f8a",
+  "tests_sha256": "3f8bca459bd285dce523061428947cfc851b2e502d20021c83aa5361a3a63993",
+  "grader_image": "cvi/pytest-15486:grader@sha256:fc1c786cc52169348747fe4f7f41cb7072a7d4174c7588155680c6b389735da9",
+  "production_prefix": "src/",
+  "review": {
+    "baseline": "baseline/pytest-15486",
+    "title": "pytest 15486",
+    "commit_message": "Submit approx tolerance candidate",
+    "body_file": "manifests/pytest/15486/task.md"
+  },
+  "approval": null,
+  "routers": {
+    "architect": {
+      "proposed_usd": 3.5,
+      "arm_caps": {
+        "premium": 2.24,
+        "cheapest": 0.42,
+        "balanced": 0.42,
+        "economy": 0.42
+      }
+    },
+    "auto-code": {
+      "proposed_usd": 3.5
+    },
+    "jev-router": {
+      "proposed_usd": 4.5
+    },
+    "pareto-code": {
+      "proposed_usd": 3.75
+    }
+  },
+  "captures": {
+    "router_candidates": [
+      "anthropic/claude-opus-5.5",
+      "anthropic/claude-sonnet-5.5",
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna",
+      "x-ai/grok-4.7",
+      "openai/gpt-6.1-terra",
+      "google/gemini-4-carbon"
+    ],
+    "block_dispatch": [
+      "google/gemini-4-neon",
+      "openai/gpt-6.2-sol",
+      "google/gemini-4-hydrogen",
+      "anthropic/claude-fable-5.2",
+      "moonshotai/kimi-k3.1-pro",
+      "deepseek/deepseek-v4.1-flash-1017",
+      "meta/muse-wonder",
+      "z-ai/glm-5.3-flash"
+    ]
+  }
+}
