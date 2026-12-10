@@ -49,10 +49,18 @@ def capture(block, role, models):
     print(f'{stamp()} capture {role}: exit {done.returncode}', (done.stdout.strip().splitlines() or [''])[-1][:300], done.stderr.strip()[-300:], flush=True)
 
 
-def dispatch_command(block, m, router, blocks):
+def figure(spec, dry_run=False):
+    """The router's approved figure. A dry run before approval plans with the proposed one instead."""
+    approved = spec.get('approved_usd')
+    if dry_run and not (isinstance(approved, (int, float)) and approved > 0):
+        return spec.get('proposed_usd') or 0
+    return approved
+
+
+def dispatch_command(block, m, router, blocks, dry_run=False):
     spec = m['routers'][router]
     cmd = RUNNER + ['dispatch', '--router', router, '--experiment-id', block, '--replicate', str(m['replicate']), '--task', m['task'],
-                    '--prompt', str(REPO / m['prompt']), '--prompt-sha256', m['prompt_sha256'], '--approved-usd', str(spec['approved_usd']), '--out', blocks]
+                    '--prompt', str(REPO / m['prompt']), '--prompt-sha256', m['prompt_sha256'], '--approved-usd', str(figure(spec, dry_run)), '--out', blocks]
     for arm, cap in (spec.get('arm_caps') or {}).items():
         cmd += ['--arm-cap', f'{arm}={cap}']
     return cmd
@@ -92,15 +100,19 @@ def main(argv=None):
     a = p.parse_args(argv)
     m = block_pipeline.manifest(a.block)
     problems = check(m)
+    routers = list(m['routers'])
+    if a.dry_run:  # unpaid, so it runs before approval too, planning with the proposed figures
+        if problems:
+            print('a paid start would refuse until these are fixed:', *problems, sep='\n  ')
+        for r in routers:
+            spec = m['routers'][r]
+            done = subprocess.run(dispatch_command(a.block, m, r, a.blocks, dry_run=True) + ['--dry-run'], capture_output=True, text=True)
+            tail = done.stdout.strip().splitlines()[-2:] if done.returncode == 0 else [done.stderr.strip()[-300:]]
+            label = 'approved' if figure(spec, dry_run=True) == spec.get('approved_usd') else 'proposed (not approved)'
+            print(f"{r}: {label} ${figure(spec, dry_run=True)}", *tail, sep='\n  ')
+        return
     if problems:
         sys.exit('not started:\n  ' + '\n  '.join(problems))
-    routers = list(m['routers'])
-    if a.dry_run:
-        for r in routers:
-            done = subprocess.run(dispatch_command(a.block, m, r, a.blocks) + ['--dry-run'], capture_output=True, text=True)
-            tail = done.stdout.strip().splitlines()[-2:] if done.returncode == 0 else [done.stderr.strip()[-300:]]
-            print(f"{r}: approved ${m['routers'][r]['approved_usd']}", *tail, sep='\n  ')
-        return
     if not a.t:
         sys.exit('pass --t (or --dry-run)')
     T = time.time() + 60 * float(a.t[1:-1]) if a.t.startswith('+') and a.t.endswith('m') else datetime.fromisoformat(a.t.replace('Z', '+00:00')).timestamp()

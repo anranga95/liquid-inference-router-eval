@@ -28,7 +28,7 @@ Jev Router is the decision model behind Auto Code, so those two are not independ
 ## One block, start to finish
 
 1. **Manifest.** Copy `manifests/blocks/run.template.json` to `manifests/blocks/<block-id>/run.json` and fill it in. Use a new ID for every replicate; a block that has been dispatched cannot be started again.
-2. **Dry run, unpaid.** `python3 scripts/start_block.py --block <id> --dry-run` prints each router's request and reads the balances.
+2. **Dry run, unpaid.** `python3 scripts/start_block.py --block <id> --dry-run` prints each router's request and reads the balances. Before approval it plans with each router's `proposed_usd`; a paid start uses only `approved_usd`.
 3. **Approval.** Put the caps to the user, get a named figure, write it into `approval` and the routers' `approved_usd`. Commit the manifest.
 4. **Start, in the background.** `python3 scripts/start_block.py --block <id> --t +7m`. It captures quotes at T (and extra panels at T − 310 s if listed), then dispatches every router at T + 60 s. Allow ten to fifteen minutes.
 5. **After dispatch**, in order:

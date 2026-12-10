@@ -23,10 +23,10 @@
     "source": ""
   },
   "routers": {
-    "architect": {"approved_usd": 0, "arm_caps": {"premium": 0, "cheapest": 0, "balanced": 0, "economy": 0}},
-    "auto-code": {"approved_usd": 0},
-    "jev-router": {"approved_usd": 0},
-    "pareto-code": {"approved_usd": 0}
+    "architect": {"proposed_usd": 0, "approved_usd": 0, "arm_caps": {"premium": 0, "cheapest": 0, "balanced": 0, "economy": 0}},
+    "auto-code": {"proposed_usd": 0, "approved_usd": 0},
+    "jev-router": {"proposed_usd": 0, "approved_usd": 0},
+    "pareto-code": {"proposed_usd": 0, "approved_usd": 0}
   },
   "captures": {
     "block_dispatch": ["<up to eight exact OpenRouter model IDs for endpoint panels>"],

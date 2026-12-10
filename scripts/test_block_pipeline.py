@@ -69,6 +69,16 @@ class ManifestChecks(unittest.TestCase):
         self.assertTrue(any('arm_caps' in p for p in start_block.check(over)))
         self.assertTrue(any('arm_caps' in p for p in start_block.check(three)))
 
+    def test_a_dry_run_plans_with_the_proposed_figure_but_a_paid_start_never_does(self):
+        proposed = {'approved_usd': 0, 'proposed_usd': 3.5}
+        self.assertEqual(start_block.figure(proposed, dry_run=True), 3.5)
+        self.assertEqual(start_block.figure(proposed), 0)
+        self.assertEqual(start_block.figure({'approved_usd': 2.0, 'proposed_usd': 3.5}, dry_run=True), 2.0)
+        cmd = start_block.dispatch_command('b', {'replicate': 2, 'task': 't', 'prompt': 'p', 'prompt_sha256': 'h',
+                                                 'routers': {'auto-code': proposed}}, 'auto-code', '/tmp')
+        self.assertEqual(cmd[cmd.index('--approved-usd') + 1], '0')
+        self.assertTrue(any('no approved_usd' in p for p in start_block.check(manifest(routers={'auto-code': proposed}))))
+
     def test_capture_limits(self):
         self.assertTrue(any('eight' in p for p in start_block.check(manifest(captures={'block_dispatch': ['a/b'] * 9}))))
         self.assertTrue(any('block_dispatch is missing' in p for p in start_block.check(manifest(captures={}))))
