@@ -35,6 +35,8 @@ Status on 2026-12-10 04:20 UTC for [the joined table](QUOTE-JOIN.md). Each gap s
 
 ## Spend reconciliation
 
+- **quote-02 Auto Code:** key usage rose from $2.736424513 before dispatch to $3.027133668 at 04:12 UTC, an increase of $0.290709155. The three generation charges total $0.288406, leaving $0.002303155 unexplained. No other call on this key is known. Re-check before closing the block. The runner's own end-of-run delta ($0.208098) was read before usage had settled.
+
 - OpenRouter key usage today is $2.5446465 = nine counted Auto Code first attempts ($2.1341195) + two duplicate low-tier dispatches ($0.410527). Account-level usage is $0.061021 higher; that spend is on another key and is not attributed to this study.
 - The Architect xarray $2-cap calibration ($0.092389732) and the two duplicates are separate spend lines, outside every rate and ratio.
 - Out of scope here: the 77 archived December requests and the five historical Architect-balanced / OpenRouter general-Auto Kimi pairs.
