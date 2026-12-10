@@ -61,7 +61,9 @@ def _compare_eq_any(
         case (str(), _) | (_, str()):
             return
         case _ if type(left) is type(right) and (
-            isdatacls(left) or isattrs(left) or isnamedtuple(left)
+            not isinstance(left, type)
+            and not isinstance(right, type)
+            and (isdatacls(left) or isattrs(left) or isnamedtuple(left))
         ):
             # Note: unlike dataclasses/attrs, namedtuples compare only the
             # field values, not the type or field names. But this branch
