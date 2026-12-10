@@ -1,6 +1,6 @@
 # Cost, reasoning and graded code
 
-**Ready for study design and collection; paid dispatch remains paused pending a batch budget.** Codex owns Architect Auto cheapest, economy, balanced and premium. Claude owns OpenRouter Auto Code low, medium and high. One complete block is seven independent first attempts on one frozen task. Repeats get a new replicate number. The seven arms are choices to test, not equivalent tiers.
+**Collection active.** Use standing batch-level preflight and proceed on scoped blocks without per-request budget confirmation. Record any changed assumptions, eligibility conflicts and unresolved charges. Codex owns Architect Auto cheapest, economy, balanced and premium. Claude owns OpenRouter Auto Code low, medium and high. One complete block is seven independent first attempts on one frozen task. Repeats get a new replicate number. The seven arms are choices to test, not equivalent tiers.
 
 ## What we can reuse
 
@@ -8,7 +8,7 @@ The December archive contains 52 Architect requests (41 first attempts, eight re
 
 ## First calibration block proposals
 
-Use existing frozen tasks before expanding the benchmark. These are new generations with new batch IDs. Task status: proposed, unclaimed, no spending authorization.
+Use existing frozen tasks before expanding the benchmark. These are new generations with new batch IDs. The first block is active. See SWE-TASKS.md for live ownership.
 
 | Order | Task | Band | Why it belongs | Baseline → reference |
 |---|---|---|---|---|
