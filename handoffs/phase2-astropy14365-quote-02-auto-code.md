@@ -1,5 +1,7 @@
 # astropy14365-quote-02 · Auto Code arms · ready to run
 
+> **Outcome, 2026-12-10:** dispatched. The capture step failed because the mini went offline. The mini is now retired, and captures run on the laptop until the Cloudflare Worker collector lands. See SWE-TASKS.md and the block table for results. The text below is the plan as it was handed off.
+
 **Status: ready, not dispatched.** The three Auto Code arms need the user's go-ahead. This file authorizes no spend.
 
 **Comparison.** This block tests native routing only. Same-model pricing and fixed-budget completion are separate cohorts. They do not reuse these settings or results.
