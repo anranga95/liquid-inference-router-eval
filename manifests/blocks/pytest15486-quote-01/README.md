@@ -1,6 +1,6 @@
 # pytest 15486 · quote-linked block, replicate 1
 
-**Status: proposed 2026-12-10, not approved.** No paid request until the user names a figure.
+**Status: approved $15.25 by the user at 2026-12-10T23:27Z; started by `start_block.py`.**
 
 ## Why this task
 
@@ -16,7 +16,7 @@ The next task in the pre-registered draw ([selection.json](selection.json)). Pos
 | Grader | [Dockerfile](../../pytest/15486/Dockerfile): the pytest 15439 recipe with the new base commit. Local image `cvi/pytest-15486:grader`, ID `sha256:fc1c786c…`, linux/arm64, Python 3.12.16, pytest `10.0.0.dev94+g98b6887ef`. Run with `--network none` by the same [grade_docker.sh](../../pytest/15486/grade_docker.sh). `tests_sha256` `3f8bca45…3993` |
 | Review | Greptile on PRs against `baseline/pytest-15486` (`approx.py` at the base commit), body = problem statement only |
 
-## Proposed figure: $15.25
+## Figure: $15.25 (approved)
 
 The same split and Architect buyer caps as the earlier blocks: Architect $3.50 (premium cap 2.24; cheapest, balanced and economy 0.42 each), Auto Code $3.50, Jev Router $4.50, Pareto Code $3.75. OpenRouter credit left before this block: $16.94.
 
