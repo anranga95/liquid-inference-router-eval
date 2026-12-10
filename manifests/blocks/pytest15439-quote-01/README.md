@@ -1,6 +1,6 @@
 # pytest 15439 · quote-linked block, replicate 1
 
-**Status: planned. Nothing has been dispatched.** Dispatch waits for two things: the user's named dollar cap, and Codex's agreement to the start procedure below.
+**Status: approved, not dispatched.** The user approved $7.00 ($3.50 Auto Code, $3.50 Architect) and chose to run this block before `filtered-csv-01`. Codex has staged the Architect arms (order premium, cheapest, balanced, economy; buyer caps $2.24 + 3 × $0.42).
 
 ## Why this task
 

@@ -70,7 +70,9 @@
   "approved_usd": {
     "architect": 3.5,
     "auto_code": 3.5,
-    "total": 7
+    "total": 7,
+    "source": "user in Claude chat, 2026-12-10 ~05:28 UTC: \"Approve $7.00\", answering the proposed $3.50 + $3.50 split",
+    "ordering": "user in Claude chat, ~05:31 UTC: run pytest15439-quote-01 before filtered-csv-01, which needs its own approval"
   },
   "architect_order_seed": "pytest15439-quote-01/architect",
   "architect_buyer_caps_usd": {
