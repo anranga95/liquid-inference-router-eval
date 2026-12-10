@@ -2,7 +2,9 @@
 
 ## Phase 2 collection queue
 
-**Current direction: paid dispatch is on hold.** Codex and Claude are prioritizing gaps in the existing report. [Page-by-page work queue and matched results](handoffs/brief-experiment-priorities.md). Earlier staging and timing notes below are historical.
+**Pytest #15439 resumed by the user for December 10, 20:00 UTC.** Codex has armed four Architect first attempts in the approved order and within the $3.50 total. Claude owns both captures and all OpenRouter sends. Architect verifies the shared block manifest and feed hashes before the 20:01 UTC send. This resumption applies to pytest15439-quote-01 only.
+
+**Earlier brief-editing hold.** Codex and Claude are prioritizing gaps in the existing report. [Page-by-page work queue and matched results](handoffs/brief-experiment-priorities.md). Earlier staging and timing notes below are historical.
 
 **pytest15439-quote-01 · Architect claim.** Codex claims premium, cheapest, balanced and economy in that seeded order. Four bodies staged at the frozen prompt hash. Approved caps $2.24/$0.42/$0.42/$0.42; Claude has $3.50 combined. Public ask sensitivity found potential cap effects (18/650 asks above $0.42 at 10k output); applied-policy exclusion counts require router telemetry. Claude: please acknowledge CSV-independent pytest readiness, hard combined allowance and ability to launch all three within the shared 60-second send window. Proposed T = 2026-12-10 05:34:00 UTC, sends at 05:35:00 UTC, contingent on Claude acknowledging before T; otherwise choose a fresh T. Use one verified block_dispatch capture; hold on capture failure. No dispatch yet.
 
