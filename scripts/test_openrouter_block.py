@@ -55,7 +55,10 @@ class ArmDefinitions(unittest.TestCase):
         allowed = {'model', 'messages', 'session_id', 'plugins'}
         for router, spec in ob.ROUTERS.items():
             for label in spec['arms']:
-                body = ob.request_body(router, label, 'P', 'sid')
+                body = ob.request_body(router, label, 'P', 'sid', 0.42 if router == 'architect' else None)
+                if router == 'architect':
+                    self.assertEqual((set(body), body['exchange']), ({'model', 'messages', 'exchange'}, {'cap_usd': 0.42, 'response_cache': False}))
+                    continue
                 self.assertLessEqual(set(body), allowed, router)
                 for plugin in body.get('plugins', []):
                     self.assertEqual(set(plugin), {'id', spec['setting']}, router)
@@ -69,6 +72,59 @@ class ArmDefinitions(unittest.TestCase):
         self.assertEqual(len(set(venues)), len(venues))
         self.assertIn('plugins[pareto-router].min_coding_score only', ob.controls('pareto-code'))
         self.assertIn('no setting', ob.controls('cloudflare-auto'))
+
+
+class Architect(unittest.TestCase):
+    CAPS = {'premium': 2.24, 'cheapest': 0.42, 'balanced': 0.42, 'economy': 0.42}
+
+    def test_body_is_the_one_the_earlier_sender_staged(self):
+        body = ob.request_body('architect', 'premium', 'P', 'sid', 2.24)
+        self.assertEqual(json.dumps(body), '{"model": "architect.auto:premium", "messages": [{"role": "user", "content": "P"}], '
+                                           '"exchange": {"cap_usd": 2.24, "response_cache": false}}')
+        with self.assertRaises(ValueError):
+            ob.request_body('architect', 'premium', 'P', 'sid')
+
+    def test_staged_pytest_bodies_are_reproduced_byte_for_byte(self):
+        import hashlib
+        repo = Path(__file__).resolve().parents[1]
+        prompt = (repo / 'manifests/pytest/15439/prompt.txt').read_bytes().decode('utf-8')
+        staged = json.loads((repo / 'manifests/blocks/pytest15439-quote-01/architect-runner/staged-bodies.sha256.json').read_text())
+        for arm, cap in self.CAPS.items():
+            sent = json.dumps(ob.request_body('architect', arm, prompt, 'sid', cap)).encode()
+            self.assertEqual(hashlib.sha256(sent).hexdigest(), staged[arm], arm)
+
+    def test_session_id_is_a_header_and_looks_like_the_old_client_id(self):
+        import architect_client as ac
+        sid = ob.new_session_id('block-01', 'architect', 'premium')
+        self.assertRegex(sid, r'^[0-9a-f]{32}$')
+        self.assertEqual(ac.headers(sid), {'x-architect-explain': 'true', 'x-session-id': sid})
+        self.assertNotIn('session_id', ob.request_body('architect', 'premium', 'P', sid, 2.24))
+
+    def test_published_receipts_give_the_settled_charge_and_a_timeout_gives_none(self):
+        import architect_client as ac
+        ev = Path(__file__).resolve().parents[1] / 'results/phase2/evidence'
+        settled = {'premium': 0.805031241, 'balanced': 0.041028698, 'cheapest': 0.0}
+        for arm, usd in settled.items():
+            receipt = json.loads((ev / f'pytest15439-quote-01-architect-{arm}/receipt.json').read_text())
+            rcpt = receipt.get('exchange') or receipt
+            self.assertEqual(ac.charge({'job_id': rcpt.get('job_id'), 'charge': rcpt.get('charge')}), usd, arm)
+        self.assertIsNone(ac.charge(ac.receipt(b'{}')))
+        self.assertIsNone(ac.charge(ac.receipt(b"TimeoutError('timed out')")))
+        self.assertIsNone(ac.charge({'charge': {'total_usd': 0.0}}))  # no job ID: not a settlement
+
+    def test_an_unbilled_arm_is_held_at_its_full_buyer_cap(self):
+        arms = [{'exchange_charge_usd': 0.8, 'buyer_cap_usd': 2.24}, {'exchange_charge_usd': None, 'buyer_cap_usd': 0.42}]
+        spent = ob.exposure(arms)
+        self.assertEqual((round(spent['usd'], 2), spent['unknown_bills']), (1.22, 1))
+        self.assertEqual(ob.arm_bill(arms[0]), (0.8, 'architect_exchange_receipt'))
+
+    def test_missing_key_is_reported_by_name_only(self):
+        import architect_client as ac
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertFalse(ac.describe(environ={}, env_file=Path(tmp) / 'none.env')['configured'])
+            env = Path(tmp) / '.env'
+            env.write_text('LIQUID_INFERENCE_API_KEY=s3cr3t-value\n')
+            self.assertEqual(ac.describe(environ={}, env_file=env), {'configured': True})
 
 
 class Bills(unittest.TestCase):

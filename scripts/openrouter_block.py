@@ -71,6 +71,11 @@ ROUTERS = {
     # No setting exists. Sent to the account's own AI Gateway, not to OpenRouter.
     'cloudflare-auto': {'venue': 'Cloudflare AI Gateway Auto', 'transport': 'cloudflare', 'model': 'cloudflare/auto',
                         'plugin': None, 'setting': None, 'arms': {'default': None}, 'order': 'fixed'},
+    # Architect's native Auto policies. The policy is part of the model selector; the only other field is the buyer
+    # cap, which the exchange enforces per request and which is approved per block (--arm-cap). Earlier blocks sent
+    # these four in a seeded order about 250 ms apart; this runner sends arms one after another.
+    'architect': {'venue': 'Architect', 'transport': 'architect', 'model': 'architect.auto', 'plugin': None, 'setting': None,
+                  'arms': {'cheapest': None, 'economy': None, 'balanced': None, 'premium': None}, 'order': 'shuffle'},
 }
 PROBE_PROMPT = 'Reply with ok'
 PROBE_MAX_TOKENS = 64
@@ -218,9 +223,14 @@ def arm_order(router, seed):
     return order
 
 
-def request_body(router, label, prompt, session_id):
+def request_body(router, label, prompt, session_id, cap_usd=None):
     """The whole request body for one arm: model, messages, session ID and the router's one plugin setting."""
     r = ROUTERS[router]
+    if r['transport'] == 'architect':  # key order and values as the earlier sender staged them
+        if cap_usd is None:
+            raise ValueError(f'Architect arm {label} needs an approved buyer cap')
+        return {'model': f"{r['model']}:{label}", 'messages': [{'role': 'user', 'content': prompt}],
+                'exchange': {'cap_usd': cap_usd, 'response_cache': False}}
     body = {'model': r['model'], 'messages': [{'role': 'user', 'content': prompt}]}
     if r['transport'] == 'openrouter':
         body['session_id'] = session_id
@@ -230,6 +240,8 @@ def request_body(router, label, prompt, session_id):
 
 
 def request_headers(router):
+    if ROUTERS[router]['transport'] == 'architect':
+        return {'x-architect-explain': 'true', 'x-session-id': '<fresh per arm>'}
     if ROUTERS[router]['transport'] == 'cloudflare':
         return {'cf-aig-skip-cache': 'true'}  # a cached reply would be neither routed nor billed
     return {'X-OpenRouter-Metadata': 'enabled'}
@@ -237,12 +249,16 @@ def request_headers(router):
 
 def controls(router):
     r = ROUTERS[router]
+    if r['transport'] == 'architect':
+        return 'model=architect.auto:<policy>, messages, exchange.cap_usd, exchange.response_cache=false only'
     sent = 'model, messages' + (', session_id' if r['transport'] == 'openrouter' else '')
     return f"model={r['model']}, {sent}" + (f", plugins[{r['plugin']}].{r['setting']} only" if r['plugin'] else ' only; the router has no setting')
 
 
 def new_session_id(experiment_id, router, label):
     # Auto Code keeps the format of earlier blocks; other routers name themselves.
+    if ROUTERS[router]['transport'] == 'architect':
+        return secrets.token_hex(16)  # the exchange's client ID: 32 hex characters, as uuid4().hex was
     scope = label if router == 'auto-code' else f'{router}-{label}'
     return f'orp2-{experiment_id}-{scope}-' + secrets.token_hex(6)
 
@@ -258,6 +274,8 @@ def arm_bill(arm):
     gen = ((arm.get('generation_record') or {}).get('data') or {}).get('total_cost')
     if gen is not None:
         return float(gen), 'openrouter_generation_record'
+    if arm.get('exchange_charge_usd') is not None:
+        return float(arm['exchange_charge_usd']), 'architect_exchange_receipt'
     log = arm.get('gateway_log') or {}
     if log.get('cost') is not None:
         return float(log['cost']), 'cloudflare_gateway_log_estimate'
@@ -269,11 +287,16 @@ def arm_bill(arm):
 def exposure(arms, key_usage_delta=None):
     """Spend so far for the stop rule. If any arm's bill is unknown, fall back to the larger of the known
     sum and the key's usage rise (which may include other traffic on a shared key, so it overstates)."""
+    arms = list(arms)
     bills = [arm_bill(a)[0] for a in arms]
     known = sum(b for b in bills if b is not None)
     unknown = sum(b is None for b in bills)
     if not unknown:
         return {'usd': known, 'unknown_bills': 0, 'basis': 'sum of arm bills'}
+    if all(a.get('buyer_cap_usd') is not None for a, b in zip(arms, bills) if b is None):
+        # An unbilled Architect request (a timeout) can have settled for anything up to its buyer cap.
+        held = sum(a['buyer_cap_usd'] for a, b in zip(arms, bills) if b is None)
+        return {'usd': known + held, 'unknown_bills': unknown, 'basis': 'known arm bills plus the full buyer cap of each unbilled arm'}
     if key_usage_delta is None:
         return {'usd': None, 'unknown_bills': unknown, 'basis': 'unknown: an arm has no bill and no key usage is available'}
     return {'usd': max(known, key_usage_delta), 'unknown_bills': unknown,
@@ -284,8 +307,15 @@ def header(headers, name):
     return next((v for k, v in (headers or {}).items() if k.lower() == name.lower()), None)
 
 
-def send(router, body, timeout=3600):
+def send(router, body, timeout=3600, session_id=None):
     """POST one request and collect everything billed or routed about it. Never retried."""
+    if ROUTERS[router]['transport'] == 'architect':
+        import architect_client as ac
+        r = ac.post_chat(body, session_id, timeout=min(timeout, 900))
+        rcpt = ac.receipt(r['raw'])
+        return r, {'request_id': rcpt.get('job_id') or session_id, 'exchange_job_id': rcpt.get('job_id'),
+                   'exchange_charge_usd': ac.charge(rcpt), 'buyer_cap_usd': body['exchange']['cap_usd'],
+                   'request_headers_extra': ac.headers(session_id)}
     if ROUTERS[router]['transport'] == 'cloudflare':
         import cf_gateway_client as cf
         r = cf.post_chat(body, headers=request_headers(router), timeout=timeout)
@@ -324,8 +354,8 @@ def arm_entry(router, label, body, r, extra, quote, t, session_id, experiment_id
     return {'experiment_id': experiment_id, 'router': router, 'router_model': ROUTERS[router]['model'],
             'venue': ROUTERS[router]['venue'], 'arm': label,
             'request_body_sans_prompt': {**body, 'messages': '[frozen prompt, sha256 in block]'},
-            'request_headers_extra': request_headers(router), **quote, 'dispatch_utc': iso(t),
-            'dispatch_time_source': 'runner_clock_before_post', 'session_id': session_id, **extra,
+            **quote, 'dispatch_utc': iso(t), 'dispatch_time_source': 'runner_clock_before_post', 'session_id': session_id,
+            **{'request_headers_extra': request_headers(router), **extra},
             'http_status': r['status'], 'wall_s': r['wall_s'], 't_end_utc': r['t_end'],
             'raw_sha256': hashlib.sha256(r['raw']).hexdigest(), 'response_model': parsed.get('model') if isinstance(parsed, dict) else None,
             'response_usage_cost_usd': usage.get('cost'),
@@ -334,6 +364,9 @@ def arm_entry(router, label, body, r, extra, quote, t, session_id, experiment_id
 
 def account_state(router):
     """Balance context before spending. Read-only."""
+    if ROUTERS[router]['transport'] == 'architect':
+        import architect_client as ac
+        return {'architect': ac.describe(), 'note': 'No balance or ledger is read. The buyer cap in each body is the only spending guard the exchange applies.'}
     if ROUTERS[router]['transport'] == 'cloudflare':
         import cf_gateway_client as cf
         return {'cloudflare': cf.describe(), 'note': 'No balance endpoint is read; Unified Billing credits are checked by the account owner.'}
@@ -399,6 +432,12 @@ def dispatch(a):
     if block_path.exists() and not a.dry_run:
         sys.exit(f'{block_path} exists: this block was already started. Use a new replicate and experiment ID.')
 
+    caps = dict((k, float(v)) for k, v in (c.split('=', 1) for c in (getattr(a, 'arm_cap', None) or [])))
+    if ROUTERS[router]['transport'] == 'architect':
+        if set(caps) != set(ROUTERS[router]['arms']):
+            sys.exit('Architect needs one --arm-cap <policy>=<usd> for each of ' + ', '.join(ROUTERS[router]['arms']) + ': nothing dispatched')
+        if sum(caps.values()) > a.approved_usd + 1e-9:
+            sys.exit(f'buyer caps sum to ${sum(caps.values()):.2f}, over the approved ${a.approved_usd:.2f}: nothing dispatched')
     seed = a.seed if a.seed is not None else secrets.randbelow(2 ** 31)
     order = arm_order(router, seed)
     spent_before, probe_path = 0.0, out / 'probe.json'
@@ -411,7 +450,9 @@ def dispatch(a):
              'approved_usd': a.approved_usd, 'probe_usd': spent_before, 'arm_order': order,
              'arm_order_seed': seed if ROUTERS[router]['order'] == 'shuffle' else None,
              'arm_order_rule': ROUTERS[router]['order'], 'controls': controls(router),
-             'requests': {label: {**request_body(router, label, '', '<fresh per arm>'), 'messages': '[frozen prompt]'} for label in order},
+             'requests': {label: {**request_body(router, label, '', '<fresh per arm>', caps.get(label)), 'messages': '[frozen prompt]'} for label in order},
+             'request_sha256': {label: hashlib.sha256(json.dumps(request_body(router, label, prompt.decode('utf-8'), '<fresh per arm>', caps.get(label))).encode()).hexdigest()
+                                for label in order} if ROUTERS[router]['transport'] == 'architect' else None,
              'created_utc': iso(now()), 'quote_at_plan': freshness(a.experiment_id, now()), 'arms': {}}
     print(json.dumps({'plan': block}, indent=2))
     block['credits_before'] = account_state(router)
@@ -419,6 +460,8 @@ def dispatch(a):
         print(json.dumps({'credits_before': block['credits_before']}))
         print('dry run: no request sent')
         return
+    if (block['credits_before'].get('architect') or {}).get('configured') is False:
+        sys.exit('Architect is not configured: ' + block['credits_before']['architect']['detail'] + '. Nothing dispatched.')
     if (block['credits_before'].get('cloudflare') or {}).get('configured') is False:
         sys.exit('Cloudflare AI Gateway is not configured: ' + block['credits_before']['cloudflare']['detail'] + '. Nothing dispatched.')
     (out / 'responses').mkdir(parents=True, exist_ok=True)
@@ -439,10 +482,10 @@ def dispatch(a):
         session_id = new_session_id(a.experiment_id, router, label)
         os.write(claim, session_id.encode())
         os.close(claim)
-        body = request_body(router, label, prompt.decode('utf-8'), session_id)
+        body = request_body(router, label, prompt.decode('utf-8'), session_id, caps.get(label))
         t = now()
         quote = freshness(a.experiment_id, t)
-        r, extra = send(router, body)
+        r, extra = send(router, body, session_id=session_id)
         with open(out / 'responses' / f'{label}.{session_id}.raw', 'xb') as f:  # unique name, written once
             f.write(r['raw'])
         block['arms'][label] = arm_entry(router, label, body, r, extra, quote, t, session_id, a.experiment_id)
@@ -477,6 +520,7 @@ def main():
     d.add_argument('--approved-usd', type=float, required=True)
     d.add_argument('--out', default=str(REPO.parent / 'run-phase2-linked' / 'blocks'))
     d.add_argument('--seed', type=int, default=None)
+    d.add_argument('--arm-cap', action='append', help='Architect only: <policy>=<usd> buyer cap sent in that arm\'s body; one per policy')
     d.add_argument('--quotes-dir', help='folder holding the block\'s quote ledger, when the capture was recorded in another worktree')
     d.add_argument('--dry-run', action='store_true', help='plan, freshness and credit check only; no paid request')
     d.set_defaults(run=dispatch)
