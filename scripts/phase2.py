@@ -69,9 +69,9 @@ def render(root, assets):
             summary.append(cells([venue, arm, len(subset), wins, total_cost, total_reason, per_solve("settled_usd", True),
                                   per_solve("reasoning_tokens"), f"{sum(scores)/len(scores):.1f}/5 ({len(scores)})" if scores else "—", reviewed_solves, per_solve("settled_usd", True, qualified), per_solve("reasoning_tokens", denominator=qualified)]))
     for r in rows:
-        attempt = cells([r[k] if r[k] is not None else "—" for k in ("batch","repository","task","difficulty","venue","policy","model","provider","reasoning_tokens","settled_usd","latency_s","tests_passed","tests_required","greptile_score","status")])
+        attempt = cells([r[k] if r.get(k) is not None else "—" for k in ("batch","repository","task","difficulty","venue","policy","model","provider","reasoning_tokens","settled_usd","latency_s","quote_age_s","tests_passed","tests_required","greptile_score","status")])
         links = []
-        for key, label in (("pr_url", "PR"), ("receipt_url", "Receipt"), ("test_log_url", "Tests")):
+        for key, label in (("pr_url", "PR"), ("receipt_url", "Receipt"), ("test_log_url", "Tests"), ("quote_manifest_url", "Quotes")):
             url = r.get(key) or ""
             if url.startswith("https://"):
                 links.append(f'<a href="{escape(url, quote=True)}">{label}</a>')
@@ -90,4 +90,4 @@ def render(root, assets):
                                   "Solved" if r["passed"]=="True" else "Unsolved",r["confidence_out_of_5"] or "—"]))
     return Template((assets/"research.html").read_text()).substitute(
         styles=(assets/"styles.css").read_text(), count=len(rows), solves=sum(map(solved,rows)),
-        summary="".join(summary), history="".join(history), attempts="".join(attempts) or '<tr><td colspan="16">Awaiting the first authorized batch.</td></tr>')
+        summary="".join(summary), history="".join(history), attempts="".join(attempts) or '<tr><td colspan="17">Awaiting the first authorized batch.</td></tr>')

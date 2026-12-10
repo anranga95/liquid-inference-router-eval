@@ -2,7 +2,7 @@
   "experiment_id": "astropy14365-quote-02",
   "batch": "astropy14365-quote-02",
   "replicate": 2,
-  "status": "Architect cells reserved",
+  "status": "Architect complete; Auto Code assigned",
   "fixture_commit": "c7d2071f431e1a0db4b153ab2426da8dd0346522",
   "architect_owner": "Codex",
   "openrouter_owner": "Claude",
@@ -41,5 +41,8 @@
     "cheapest",
     "economy"
   ],
-  "modeled_max_usd": 4.4956661855805
+  "modeled_max_usd": 4.4956661855805,
+  "architect_attempts": 4,
+  "architect_solves": 1,
+  "architect_unknown_charges": 1
 }

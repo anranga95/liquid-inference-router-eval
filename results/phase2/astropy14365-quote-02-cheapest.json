@@ -1,0 +1,122 @@
+{
+  "batch": "astropy14365-quote-02",
+  "task": "astropy__astropy-14365",
+  "repository": "astropy/astropy",
+  "difficulty": "medium",
+  "replicate": 2,
+  "venue": "Architect",
+  "policy": "cheapest",
+  "model": "deepseek-v4.1-flash-1017",
+  "provider": "marin",
+  "hardware": null,
+  "base_commit": "7269fa3e33e8d02485a647da91a5a2a60a06af61",
+  "prompt_sha256": "3ef22dd791cd3987722096c7644cf152a2b06bdb0db4b84e1af2d83cfec83c8f",
+  "tests_sha256": "5cbd47cf923d44a177ab9e49af25f13104565e8030327f888fe56f6a9d41049f",
+  "grader_image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14365@sha256:70da5c0d4fcbbc2cbc46bbccf8d9ac2dfd4453cf7a19f9fa150b30bb7346f2f4",
+  "request_id": "84a511d6d64a48dc9f84a78064c52d70",
+  "receipt_url": "https://github.com/anranga95/liquid-inference-router-eval/blob/results/december-pilot/results/phase2/evidence/candidate-71/receipt.json",
+  "requested_effort": null,
+  "effective_effort": null,
+  "reasoning_budget": null,
+  "output_limit": null,
+  "effective_output_limit": null,
+  "input_tokens": 5822,
+  "output_tokens": 856,
+  "reasoning_tokens": 702,
+  "cached_tokens": 5760,
+  "quote_input_per_m": null,
+  "quote_output_per_m": null,
+  "settled_usd": 7.4869e-05,
+  "latency_s": 10.57937891711481,
+  "status": "Applied",
+  "tests_passed": 8,
+  "tests_required": 9,
+  "test_exit": 1,
+  "greptile_score": 5,
+  "reviewed_commit": "61e4165bf84b454d3e8e94daca9c91f04e95931b",
+  "pr_url": "https://github.com/anranga95/liquid-inference-router-eval/pull/67",
+  "patch_commit": "61e4165bf84b454d3e8e94daca9c91f04e95931b",
+  "protocol_version": "2",
+  "requested_endpoint": "architect.auto:cheapest",
+  "echoed_tier": null,
+  "model_revision": null,
+  "deployment": null,
+  "quote_timestamp": null,
+  "cache_write_tokens": 0,
+  "visible_output_tokens": 154,
+  "finish_reason": "stop",
+  "provider_filters": null,
+  "eligible_models": null,
+  "reasoning_budget_accepted": null,
+  "hard_budget_usd": 5,
+  "fees_usd": 3.565e-06,
+  "credits_usd": 0.0,
+  "first_token_s": 9.966,
+  "patch_url": "https://github.com/anranga95/liquid-inference-router-eval/pull/67/files",
+  "test_log_url": "https://github.com/anranga95/liquid-inference-router-eval/blob/results/december-pilot/results/phase2/evidence/candidate-71/tests.log",
+  "review_url": null,
+  "eligible_offer_count": 22,
+  "cap_exclusions": 0,
+  "promotion_discount_usd": null,
+  "experiment_id": "astropy14365-quote-02",
+  "capture_run_id": "20261210T033604Z-458cd9",
+  "quote_manifest_url": "https://github.com/anranga95/liquid-inference-router-eval/blob/cd857e4/manifests/blocks/astropy14365-quote-02/20261210T033604Z-458cd9/manifest.json",
+  "quote_feed": "liquid",
+  "quote_received_utc": "2026-12-10T03:36:04.339810+00:00",
+  "dispatch_utc": "2026-12-10T03:36:35.113789+00:00",
+  "quote_age_s": 30.774,
+  "quote_book_sha256": "6feeefe93e23afc5f875a42a1e14cb197509262ddcd67825f37f9290820ab927",
+  "matching_asks": 9,
+  "unexpired_matching_asks": 9,
+  "execution_specific_quote_verified": false,
+  "matching_ask_rates": [
+    {
+      "input_usd_per_mtok": 0.0198,
+      "output_usd_per_mtok": 0.0792,
+      "valid_until": "2026-12-10T03:46:00.657770790+00:00"
+    },
+    {
+      "input_usd_per_mtok": 0.02,
+      "output_usd_per_mtok": 0.08,
+      "valid_until": "2026-12-10T03:36:39.357520864+00:00"
+    },
+    {
+      "input_usd_per_mtok": 0.048,
+      "output_usd_per_mtok": 0.178,
+      "valid_until": "2026-12-10T03:36:37.578617559+00:00"
+    },
+    {
+      "input_usd_per_mtok": 0.0476,
+      "output_usd_per_mtok": 0.1902,
+      "valid_until": "2026-12-10T03:38:07.581485542+00:00"
+    },
+    {
+      "input_usd_per_mtok": 0.03,
+      "output_usd_per_mtok": 0.22638,
+      "valid_until": "2026-12-10T03:41:32.274268020+00:00"
+    },
+    {
+      "input_usd_per_mtok": 0.135,
+      "output_usd_per_mtok": 0.5,
+      "valid_until": "2026-12-10T03:45:23.631999892+00:00"
+    },
+    {
+      "input_usd_per_mtok": 0.15,
+      "output_usd_per_mtok": 0.6,
+      "valid_until": "2026-12-10T03:36:50.137063846+00:00"
+    },
+    {
+      "input_usd_per_mtok": 0.35,
+      "output_usd_per_mtok": 1.4,
+      "valid_until": "2026-12-10T03:41:20.730426411+00:00"
+    },
+    {
+      "input_usd_per_mtok": 0.5,
+      "output_usd_per_mtok": 1.5,
+      "valid_until": "2026-12-10T03:38:41.240066491+00:00"
+    }
+  ],
+  "synthetic": false,
+  "unverified": false,
+  "offer_id": "91362347-d7fe-4e32-9d77-326d05ca8ec9"
+}
