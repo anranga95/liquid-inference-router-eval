@@ -2,7 +2,7 @@
   "experiment_id": "pytest15439-quote-01",
   "batch": "pytest15439-quote-01",
   "replicate": 1,
-  "status": "planned: awaiting a named dollar cap from the user and Codex's agreement; nothing dispatched",
+  "status": "Approved. Architect bodies staged. Awaiting coordinated start.",
   "architect_owner": "Codex",
   "openrouter_owner": "Claude",
   "repository": "pytest-dev/pytest",
@@ -33,7 +33,12 @@
     "balanced",
     "premium"
   ],
-  "architect_dispatch_order": null,
+  "architect_dispatch_order": [
+    "premium",
+    "cheapest",
+    "balanced",
+    "economy"
+  ],
   "capture": {
     "client": "cxy-collector/worker/capture_experiment.py via scripts/openrouter_block.py capture --host worker",
     "role": "block_dispatch",
@@ -62,5 +67,16 @@
     "architect": 3.5,
     "block_total": 7.0
   },
-  "approved_usd": null
+  "approved_usd": {
+    "architect": 3.5,
+    "auto_code": 3.5,
+    "total": 7
+  },
+  "architect_order_seed": "pytest15439-quote-01/architect",
+  "architect_buyer_caps_usd": {
+    "premium": 2.24,
+    "cheapest": 0.42,
+    "balanced": 0.42,
+    "economy": 0.42
+  }
 }
