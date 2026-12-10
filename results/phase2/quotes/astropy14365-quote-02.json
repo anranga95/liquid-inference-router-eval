@@ -118,6 +118,19 @@
         "premium (dispatched 03:36:34.6-03:36:35.4 UTC)"
       ],
       "codex_copy": "manifests/blocks/astropy14365-quote-02/20261210T033604Z-458cd9/manifest.json"
+    },
+    {
+      "phase": "pre",
+      "role": "openrouter_dispatch",
+      "exit_code": null,
+      "outcome": "client_timeout_host_unreachable",
+      "run_id": null,
+      "manifest": null,
+      "manifest_sha256": null,
+      "capture_complete": false,
+      "requested_utc": "2026-12-10T03:57:21Z",
+      "gave_up_utc": "2026-12-10T04:02:38Z",
+      "note": "ssh mini capture-experiment produced no output within 300 s; afterwards the mini answered neither SSH nor ping (checked 04:02-04:04 UTC). Whether a capture ran on the mini is unknown until it is reachable. Not retried. Auto Code arms dispatched under the pre-registered rule with quote evidence labelled; the laptop scheduled archive is the fallback quote source."
     }
   ],
   "collector_host": "mini",
