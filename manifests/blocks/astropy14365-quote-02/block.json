@@ -2,7 +2,7 @@
   "experiment_id": "astropy14365-quote-02",
   "batch": "astropy14365-quote-02",
   "replicate": 2,
-  "status": "prepared",
+  "status": "Architect cells reserved",
   "fixture_commit": "c7d2071f431e1a0db4b153ab2426da8dd0346522",
   "architect_owner": "Codex",
   "openrouter_owner": "Claude",
@@ -34,5 +34,11 @@
   "prompt_sha256": "3ef22dd791cd3987722096c7644cf152a2b06bdb0db4b84e1af2d83cfec83c8f",
   "tests_sha256": "5cbd47cf923d44a177ab9e49af25f13104565e8030327f888fe56f6a9d41049f",
   "grader_image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14365@sha256:70da5c0d4fcbbc2cbc46bbccf8d9ac2dfd4453cf7a19f9fa150b30bb7346f2f4",
-  "tests_required": 9
+  "tests_required": 9,
+  "architect_claims": [
+    "premium",
+    "balanced",
+    "cheapest",
+    "economy"
+  ]
 }
