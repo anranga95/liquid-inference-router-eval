@@ -1,6 +1,6 @@
 {
   "experiment_id": "pytest15439-quote-01",
-  "status": "Approved for $9.50. Jev Router and Pareto Code identifier checks passed. Arms not dispatched. Cloudflare not set up.",
+  "status": "Run on 2026-12-10 at 20:01 UTC. Nine OpenRouter-side arms dispatched, graded, reviewed and recorded. Cloudflare Auto not run.",
   "adds_to": "manifests/blocks/pytest15439-quote-01/block.json (unchanged by this file)",
   "identifiers_checked_utc": "2026-12-10T18:50Z",
   "identifiers_source": [
@@ -94,7 +94,16 @@
       "~/.config/cloudflare-aig.env"
     ]
   },
-  "not_run": [],
+  "not_run": [
+    {
+      "arm": "cloudflare-auto default",
+      "reason": "The AI Gateway, Unified Billing credits and API token were not set up by T; ~/.config/cloudflare-aig.env did not exist. No request was sent and no identifier check was made. $1.25 of the approval is unspent."
+    },
+    {
+      "arm": "openrouter/auto",
+      "reason": "Offered as a separate budget line and not approved."
+    }
+  ],
   "identifier_checks": {
     "jev-router": {
       "dispatch_utc": "2026-12-10T19:05:49.571+00:00",
@@ -173,5 +182,22 @@
     "source": "user in Claude chat (router-arms session), 2026-12-10 19:13 UTC: \"Yes, run all here\", answering whether this session should take both captures and run all OpenRouter arms, Auto Code included",
     "auto_code_budget": "the $3.50 approved in block.json; not part of the $9.50",
     "note": "The chat that planned the Auto Code arms must not also dispatch them. Codex still runs the four Architect arms and needs the same T."
+  },
+  "run": {
+    "captures": {
+      "router_candidates": "20261210T195450Z-f0760a",
+      "block_dispatch": "20261210T200000Z-92f713"
+    },
+    "dispatch_utc": "2026-12-10T20:01:00Z",
+    "arms_billed_usd": {
+      "auto-code": 0.814210425,
+      "jev-router": 0.77863392,
+      "pareto-code": 0.2133223,
+      "total": 1.806166645
+    },
+    "identifier_checks_usd": 0.00014465,
+    "bill_source": "OpenRouter generation records; none unknown",
+    "review_prs": "75-82 on anranga95/liquid-inference-router-eval",
+    "join": "results/phase2/quotes/QUOTE-JOIN-pytest15439-quote-01.md"
   }
 }

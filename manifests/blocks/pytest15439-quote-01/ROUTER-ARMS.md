@@ -1,6 +1,8 @@
 # pytest 15439 · three more routers on the quote-linked block
 
-**Status: approved, not dispatched.** The user approved $9.50 on 2026-12-10 at 19:05 UTC ($4.50 Jev Router, $3.75 Pareto Code, $1.25 Cloudflare Auto). `openrouter/auto` was offered as a separate line and not approved. This adds arms to [the block plan](README.md); it does not change the seven arms already approved there. Machine-readable copy: [router-arms.json](router-arms.json).
+**Status: run on 2026-12-10 at 20:01 UTC.** Nine OpenRouter-side arms (Auto Code, Jev Router, Pareto Code) were dispatched, graded, reviewed and recorded for $1.806; see [the joined table](../../../results/phase2/quotes/QUOTE-JOIN-pytest15439-quote-01.md). Cloudflare Auto was not run because the gateway was never set up. The plan below is kept as written before the run.
+
+**Before the run: approved, not dispatched.** The user approved $9.50 on 2026-12-10 at 19:05 UTC ($4.50 Jev Router, $3.75 Pareto Code, $1.25 Cloudflare Auto). `openrouter/auto` was offered as a separate line and not approved. This adds arms to [the block plan](README.md); it does not change the seven arms already approved there. Machine-readable copy: [router-arms.json](router-arms.json).
 
 Identifiers below were re-read from the vendors' live docs and the public OpenRouter catalog on 2026-12-10 (18:50 UTC). The two OpenRouter-hosted routers were then checked with one tiny request each; Cloudflare has not been exercised.
 
