@@ -504,7 +504,11 @@ class ApproxScalar(Approx[ExpectedT]):
                     f"relative tolerance for a scalar value must be an int, float or Decimal, "
                     f"got {type(rel).__name__}"
                 )
-            if not isinstance(expected, SupportsAbs):
+            # Non-numeric values are compared using strict equality and do not
+            # need to support abs().
+            if isinstance(expected, Complex | Decimal) and not isinstance(
+                expected, SupportsAbs
+            ):
                 raise TypeError(
                     f"expected value must support abs(...) when relative tolerance is used, "
                     f"got {type(expected).__name__}"
