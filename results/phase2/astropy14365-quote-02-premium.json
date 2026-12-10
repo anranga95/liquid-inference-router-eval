@@ -78,5 +78,7 @@
   ],
   "synthetic": false,
   "unverified": false,
-  "offer_id": "da1a262f-75ed-4c7f-b8e7-2e9546d0ffec"
+  "offer_id": "da1a262f-75ed-4c7f-b8e7-2e9546d0ffec",
+  "quote_capture_run_id": "20261210T033604Z-458cd9",
+  "quote_manifest_sha256": "edd0e6d6fe2defeb974ccb9e5e385b5267e3d3adec53f1ceee611add586fc52c"
 }

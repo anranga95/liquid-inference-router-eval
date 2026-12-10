@@ -70,5 +70,7 @@
   "matching_asks": null,
   "unexpired_matching_asks": null,
   "execution_specific_quote_verified": false,
-  "matching_ask_rates": []
+  "matching_ask_rates": [],
+  "quote_capture_run_id": "20261210T033604Z-458cd9",
+  "quote_manifest_sha256": "edd0e6d6fe2defeb974ccb9e5e385b5267e3d3adec53f1ceee611add586fc52c"
 }
