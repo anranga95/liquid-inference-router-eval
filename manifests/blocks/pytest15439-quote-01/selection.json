@@ -1,0 +1,48 @@
+{
+ "rule": "Pre-registered 2026-12-10, before any output. Eligible: a bug-fix PR merged to main on or after 2026-11-20 in pytest-dev/pytest, pydata/xarray or astropy/astropy; it closes one linked issue opened on or after 2026-07-01, which supplies the problem statement; 1-2 non-test source files and at most 60 changed lines; platform-independent and not a race. Order: shuffle the sorted eligible list with random.Random(seed). Accept the first draw that passes: (a) the issue body contains no code diff of the fix; (b) the added tests check only behaviour the issue describes (SWE-bench Verified criterion); (c) in the pinned grader, the added tests fail on the base and pass with the upstream fix, identically across three runs.",
+ "release_dates_checked": {
+  "google/gemini-4-neon": "2026-11-18",
+  "openai/gpt-6.2-sol": "2026-11-17",
+  "google/gemini-4-hydrogen": "2026-11-12",
+  "anthropic/claude-fable-5.2": "2026-11-09",
+  "moonshotai/kimi-k3.1-pro": "2026-10-23",
+  "deepseek/deepseek-v4.1-flash-1017": "2026-10-17",
+  "meta/muse-wonder": "2026-10-12",
+  "z-ai/glm-5.3-flash": "2026-08-26"
+ },
+ "release_dates_source": "OpenRouter catalog 'created' field, scheduled archive 2026-12-10 05:01 UTC",
+ "excluded_before_draw": {
+  "pytest-dev/pytest#15454": "Windows-only behaviour",
+  "pydata/xarray#11965": "80 changed lines",
+  "astropy/astropy#21038": "4 source files",
+  "others": "linked issue opened before 2026-07-01, no linked issue, or not a bug fix"
+ },
+ "seed_text": "cost-of-a-correct-result/next-block-task-draw/2026-12-10",
+ "seed": 6013574472091211604,
+ "draw_order": [
+  "astropy/astropy#21006",
+  "pytest-dev/pytest#15439",
+  "astropy/astropy#21004",
+  "pytest-dev/pytest#15571",
+  "pydata/xarray#11983",
+  "pytest-dev/pytest#15486",
+  "astropy/astropy#20969",
+  "pydata/xarray#11947",
+  "astropy/astropy#21053"
+ ],
+ "checks": [
+  {
+   "pr": "astropy/astropy#21006",
+   "result": "rejected",
+   "rule": "b",
+   "reason": "two of the four added tests exercise BinTableHDU.dump(), which issue #20057 does not mention"
+  },
+  {
+   "pr": "pytest-dev/pytest#15439",
+   "result": "accepted",
+   "issue": "pytest-dev/pytest#15436 (opened 2026-11-23)",
+   "merged": "2026-11-24T17:52:44Z",
+   "notes": "(a) no diff in the issue; the issue prose says where the fix belongs. (b) both added cases (module, class) are described in the issue. (c) 2 fail-to-pass, 245 pass-to-pass, 3 xfail excluded; identical across 3 base and 3 fixed runs. The upstream branch name shows the fix was written with Claude."
+  }
+ ]
+}

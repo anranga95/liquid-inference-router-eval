@@ -1,0 +1,66 @@
+{
+  "experiment_id": "pytest15439-quote-01",
+  "batch": "pytest15439-quote-01",
+  "replicate": 1,
+  "status": "planned: awaiting a named dollar cap from the user and Codex's agreement; nothing dispatched",
+  "architect_owner": "Codex",
+  "openrouter_owner": "Claude",
+  "repository": "pytest-dev/pytest",
+  "task": "pytest-dev__pytest-15439",
+  "upstream_pr": "https://github.com/pytest-dev/pytest/pull/15439",
+  "issue": "https://github.com/pytest-dev/pytest/issues/15436",
+  "difficulty": "easy (one-line fix; the issue says where)",
+  "base_commit": "27fd96a202cd17bbe97acca47cb3dfa10787875f",
+  "prompt_sha256": "9ec3633d4530d2c6816a5fa10a623ffc851a23da5e9a5a356852aa3211f3c3e2",
+  "tests_sha256": "0b29d23315ccaa4f0aed28d4b704dfa377e18dc134649afa698e7e384c818ed9",
+  "grader_spec": "manifests/pytest/15439/grader-spec.json",
+  "grader_image": "cvi/pytest-15439:grader@sha256:52e7dc7f3eabbf2e7b65fc567182b7203ae29a161d17221809fc480a51ec3dca",
+  "grader_platform": "linux/arm64 (native, this laptop)",
+  "tests_required": 247,
+  "fail_to_pass": [
+    "testing/python/fixtures.py::test_indirect_scope_override_finalized_by_parametrized_dependency[class]",
+    "testing/python/fixtures.py::test_indirect_scope_override_finalized_by_parametrized_dependency[module]"
+  ],
+  "review_baseline": "baseline/pytest-15439 (4043e0d)",
+  "openrouter_policies": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "architect_policies": [
+    "cheapest",
+    "economy",
+    "balanced",
+    "premium"
+  ],
+  "architect_dispatch_order": null,
+  "capture": {
+    "client": "cxy-collector/worker/capture_experiment.py via scripts/openrouter_block.py capture --host worker",
+    "role": "block_dispatch",
+    "panel": [
+      "google/gemini-4-neon",
+      "openai/gpt-6.2-sol",
+      "google/gemini-4-hydrogen",
+      "anthropic/claude-fable-5.2",
+      "moonshotai/kimi-k3.1-pro",
+      "deepseek/deepseek-v4.1-flash-1017",
+      "meta/muse-wonder",
+      "z-ai/glm-5.3-flash"
+    ],
+    "max_quote_age_s": 300,
+    "preflight_run_id": "20261210T051528Z-4e11f0"
+  },
+  "modeled_cost_usd": {
+    "input_tokens_estimate": 27300,
+    "auto_code_arm_at_10k_output": "0.12-0.31",
+    "auto_code_arm_at_50k_output": "0.42-1.11",
+    "architect_premium_at_50k_output": 2.22,
+    "note": "No output limit is sent, so a tier is not a cap; the largest reasoning seen in this study is 44,427 tokens (Neon, 14369)."
+  },
+  "proposed_caps_usd": {
+    "auto_code": 3.5,
+    "architect": 3.5,
+    "block_total": 7.0
+  },
+  "approved_usd": null
+}

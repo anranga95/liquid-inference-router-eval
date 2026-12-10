@@ -2,10 +2,12 @@
 
 Two steps, so Codex and Claude share one pre-dispatch quote context:
 
-  capture   run the collector's capture-experiment once on the collector host,
-            mirror the capture into results/phase2/quotes/captures, record it in
-            the block's quote ledger, and measure the dispatch host's clock
-            offset from the collector host. Public quote GETs only; no spend.
+  capture   ask the Cloudflare Worker collector for one experiment capture
+            (cxy-collector/worker/capture_experiment.py, run locally), mirror it
+            into results/phase2/quotes/captures, record it in the block's quote
+            ledger, and check this machine's clock against the Worker's HTTP
+            Date header. Public quote GETs only; no spend. The retired Mac mini
+            path (--host <ssh alias>) is kept only to reproduce old blocks.
 
   dispatch  one fresh Auto Code request per tier, in an order randomised before
             any request. Before each arm it re-reads the ledger, measures the
@@ -67,6 +69,33 @@ def clock_offset(host):
             'measured_utc': iso(now())}
 
 
+WORKER_CLIENT = REPO.parents[1] / 'cxy-collector' / 'worker' / 'capture_experiment.py'
+
+
+def worker_clock_offset():
+    """Worker (Cloudflare) clock minus this machine's clock, from the HTTP Date header: 1 s resolution."""
+    import email.utils
+    import urllib.request
+    sys.path.insert(0, str(WORKER_CLIENT.parent))
+    import capture_experiment  # noqa: E402
+    url, _ = capture_experiment.settings()
+    t0 = time.time()
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url + '/', method='HEAD'), timeout=30) as r:
+            date = r.headers.get('Date')
+    except urllib.error.HTTPError as e:  # an auth error still carries the server's Date
+        date = e.headers.get('Date')
+    except Exception as e:
+        return {'host': 'cloudflare-worker', 'offset_s': None, 'error': repr(e)[:200]}
+    t1 = time.time()
+    remote = email.utils.parsedate_to_datetime(date).timestamp()
+    # The header truncates to whole seconds, so the true offset lies in [raw, raw + 1).
+    raw = remote - (t0 + t1) / 2
+    return {'host': 'cloudflare-worker', 'offset_s': 0.0 if -1.5 < raw < 1.0 else round(raw + 0.5, 3),
+            'header_offset_raw_s': round(raw, 3), 'resolution_s': 1, 'round_trip_s': round(t1 - t0, 3),
+            'measured_utc': iso(now())}
+
+
 def ledger_path(experiment_id):
     return QUOTES / f'{experiment_id}.json'
 
@@ -91,8 +120,10 @@ def capture(a):
     if existing:
         sys.exit(f'{a.experiment_id} already has a {a.role} pre capture ({existing["run_id"]}, exit {existing["exit_code"]}). '
                  'Do not substitute another.')
-    offset = clock_offset(a.host)
-    cmd = ['ssh', '-o', 'BatchMode=yes', a.host, a.capture_cmd, '--experiment-id', a.experiment_id, '--phase', 'pre']
+    worker = a.host == 'worker'
+    offset = worker_clock_offset() if worker else clock_offset(a.host)
+    cmd = ([sys.executable, str(WORKER_CLIENT)] if worker else ['ssh', '-o', 'BatchMode=yes', a.host, a.capture_cmd])
+    cmd += ['--experiment-id', a.experiment_id, '--phase', 'pre']
     for m in a.model:
         cmd += ['--model', m]
     done = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
@@ -103,7 +134,8 @@ def capture(a):
         src = pathlib.Path(parsed['manifest']).parent
         dest = CAPTURES / 'experiments' / a.experiment_id
         dest.mkdir(parents=True, exist_ok=True)
-        subprocess.run(['rsync', '-a', f'{a.host}:{src}', str(dest) + '/'], check=True, timeout=300)
+        source = str(src) if worker else f'{a.host}:{src}'
+        subprocess.run(['rsync', '-a', source, str(dest) + '/'], check=True, timeout=300)
         attach += ['--manifest-copy', str(dest / src.name / 'manifest.json')]
     if summary.startswith('{'):
         attach += ['--summary', summary]
@@ -220,7 +252,7 @@ def main():
     c.add_argument('--experiment-id', required=True)
     c.add_argument('--model', action='append', default=[], help='exact OpenRouter catalog ID (max 8)')
     c.add_argument('--role', default='openrouter_dispatch', help='which arms this capture serves, e.g. openrouter_dispatch or block_dispatch')
-    c.add_argument('--host', default='mini', help='SSH alias of the collector host')
+    c.add_argument('--host', default='worker', help="'worker' (Cloudflare Worker client, default) or the SSH alias of a retired collector host")
     c.add_argument('--capture-cmd', default='cxy-collector/capture-experiment')
     c.set_defaults(run=capture)
     d = sub.add_parser('dispatch', help='the three Auto Code arms (paid unless --dry-run)')
