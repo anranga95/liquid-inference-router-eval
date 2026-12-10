@@ -1,0 +1,57 @@
+{
+  "experiment_id": "pytest15439-quote-01",
+  "status": "Completed 2026-12-10. Kept as the worked example of this manifest; Architect was sent by Codex's own sender, so only the three OpenRouter-side routers have runner output.",
+  "task": "pytest-dev__pytest-15439",
+  "repository": "pytest-dev/pytest",
+  "difficulty": "easy",
+  "replicate": 1,
+  "task_dir": "manifests/pytest/15439",
+  "prompt": "manifests/pytest/15439/prompt.txt",
+  "prompt_sha256": "9ec3633d4530d2c6816a5fa10a623ffc851a23da5e9a5a356852aa3211f3c3e2",
+  "base_commit": "27fd96a202cd17bbe97acca47cb3dfa10787875f",
+  "tests_sha256": "0b29d23315ccaa4f0aed28d4b704dfa377e18dc134649afa698e7e384c818ed9",
+  "grader_image": "cvi/pytest-15439:grader@sha256:52e7dc7f3eabbf2e7b65fc567182b7203ae29a161d17221809fc480a51ec3dca",
+  "production_prefix": "src/",
+  "review": {
+    "baseline": "baseline/pytest-15439",
+    "title": "pytest 15439",
+    "commit_message": "Submit fixture lifecycle candidate",
+    "body_file": "manifests/pytest/15439/task.md"
+  },
+  "approval": {
+    "total_usd": 16.5,
+    "source": "block.json approved_usd ($7.00, 2026-12-10 05:28 UTC) and router-arms.json approved_usd ($9.50, 2026-12-10 19:05 UTC)"
+  },
+  "routers": {
+    "auto-code": {
+      "approved_usd": 3.5
+    },
+    "jev-router": {
+      "approved_usd": 4.5
+    },
+    "pareto-code": {
+      "approved_usd": 3.75
+    }
+  },
+  "captures": {
+    "router_candidates": [
+      "anthropic/claude-opus-5.5",
+      "anthropic/claude-sonnet-5.5",
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna",
+      "x-ai/grok-4.7",
+      "openai/gpt-6.1-terra",
+      "google/gemini-4-carbon"
+    ],
+    "block_dispatch": [
+      "google/gemini-4-neon",
+      "openai/gpt-6.2-sol",
+      "google/gemini-4-hydrogen",
+      "anthropic/claude-fable-5.2",
+      "moonshotai/kimi-k3.1-pro",
+      "deepseek/deepseek-v4.1-flash-1017",
+      "meta/muse-wonder",
+      "z-ai/glm-5.3-flash"
+    ]
+  }
+}

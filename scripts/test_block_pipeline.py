@@ -1,0 +1,96 @@
+"""Offline tests for the block manifest checks and the post-dispatch pipeline. Nothing here sends a request."""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import block_pipeline as bp  # noqa: E402
+import start_block  # noqa: E402
+
+DIFF = 'diff --git a/src/pkg/mod.py b/src/pkg/mod.py\n--- a/src/pkg/mod.py\n+++ b/src/pkg/mod.py\n@@ -1 +1 @@\n-old\n+new\n'
+
+
+def manifest(**over):
+    m = {'approval': {'total_usd': 7.0, 'source': 'user, 2026-12-11'}, 'captures': {'block_dispatch': ['a/b']},
+         'routers': {'auto-code': {'approved_usd': 3.5},
+                     'architect': {'approved_usd': 3.5, 'arm_caps': {'premium': 2.24, 'cheapest': 0.42, 'balanced': 0.42, 'economy': 0.42}}}}
+    m.update(over)
+    return m
+
+
+class Extraction(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        (self.root / 'base/src/pkg').mkdir(parents=True)
+        (self.root / 'base/src/pkg/mod.py').write_text('old\n')
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_case(self, content):
+        raw = self.root / 'r.raw'
+        raw.write_text(content if content.startswith('Timeout') else json.dumps({'choices': [{'message': {'content': content}}]}))
+        return bp.extract_one('x', raw, self.root / 'patches', 'src/', self.root / 'base')
+
+    def test_first_fenced_diff_on_production_paths_that_applies(self):
+        r = self.run_case('Here.\n```diff\n' + DIFF + '```\n```diff\nignored second block\n```')
+        self.assertEqual((r['status'], r['paths']), ('applicable', ['src/pkg/mod.py']))
+        self.assertEqual((self.root / 'patches/x.diff').read_text(), DIFF)
+
+    def test_each_failure_has_its_own_status(self):
+        self.assertEqual(self.run_case('')['status'], 'empty_response')
+        self.assertEqual(self.run_case('no patch')['status'], 'no_diff_block')
+        self.assertEqual(self.run_case("TimeoutError('timed out')")['status'], 'unreadable_response')
+        self.assertEqual(self.run_case('```diff\n' + DIFF.replace('-old', '-missing') + '```')['status'], 'apply_failed')
+
+    def test_a_patch_touching_tests_or_other_trees_is_rejected_whole(self):
+        for path in ('src/pkg/test_mod.py', 'testing/test_x.py', 'docs/x.rst'):
+            r = self.run_case('```diff\n' + DIFF + DIFF.replace('src/pkg/mod.py', path) + '```')
+            self.assertEqual((r['status'], r['bad']), ('non_production_paths', [path]))
+
+
+class ManifestChecks(unittest.TestCase):
+    def test_a_complete_manifest_passes(self):
+        self.assertEqual(start_block.check(manifest()), [])
+
+    def test_nothing_starts_without_a_recorded_approval(self):
+        self.assertTrue(any('approval.source' in p for p in start_block.check(manifest(approval={'total_usd': 7.0}))))
+        self.assertTrue(any('no approved_usd' in p for p in start_block.check(manifest(routers={'jev-router': {}}))))
+
+    def test_router_figures_cannot_exceed_the_approved_total(self):
+        self.assertTrue(any('over approval.total_usd' in p for p in start_block.check(manifest(approval={'total_usd': 5.0, 'source': 'user'}))))
+
+    def test_architect_needs_four_caps_within_its_figure(self):
+        over = manifest(routers={'architect': {'approved_usd': 3.0, 'arm_caps': {'premium': 2.24, 'cheapest': 0.42, 'balanced': 0.42, 'economy': 0.42}}})
+        three = manifest(routers={'architect': {'approved_usd': 3.5, 'arm_caps': {'premium': 2.24, 'cheapest': 0.42, 'balanced': 0.42}}})
+        self.assertTrue(any('arm_caps' in p for p in start_block.check(over)))
+        self.assertTrue(any('arm_caps' in p for p in start_block.check(three)))
+
+    def test_capture_limits(self):
+        self.assertTrue(any('eight' in p for p in start_block.check(manifest(captures={'block_dispatch': ['a/b'] * 9}))))
+        self.assertTrue(any('block_dispatch is missing' in p for p in start_block.check(manifest(captures={}))))
+
+
+class Observed(unittest.TestCase):
+    def test_architect_timeout_has_no_model_and_an_unknown_bill(self):
+        o = bp.observed('architect', {'session_id': 'abc', 'exchange_charge_usd': None, 'buyer_cap_usd': 0.42}, {})
+        self.assertEqual((o['model'], o['settled_usd'], o['fees_usd'], o['request_id']), (None, None, None, 'abc'))
+
+    def test_architect_receipt_fields(self):
+        body = {'model': 'm', 'exchange': {'provider_slug': 'p', 'finish_reason': 'stop', 'usage': {'prompt_tokens': 10, 'completion_tokens': 5, 'reasoning_tokens': 2, 'cached_tokens': 0},
+                                           'charge': {'total_usd': 0.0, 'fee_usd': 0.0, 'credits_usd': 0.0}}}
+        o = bp.observed('architect', {'session_id': 'abc', 'exchange_charge_usd': 0.0}, body)
+        self.assertEqual((o['model'], o['provider'], o['input_tokens'], o['reasoning_tokens'], o['settled_usd']), ('m', 'p', 10, 2, 0.0))  # a settled zero is a bill
+
+    def test_openrouter_bill_falls_back_to_usage_cost_and_says_so(self):
+        o = bp.observed('jev-router', {'generation_record': None, 'generation_id': 'gen-1'}, {'model': 'x/y', 'usage': {'cost': 0.3}})
+        self.assertEqual(o['settled_usd'], 0.3)
+        self.assertIn('generation record was not available', o['bill_basis'])
+        self.assertIsNone(bp.observed('jev-router', {'generation_record': None}, {})['settled_usd'])
+
+
+if __name__ == '__main__':
+    unittest.main()

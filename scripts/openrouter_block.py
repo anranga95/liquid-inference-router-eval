@@ -43,6 +43,7 @@ import random
 import secrets
 import subprocess
 import sys
+import threading
 import time
 from datetime import datetime, timezone
 
@@ -72,10 +73,12 @@ ROUTERS = {
     'cloudflare-auto': {'venue': 'Cloudflare AI Gateway Auto', 'transport': 'cloudflare', 'model': 'cloudflare/auto',
                         'plugin': None, 'setting': None, 'arms': {'default': None}, 'order': 'fixed'},
     # Architect's native Auto policies. The policy is part of the model selector; the only other field is the buyer
-    # cap, which the exchange enforces per request and which is approved per block (--arm-cap). Earlier blocks sent
-    # these four in a seeded order about 250 ms apart; this runner sends arms one after another.
+    # cap, which the exchange enforces per request and which is approved per block (--arm-cap). As in earlier blocks
+    # the four go out together, 250 ms apart in a seeded order: the caps already bound the spend, so there is no
+    # between-arm stop to wait for, and public asks expire within minutes.
     'architect': {'venue': 'Architect', 'transport': 'architect', 'model': 'architect.auto', 'plugin': None, 'setting': None,
-                  'arms': {'cheapest': None, 'economy': None, 'balanced': None, 'premium': None}, 'order': 'shuffle'},
+                  'arms': {'cheapest': None, 'economy': None, 'balanced': None, 'premium': None}, 'order': 'shuffle',
+                  'stagger_s': 0.25},
 }
 PROBE_PROMPT = 'Reply with ok'
 PROBE_MAX_TOKENS = 64
@@ -468,13 +471,9 @@ def dispatch(a):
     block_path.write_text(json.dumps(block, indent=2))
 
     usage0 = key_usage(router)
-    for label in order:
-        delta = None if usage0 is None else key_usage(router) - usage0
-        spent = exposure(block['arms'].values(), delta)
-        if spent['usd'] is None or spent['usd'] + spent_before >= a.approved_usd:
-            block['stopped'] = (f"approved exposure reached or unverifiable before {label}: "
-                                f"{'unknown' if spent['usd'] is None else '$%.6f' % (spent['usd'] + spent_before)} ({spent['basis']})")
-            break
+    lock = threading.Lock()
+
+    def run_arm(label):
         try:  # a second session cannot claim the same cell
             claim = os.open(out / f'{label}.claim', os.O_CREAT | os.O_EXCL | os.O_WRONLY)
         except FileExistsError:
@@ -488,12 +487,33 @@ def dispatch(a):
         r, extra = send(router, body, session_id=session_id)
         with open(out / 'responses' / f'{label}.{session_id}.raw', 'xb') as f:  # unique name, written once
             f.write(r['raw'])
-        block['arms'][label] = arm_entry(router, label, body, r, extra, quote, t, session_id, a.experiment_id)
-        block_path.write_text(json.dumps(block, indent=2))
-        usd, source = arm_bill(block['arms'][label])
+        entry = arm_entry(router, label, body, r, extra, quote, t, session_id, a.experiment_id)
+        with lock:
+            block['arms'][label] = entry
+            block_path.write_text(json.dumps(block, indent=2))
+        usd, source = arm_bill(entry)
         print(json.dumps({'router': router, 'arm': label, 'status': r['status'], 'request': extra.get('request_id'),
                           'quote': quote['quote_evidence_at_dispatch'], 'billed': usd if usd is not None else 'unknown',
-                          'bill_source': source}))
+                          'bill_source': source}), flush=True)
+
+    stagger = ROUTERS[router].get('stagger_s')
+    if stagger is not None:  # all arms together; each request carries its own hard cap
+        threads = []
+        for label in order:
+            threads.append(threading.Thread(target=run_arm, args=(label,)))
+            threads[-1].start()
+            time.sleep(stagger)
+        for th in threads:
+            th.join()
+    else:
+        for label in order:
+            delta = None if usage0 is None else key_usage(router) - usage0
+            spent = exposure(block['arms'].values(), delta)
+            if spent['usd'] is None or spent['usd'] + spent_before >= a.approved_usd:
+                block['stopped'] = (f"approved exposure reached or unverifiable before {label}: "
+                                    f"{'unknown' if spent['usd'] is None else '$%.6f' % (spent['usd'] + spent_before)} ({spent['basis']})")
+                break
+            run_arm(label)
     if usage0 is not None:
         block['key_usage_delta_usd'] = key_usage(router) - usage0
     block['exposure'] = exposure(block['arms'].values(), block.get('key_usage_delta_usd'))

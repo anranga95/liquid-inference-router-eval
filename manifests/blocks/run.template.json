@@ -1,0 +1,35 @@
+{
+  "experiment_id": "<task>-quote-<nn>",
+  "status": "Planned. Not approved.",
+  "task": "<SWE-bench style task ID, e.g. pytest-dev__pytest-15439>",
+  "repository": "<owner/repo>",
+  "difficulty": "<easy | medium | hard>",
+  "replicate": 1,
+  "task_dir": "manifests/<repo>/<number>",
+  "prompt": "manifests/<repo>/<number>/prompt.txt",
+  "prompt_sha256": "<sha256 of the prompt bytes>",
+  "base_commit": "<pinned base>",
+  "tests_sha256": "<sha256 of json.dumps(grader-spec.json, indent=1)>",
+  "grader_image": "<contents of grader-image.txt>",
+  "production_prefix": "src/",
+  "review": {
+    "baseline": "baseline/<task>",
+    "title": "<task> <number>",
+    "commit_message": "Submit candidate patch",
+    "body_file": "manifests/<repo>/<number>/task.md"
+  },
+  "approval": {
+    "total_usd": 0,
+    "source": ""
+  },
+  "routers": {
+    "architect": {"approved_usd": 0, "arm_caps": {"premium": 0, "cheapest": 0, "balanced": 0, "economy": 0}},
+    "auto-code": {"approved_usd": 0},
+    "jev-router": {"approved_usd": 0},
+    "pareto-code": {"approved_usd": 0}
+  },
+  "captures": {
+    "block_dispatch": ["<up to eight exact OpenRouter model IDs for endpoint panels>"],
+    "router_candidates": []
+  }
+}
