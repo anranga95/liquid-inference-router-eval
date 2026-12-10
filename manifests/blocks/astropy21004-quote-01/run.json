@@ -1,6 +1,6 @@
 {
   "experiment_id": "astropy21004-quote-01",
-  "status": "Proposed 2026-12-10. Not approved: no paid request may be sent until the user names a figure.",
+  "status": "Approved 2026-12-10T22:03Z ($15.25). Started by scripts/start_block.py.",
   "purpose": "First block on astropy/astropy#21004, the next task in the pre-registered draw after pytest 15439, which every router solved. Same venues, arms, Architect buyer caps and quote panels as pytest15439-quote-02.",
   "task": "astropy__astropy-21004",
   "repository": "astropy/astropy",
@@ -20,8 +20,8 @@
     "body_file": "manifests/astropy/21004/task.md"
   },
   "approval": {
-    "total_usd": 0,
-    "source": ""
+    "total_usd": 15.25,
+    "source": "User in chat, 2026-12-10T22:03Z: 'Approve $15.25' (proposed split: Architect $3.50 with caps premium 2.24, cheapest/balanced/economy 0.42 each; Auto Code $3.50; Jev Router $4.50; Pareto Code $3.75)"
   },
   "routers": {
     "architect": {
@@ -32,19 +32,19 @@
         "balanced": 0.42,
         "economy": 0.42
       },
-      "approved_usd": 0
+      "approved_usd": 3.5
     },
     "auto-code": {
       "proposed_usd": 3.5,
-      "approved_usd": 0
+      "approved_usd": 3.5
     },
     "jev-router": {
       "proposed_usd": 4.5,
-      "approved_usd": 0
+      "approved_usd": 4.5
     },
     "pareto-code": {
       "proposed_usd": 3.75,
-      "approved_usd": 0
+      "approved_usd": 3.75
     }
   },
   "captures": {

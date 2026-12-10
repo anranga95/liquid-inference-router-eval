@@ -1,6 +1,6 @@
 # astropy 21004 · quote-linked block, replicate 1
 
-**Status: proposed, not approved.** No paid request until the user names a figure.
+**Status: approved $15.25 by the user; started by `start_block.py`.**
 
 ## Why this task
 
