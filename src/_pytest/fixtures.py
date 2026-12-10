@@ -1282,11 +1282,16 @@ class FixtureDef(Generic[FixtureValue]):
         # We make sure to do this after checking for cached value to avoid
         # adding our finalizer multiple times. (#12135)
         finalizer = functools.partial(self.finish, request=request)
-        # Function-scoped fixtures are always torn down by SetupState at the end
-        # of each test, before any higher-scoped fixture can be torn down or
-        # invalidated, so registering with requested fixtures is not needed and
-        # would only accumulate finalizers on them (#4871).
-        if self._scope is not Scope.Function:
+        # Function-scoped fixtures (executed with a function-scoped request) are
+        # always torn down by SetupState at the end of each test, before any
+        # higher-scoped fixture can be torn down or invalidated, so registering
+        # with requested fixtures is not needed and would only accumulate
+        # finalizers on them (#4871).
+        # Note that the effective request scope may differ from the declared
+        # fixture scope, e.g. when promoted via indirect parametrization with an
+        # explicit ``scope``; in that case the fixture is cached across tests and
+        # must be finalized when a requested fixture is torn down.
+        if self._scope is not Scope.Function or request._scope is not Scope.Function:
             for parent_fixture in requested_fixtures_that_should_finalize_us:
                 parent_fixture.addfinalizer(finalizer)
 
