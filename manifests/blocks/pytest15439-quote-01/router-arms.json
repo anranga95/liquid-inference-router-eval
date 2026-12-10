@@ -166,5 +166,12 @@
       "raw_sha256": "49fc511e8c2f535aca000e91ccb5b142fab563a27e11c4680ca2144805fc6ae9"
     }
   },
-  "identifier_checks_total_usd": 0.00014465
+  "identifier_checks_total_usd": 0.00014465,
+  "operator": {
+    "openrouter_side": "the router-arms Claude session, from worktree OpenRouter/router-arms-block",
+    "covers": "both captures (router_candidates at T minus 310 s, block_dispatch at T) and the Auto Code, Jev Router and Pareto Code arms",
+    "source": "user in Claude chat (router-arms session), 2026-12-10 19:13 UTC: \"Yes, run all here\", answering whether this session should take both captures and run all OpenRouter arms, Auto Code included",
+    "auto_code_budget": "the $3.50 approved in block.json; not part of the $9.50",
+    "note": "The chat that planned the Auto Code arms must not also dispatch them. Codex still runs the four Architect arms and needs the same T."
+  }
 }

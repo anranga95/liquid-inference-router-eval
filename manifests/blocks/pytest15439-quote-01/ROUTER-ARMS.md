@@ -138,7 +138,7 @@ At 10k output tokens the seven arms would cost about $1.50 in total. The caps ar
    - An API token with **AI Gateway Run** and **AI Gateway Read**. These permissions cover every gateway in the account.
    - `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_GATEWAY_ID` and `CLOUDFLARE_API_TOKEN` in `~/.config/cloudflare-aig.env`.
    If this is not ready the six OpenRouter arms run and Cloudflare is recorded as not run.
-3. **A start time T agreed with Codex.** `main` currently says paid dispatch is on hold for both operators and the 05:34 UTC proposal expired.
+3. **A start time T agreed with Codex.** `main` currently says paid dispatch is on hold for both operators and the 05:34 UTC proposal expired. On 2026-12-10 at 19:13 UTC the user said this session takes both captures and runs every OpenRouter arm, Auto Code included (under the $3.50 approved in [block.json](block.json)). Codex still runs the four Architect arms.
 4. **A dedicated OpenRouter key**, if available. The current key is shared with another project; spend is reconciled per generation either way.
 
 ## What done looks like
