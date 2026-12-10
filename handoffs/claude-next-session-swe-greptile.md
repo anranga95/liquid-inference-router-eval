@@ -106,7 +106,7 @@ Findings worth analysing:
 - **Gemini 4 Hydrogen fails `test_roundtrip[True]` in both replicates.**
 - **Gemini 4 Neon is deterministic here.** Its replicate 2 high patch is byte-identical to its replicate 1 low and medium patches.
 - **The router's choice of model drives the bill, not the tier name.** Medium (Hydrogen) was the cheapest arm, and low (Muse Wonder) was cheaper than high (Neon). Reasoning tokens explain the bills. These runs cannot establish causes.
-- **Architect economy has timed out on 3 of its 6 Astropy cells.**
+- **Architect has timed out (HTTP 524) on 3 of its 12 Astropy cells:** 14369 economy, 14369 premium and quote-02 economy, all with unknown charges. Economy timed out on 2 of its 3 Astropy cells. (Corrected: this line first said economy timed out on 3 of 6.)
 
 ## Open items
 
