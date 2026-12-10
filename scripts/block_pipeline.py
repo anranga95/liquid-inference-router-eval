@@ -295,7 +295,8 @@ def records(b, a):
         gr = load(b.work / 'grades' / b.number / f'{label}.json')
         applied = bool(gr) and gr.get('candidate_apply') == 'ok'
         if a_['http_status'] != 200:
-            status = f"HTTP {a_['http_status']}" if a_['http_status'] else 'No response (timeout or network error); not graded'
+            status = (f"HTTP {a_['http_status']}" + (' timeout' if a_['http_status'] == 524 else '')  # 524: Cloudflare's origin timeout
+                      if a_['http_status'] else 'No response (timeout or network error); not graded')
         else:
             status = STATUS.get(pa.get('status'), pa.get('status') or 'Not extracted')
         rv, pr = revs.get(label, {}), prs.get(label, {})

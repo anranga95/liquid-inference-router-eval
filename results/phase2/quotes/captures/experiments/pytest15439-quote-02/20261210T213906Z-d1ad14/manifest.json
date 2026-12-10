@@ -1,0 +1,554 @@
+{
+  "schema_version": 1,
+  "capture_kind": "experiment",
+  "collector": "cloudflare-worker",
+  "experiment_id": "pytest15439-quote-02",
+  "phase": "pre",
+  "run_id": "20261210T213906Z-d1ad14",
+  "requested_utc": "2026-12-10T21:39:06.350000+00:00",
+  "completed_utc": "2026-12-10T21:39:13.197000+00:00",
+  "data_kind": "advertised_quotes_not_execution",
+  "models": [
+    "google/gemini-4-neon",
+    "openai/gpt-6.2-sol",
+    "google/gemini-4-hydrogen",
+    "anthropic/claude-fable-5.2",
+    "moonshotai/kimi-k3.1-pro",
+    "deepseek/deepseek-v4.1-flash-1017",
+    "meta/muse-wonder",
+    "z-ai/glm-5.3-flash"
+  ],
+  "capture_complete": true,
+  "next_experiment_eligible_utc": "2026-12-10T21:44:06.350000+00:00",
+  "feeds": [
+    {
+      "capture_kind": "experiment",
+      "collector": "cloudflare-worker",
+      "experiment_id": "pytest15439-quote-02",
+      "phase": "pre",
+      "run_id": "20261210T213906Z-d1ad14",
+      "scheduled_utc": "2026-12-10T21:39:06.350000+00:00",
+      "feed": "liquid",
+      "cadence": "text",
+      "url": "https://router.inference.ai.exchange/v1/exchange/offers",
+      "outcome": "saved",
+      "error_kind": null,
+      "error": null,
+      "http_status": 200,
+      "final_url": "https://router.inference.ai.exchange/v1/exchange/offers",
+      "headers": {
+        "date": "Thu, 10 Dec 2026 21:39:06 GMT",
+        "cache-control": "public, max-age=15, s-maxage=60, stale-while-revalidate=300",
+        "content-type": "application/json",
+        "content-length": "578612",
+        "cf-cache-status": "DYNAMIC"
+      },
+      "request_started_utc": "2026-12-10T21:39:06.841000+00:00",
+      "received_utc": "2026-12-10T21:39:07.062000+00:00",
+      "elapsed_s": 0.221,
+      "attempts": [
+        {
+          "started_utc": "2026-12-10T21:39:06.841000+00:00",
+          "received_utc": "2026-12-10T21:39:07.062000+00:00",
+          "elapsed_s": 0.221,
+          "status": 200,
+          "final_url": "https://router.inference.ai.exchange/v1/exchange/offers",
+          "headers": {
+            "date": "Thu, 10 Dec 2026 21:39:06 GMT",
+            "cache-control": "public, max-age=15, s-maxage=60, stale-while-revalidate=300",
+            "content-type": "application/json",
+            "content-length": "578612",
+            "cf-cache-status": "DYNAMIC"
+          },
+          "bytes": 578612,
+          "kind": "ok",
+          "error": null,
+          "retry_after_s": null
+        }
+      ],
+      "rows": 908,
+      "file": "experiments/pytest15439-quote-02/20261210T213906Z-d1ad14/books/2026-12-10/213907062000-liquid.json.gz",
+      "next_eligible_utc": null,
+      "consecutive_failures": 0,
+      "sha256": "62123b4e3299b539089b540c0e3c58e64c040e81e4e93041eb8548d32950fb5d"
+    },
+    {
+      "capture_kind": "experiment",
+      "collector": "cloudflare-worker",
+      "experiment_id": "pytest15439-quote-02",
+      "phase": "pre",
+      "run_id": "20261210T213906Z-d1ad14",
+      "scheduled_utc": "2026-12-10T21:39:06.350000+00:00",
+      "feed": "openrouter",
+      "cadence": "text",
+      "url": "https://openrouter.ai/api/v1/models",
+      "outcome": "saved",
+      "error_kind": null,
+      "error": null,
+      "http_status": 200,
+      "final_url": "https://openrouter.ai/api/v1/models",
+      "headers": {
+        "date": "Thu, 10 Dec 2026 21:39:07 GMT",
+        "age": "118",
+        "cache-control": "public, max-age=120, stale-while-revalidate=3600, stale-if-error=3600",
+        "content-type": "application/json",
+        "cf-cache-status": "HIT"
+      },
+      "request_started_utc": "2026-12-10T21:39:07.232000+00:00",
+      "received_utc": "2026-12-10T21:39:07.249000+00:00",
+      "elapsed_s": 0.017,
+      "attempts": [
+        {
+          "started_utc": "2026-12-10T21:39:07.232000+00:00",
+          "received_utc": "2026-12-10T21:39:07.249000+00:00",
+          "elapsed_s": 0.017,
+          "status": 200,
+          "final_url": "https://openrouter.ai/api/v1/models",
+          "headers": {
+            "date": "Thu, 10 Dec 2026 21:39:07 GMT",
+            "age": "118",
+            "cache-control": "public, max-age=120, stale-while-revalidate=3600, stale-if-error=3600",
+            "content-type": "application/json",
+            "cf-cache-status": "HIT"
+          },
+          "bytes": 940799,
+          "kind": "ok",
+          "error": null,
+          "retry_after_s": null
+        }
+      ],
+      "rows": 474,
+      "file": "experiments/pytest15439-quote-02/20261210T213906Z-d1ad14/books/2026-12-10/213907249000-openrouter.json.gz",
+      "next_eligible_utc": null,
+      "consecutive_failures": 0,
+      "sha256": "f892a2cff78daa5ef52500420e03b50d235d72761a178604ef25ce0e4fd06dac"
+    },
+    {
+      "capture_kind": "experiment",
+      "collector": "cloudflare-worker",
+      "experiment_id": "pytest15439-quote-02",
+      "phase": "pre",
+      "run_id": "20261210T213906Z-d1ad14",
+      "scheduled_utc": "2026-12-10T21:39:06.350000+00:00",
+      "feed": "vercel",
+      "cadence": "text",
+      "url": "https://ai-gateway.vercel.sh/v1/models",
+      "outcome": "saved",
+      "error_kind": null,
+      "error": null,
+      "http_status": 200,
+      "final_url": "https://ai-gateway.vercel.sh/v1/models",
+      "headers": {
+        "date": "Thu, 10 Dec 2026 21:39:07 GMT",
+        "age": "183",
+        "cache-control": "public",
+        "content-type": "application/json",
+        "cf-cache-status": "DYNAMIC"
+      },
+      "request_started_utc": "2026-12-10T21:39:07.505000+00:00",
+      "received_utc": "2026-12-10T21:39:07.757000+00:00",
+      "elapsed_s": 0.252,
+      "attempts": [
+        {
+          "started_utc": "2026-12-10T21:39:07.505000+00:00",
+          "received_utc": "2026-12-10T21:39:07.757000+00:00",
+          "elapsed_s": 0.252,
+          "status": 200,
+          "final_url": "https://ai-gateway.vercel.sh/v1/models",
+          "headers": {
+            "date": "Thu, 10 Dec 2026 21:39:07 GMT",
+            "age": "183",
+            "cache-control": "public",
+            "content-type": "application/json",
+            "cf-cache-status": "DYNAMIC"
+          },
+          "bytes": 611710,
+          "kind": "ok",
+          "error": null,
+          "retry_after_s": null
+        }
+      ],
+      "rows": 537,
+      "file": "experiments/pytest15439-quote-02/20261210T213906Z-d1ad14/books/2026-12-10/213907757000-vercel.json.gz",
+      "next_eligible_utc": null,
+      "consecutive_failures": 0,
+      "sha256": "4c93ab957b95e8e00bdfe4fea706ec69d1d5486f7bace9c06c0d2c114c05c120"
+    },
+    {
+      "capture_kind": "experiment",
+      "collector": "cloudflare-worker",
+      "experiment_id": "pytest15439-quote-02",
+      "phase": "pre",
+      "run_id": "20261210T213906Z-d1ad14",
+      "scheduled_utc": "2026-12-10T21:39:06.350000+00:00",
+      "feed": "openrouter-google_gemini-4-neon",
+      "cadence": "text",
+      "url": "https://openrouter.ai/api/v1/models/google/gemini-4-neon/endpoints",
+      "outcome": "saved",
+      "error_kind": null,
+      "error": null,
+      "http_status": 200,
+      "final_url": "https://openrouter.ai/api/v1/models/google/gemini-4-neon/endpoints",
+      "headers": {
+        "date": "Thu, 10 Dec 2026 21:39:07 GMT",
+        "cache-control": "private, no-store",
+        "content-type": "application/json"
+      },
+      "request_started_utc": "2026-12-10T21:39:07.940000+00:00",
+      "received_utc": "2026-12-10T21:39:07.952000+00:00",
+      "elapsed_s": 0.012,
+      "attempts": [
+        {
+          "started_utc": "2026-12-10T21:39:07.940000+00:00",
+          "received_utc": "2026-12-10T21:39:07.952000+00:00",
+          "elapsed_s": 0.012,
+          "status": 200,
+          "final_url": "https://openrouter.ai/api/v1/models/google/gemini-4-neon/endpoints",
+          "headers": {
+            "date": "Thu, 10 Dec 2026 21:39:07 GMT",
+            "cache-control": "private, no-store",
+            "content-type": "application/json"
+          },
+          "bytes": 6544,
+          "kind": "ok",
+          "error": null,
+          "retry_after_s": null
+        }
+      ],
+      "rows": 5,
+      "file": "experiments/pytest15439-quote-02/20261210T213906Z-d1ad14/books/2026-12-10/213907952000-openrouter-google_gemini-4-neon.json.gz",
+      "next_eligible_utc": null,
+      "consecutive_failures": 0,
+      "sha256": "5504e28e0672c79cca2980f266a16780ab62002d33fe663002ad1b7ab4c38622"
+    },
+    {
+      "capture_kind": "experiment",
+      "collector": "cloudflare-worker",
+      "experiment_id": "pytest15439-quote-02",
+      "phase": "pre",
+      "run_id": "20261210T213906Z-d1ad14",
+      "scheduled_utc": "2026-12-10T21:39:06.350000+00:00",
+      "feed": "openrouter-openai_gpt-6.2-sol",
+      "cadence": "text",
+      "url": "https://openrouter.ai/api/v1/models/openai/gpt-6.2-sol/endpoints",
+      "outcome": "saved",
+      "error_kind": null,
+      "error": null,
+      "http_status": 200,
+      "final_url": "https://openrouter.ai/api/v1/models/openai/gpt-6.2-sol/endpoints",
+      "headers": {
+        "date": "Thu, 10 Dec 2026 21:39:08 GMT",
+        "cache-control": "private, no-store",
+        "content-type": "application/json"
+      },
+      "request_started_utc": "2026-12-10T21:39:08.650000+00:00",
+      "received_utc": "2026-12-10T21:39:08.664000+00:00",
+      "elapsed_s": 0.014,
+      "attempts": [
+        {
+          "started_utc": "2026-12-10T21:39:08.650000+00:00",
+          "received_utc": "2026-12-10T21:39:08.664000+00:00",
+          "elapsed_s": 0.014,
+          "status": 200,
+          "final_url": "https://openrouter.ai/api/v1/models/openai/gpt-6.2-sol/endpoints",
+          "headers": {
+            "date": "Thu, 10 Dec 2026 21:39:08 GMT",
+            "cache-control": "private, no-store",
+            "content-type": "application/json"
+          },
+          "bytes": 7803,
+          "kind": "ok",
+          "error": null,
+          "retry_after_s": null
+        }
+      ],
+      "rows": 6,
+      "file": "experiments/pytest15439-quote-02/20261210T213906Z-d1ad14/books/2026-12-10/213908664000-openrouter-openai_gpt-6.2-sol.json.gz",
+      "next_eligible_utc": null,
+      "consecutive_failures": 0,
+      "sha256": "112f8d7e415a6486a3c86ec87f5be8d62dc1e7754f1b30041f3d39218fc666de"
+    },
+    {
+      "capture_kind": "experiment",
+      "collector": "cloudflare-worker",
+      "experiment_id": "pytest15439-quote-02",
+      "phase": "pre",
+      "run_id": "20261210T213906Z-d1ad14",
+      "scheduled_utc": "2026-12-10T21:39:06.350000+00:00",
+      "feed": "openrouter-google_gemini-4-hydrogen",
+      "cadence": "text",
+      "url": "https://openrouter.ai/api/v1/models/google/gemini-4-hydrogen/endpoints",
+      "outcome": "saved",
+      "error_kind": null,
+      "error": null,
+      "http_status": 200,
+      "final_url": "https://openrouter.ai/api/v1/models/google/gemini-4-hydrogen/endpoints",
+      "headers": {
+        "date": "Thu, 10 Dec 2026 21:39:08 GMT",
+        "cache-control": "private, no-store",
+        "content-type": "application/json"
+      },
+      "request_started_utc": "2026-12-10T21:39:09.347000+00:00",
+      "received_utc": "2026-12-10T21:39:09.363000+00:00",
+      "elapsed_s": 0.016,
+      "attempts": [
+        {
+          "started_utc": "2026-12-10T21:39:09.347000+00:00",
+          "received_utc": "2026-12-10T21:39:09.363000+00:00",
+          "elapsed_s": 0.016,
+          "status": 200,
+          "final_url": "https://openrouter.ai/api/v1/models/google/gemini-4-hydrogen/endpoints",
+          "headers": {
+            "date": "Thu, 10 Dec 2026 21:39:08 GMT",
+            "cache-control": "private, no-store",
+            "content-type": "application/json"
+          },
+          "bytes": 6686,
+          "kind": "ok",
+          "error": null,
+          "retry_after_s": null
+        }
+      ],
+      "rows": 5,
+      "file": "experiments/pytest15439-quote-02/20261210T213906Z-d1ad14/books/2026-12-10/213909363000-openrouter-google_gemini-4-hydrogen.json.gz",
+      "next_eligible_utc": null,
+      "consecutive_failures": 0,
+      "sha256": "43812b9408a58bf840e7faea6fbf64a360cfdb0e0e4d61cf0ad802a50c54155b"
+    },
+    {
+      "capture_kind": "experiment",
+      "collector": "cloudflare-worker",
+      "experiment_id": "pytest15439-quote-02",
+      "phase": "pre",
+      "run_id": "20261210T213906Z-d1ad14",
+      "scheduled_utc": "2026-12-10T21:39:06.350000+00:00",
+      "feed": "openrouter-anthropic_claude-fable-5.2",
+      "cadence": "text",
+      "url": "https://openrouter.ai/api/v1/models/anthropic/claude-fable-5.2/endpoints",
+      "outcome": "saved",
+      "error_kind": null,
+      "error": null,
+      "http_status": 200,
+      "final_url": "https://openrouter.ai/api/v1/models/anthropic/claude-fable-5.2/endpoints",
+      "headers": {
+        "date": "Thu, 10 Dec 2026 21:39:09 GMT",
+        "cache-control": "private, no-store",
+        "content-type": "application/json"
+      },
+      "request_started_utc": "2026-12-10T21:39:10.026000+00:00",
+      "received_utc": "2026-12-10T21:39:10.037000+00:00",
+      "elapsed_s": 0.011,
+      "attempts": [
+        {
+          "started_utc": "2026-12-10T21:39:10.026000+00:00",
+          "received_utc": "2026-12-10T21:39:10.037000+00:00",
+          "elapsed_s": 0.011,
+          "status": 200,
+          "final_url": "https://openrouter.ai/api/v1/models/anthropic/claude-fable-5.2/endpoints",
+          "headers": {
+            "date": "Thu, 10 Dec 2026 21:39:09 GMT",
+            "cache-control": "private, no-store",
+            "content-type": "application/json"
+          },
+          "bytes": 5271,
+          "kind": "ok",
+          "error": null,
+          "retry_after_s": null
+        }
+      ],
+      "rows": 4,
+      "file": "experiments/pytest15439-quote-02/20261210T213906Z-d1ad14/books/2026-12-10/213910037000-openrouter-anthropic_claude-fable-5.2.json.gz",
+      "next_eligible_utc": null,
+      "consecutive_failures": 0,
+      "sha256": "4b6a2dd80533cb3659176e4fa2340f618ccbcbe511b2ad114ca483523fcf27ce"
+    },
+    {
+      "capture_kind": "experiment",
+      "collector": "cloudflare-worker",
+      "experiment_id": "pytest15439-quote-02",
+      "phase": "pre",
+      "run_id": "20261210T213906Z-d1ad14",
+      "scheduled_utc": "2026-12-10T21:39:06.350000+00:00",
+      "feed": "openrouter-moonshotai_kimi-k3.1-pro",
+      "cadence": "text",
+      "url": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro/endpoints",
+      "outcome": "saved",
+      "error_kind": null,
+      "error": null,
+      "http_status": 200,
+      "final_url": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro/endpoints",
+      "headers": {
+        "date": "Thu, 10 Dec 2026 21:39:10 GMT",
+        "cache-control": "private, no-store",
+        "content-type": "application/json"
+      },
+      "request_started_utc": "2026-12-10T21:39:10.552000+00:00",
+      "received_utc": "2026-12-10T21:39:10.570000+00:00",
+      "elapsed_s": 0.018,
+      "attempts": [
+        {
+          "started_utc": "2026-12-10T21:39:10.552000+00:00",
+          "received_utc": "2026-12-10T21:39:10.570000+00:00",
+          "elapsed_s": 0.018,
+          "status": 200,
+          "final_url": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro/endpoints",
+          "headers": {
+            "date": "Thu, 10 Dec 2026 21:39:10 GMT",
+            "cache-control": "private, no-store",
+            "content-type": "application/json"
+          },
+          "bytes": 41282,
+          "kind": "ok",
+          "error": null,
+          "retry_after_s": null
+        }
+      ],
+      "rows": 38,
+      "file": "experiments/pytest15439-quote-02/20261210T213906Z-d1ad14/books/2026-12-10/213910570000-openrouter-moonshotai_kimi-k3.1-pro.json.gz",
+      "next_eligible_utc": null,
+      "consecutive_failures": 0,
+      "sha256": "45843453637b92c17514779fe90a37e494dddad2b7ea544ce9564451385028a3"
+    },
+    {
+      "capture_kind": "experiment",
+      "collector": "cloudflare-worker",
+      "experiment_id": "pytest15439-quote-02",
+      "phase": "pre",
+      "run_id": "20261210T213906Z-d1ad14",
+      "scheduled_utc": "2026-12-10T21:39:06.350000+00:00",
+      "feed": "openrouter-deepseek_deepseek-v4.1-flash-1017",
+      "cadence": "text",
+      "url": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints",
+      "outcome": "saved",
+      "error_kind": null,
+      "error": null,
+      "http_status": 200,
+      "final_url": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints",
+      "headers": {
+        "date": "Thu, 10 Dec 2026 21:39:10 GMT",
+        "cache-control": "private, no-store",
+        "content-type": "application/json"
+      },
+      "request_started_utc": "2026-12-10T21:39:11.120000+00:00",
+      "received_utc": "2026-12-10T21:39:11.143000+00:00",
+      "elapsed_s": 0.023,
+      "attempts": [
+        {
+          "started_utc": "2026-12-10T21:39:11.120000+00:00",
+          "received_utc": "2026-12-10T21:39:11.143000+00:00",
+          "elapsed_s": 0.023,
+          "status": 200,
+          "final_url": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints",
+          "headers": {
+            "date": "Thu, 10 Dec 2026 21:39:10 GMT",
+            "cache-control": "private, no-store",
+            "content-type": "application/json"
+          },
+          "bytes": 69499,
+          "kind": "ok",
+          "error": null,
+          "retry_after_s": null
+        }
+      ],
+      "rows": 60,
+      "file": "experiments/pytest15439-quote-02/20261210T213906Z-d1ad14/books/2026-12-10/213911143000-openrouter-deepseek_deepseek-v4.1-flash-1017.json.gz",
+      "next_eligible_utc": null,
+      "consecutive_failures": 0,
+      "sha256": "be2a7b400a7ba3400c5b72f000f51a7393f853ff13b62f278059615323bcb5c4"
+    },
+    {
+      "capture_kind": "experiment",
+      "collector": "cloudflare-worker",
+      "experiment_id": "pytest15439-quote-02",
+      "phase": "pre",
+      "run_id": "20261210T213906Z-d1ad14",
+      "scheduled_utc": "2026-12-10T21:39:06.350000+00:00",
+      "feed": "openrouter-meta_muse-wonder",
+      "cadence": "text",
+      "url": "https://openrouter.ai/api/v1/models/meta/muse-wonder/endpoints",
+      "outcome": "saved",
+      "error_kind": null,
+      "error": null,
+      "http_status": 200,
+      "final_url": "https://openrouter.ai/api/v1/models/meta/muse-wonder/endpoints",
+      "headers": {
+        "date": "Thu, 10 Dec 2026 21:39:11 GMT",
+        "cache-control": "private, no-store",
+        "content-type": "application/json"
+      },
+      "request_started_utc": "2026-12-10T21:39:11.771000+00:00",
+      "received_utc": "2026-12-10T21:39:11.780000+00:00",
+      "elapsed_s": 0.009,
+      "attempts": [
+        {
+          "started_utc": "2026-12-10T21:39:11.771000+00:00",
+          "received_utc": "2026-12-10T21:39:11.780000+00:00",
+          "elapsed_s": 0.009,
+          "status": 200,
+          "final_url": "https://openrouter.ai/api/v1/models/meta/muse-wonder/endpoints",
+          "headers": {
+            "date": "Thu, 10 Dec 2026 21:39:11 GMT",
+            "cache-control": "private, no-store",
+            "content-type": "application/json"
+          },
+          "bytes": 2494,
+          "kind": "ok",
+          "error": null,
+          "retry_after_s": null
+        }
+      ],
+      "rows": 2,
+      "file": "experiments/pytest15439-quote-02/20261210T213906Z-d1ad14/books/2026-12-10/213911780000-openrouter-meta_muse-wonder.json.gz",
+      "next_eligible_utc": null,
+      "consecutive_failures": 0,
+      "sha256": "4fa8ebf76b99db775beea3955ad742014013f65d6eed59c8c99631d6f737b681"
+    },
+    {
+      "capture_kind": "experiment",
+      "collector": "cloudflare-worker",
+      "experiment_id": "pytest15439-quote-02",
+      "phase": "pre",
+      "run_id": "20261210T213906Z-d1ad14",
+      "scheduled_utc": "2026-12-10T21:39:06.350000+00:00",
+      "feed": "openrouter-z-ai_glm-5.3-flash",
+      "cadence": "text",
+      "url": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3-flash/endpoints",
+      "outcome": "saved",
+      "error_kind": null,
+      "error": null,
+      "http_status": 200,
+      "final_url": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3-flash/endpoints",
+      "headers": {
+        "date": "Thu, 10 Dec 2026 21:39:12 GMT",
+        "cache-control": "private, no-store",
+        "content-type": "application/json"
+      },
+      "request_started_utc": "2026-12-10T21:39:12.271000+00:00",
+      "received_utc": "2026-12-10T21:39:13.040000+00:00",
+      "elapsed_s": 0.769,
+      "attempts": [
+        {
+          "started_utc": "2026-12-10T21:39:12.271000+00:00",
+          "received_utc": "2026-12-10T21:39:13.040000+00:00",
+          "elapsed_s": 0.769,
+          "status": 200,
+          "final_url": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3-flash/endpoints",
+          "headers": {
+            "date": "Thu, 10 Dec 2026 21:39:12 GMT",
+            "cache-control": "private, no-store",
+            "content-type": "application/json"
+          },
+          "bytes": 46203,
+          "kind": "ok",
+          "error": null,
+          "retry_after_s": null
+        }
+      ],
+      "rows": 43,
+      "file": "experiments/pytest15439-quote-02/20261210T213906Z-d1ad14/books/2026-12-10/213913040000-openrouter-z-ai_glm-5.3-flash.json.gz",
+      "next_eligible_utc": null,
+      "consecutive_failures": 0,
+      "sha256": "230f4d48d9a8fdc4da185355b1ed5b2657a0a5467ba18136ce7f4c06c81d65e7"
+    }
+  ]
+}

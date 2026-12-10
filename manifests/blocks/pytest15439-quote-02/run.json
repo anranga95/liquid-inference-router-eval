@@ -1,6 +1,6 @@
 {
   "experiment_id": "pytest15439-quote-02",
-  "status": "Approved 2026-12-10 21:31 UTC ($15.25). Started by scripts/start_block.py.",
+  "status": "Run 2026-12-10: approved $15.25 at 21:31 UTC, dispatched on all four venues at 21:40:05 UTC. 13 first attempts, 11 test solves, 7 reviewed solves. See README.md.",
   "purpose": "Replicate 2 of pytest15439-quote-01: same frozen prompt, tests, grader, Architect buyer caps and quote panels. Asks whether each router setting picks the same model, cost and outcome a second time, and is the first paid use of the Architect path in the shared runner, on request bytes identical to the ones Codex sent for replicate 1.",
   "task": "pytest-dev__pytest-15439",
   "repository": "pytest-dev/pytest",

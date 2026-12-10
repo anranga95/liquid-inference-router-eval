@@ -119,6 +119,16 @@ class Join(unittest.TestCase):
         self.assertEqual(lost['policy_confirmation'], 'requested only: response body lost')
         self.assertFalse(lost['solved'])
 
+    def test_architect_policy_is_confirmed_only_by_the_receipts_auto_block(self):
+        def label(policy, addressing):
+            return quote_link.policy_confirmation({'venue': 'Architect', 'policy': policy},
+                                                  {'request_id': 'j', 'http_status': 200, 'exchange': {'addressing': addressing}})
+        self.assertEqual(label('premium', {'auto': {'policy': 'premium'}}), 'confirmed: receipt echoed premium')
+        self.assertEqual(label('balanced', {'auto': {'policy': 'economy'}}), 'mismatch: receipt echoed economy')
+        self.assertEqual(label('cheapest', {'match_type': 'router'}), 'requested only: receipt does not echo the policy')
+        self.assertEqual(quote_link.policy_confirmation({'venue': 'Architect', 'policy': 'economy'}, {'http_status': 524}),
+                         'requested only: no response')
+
     def test_other_routers_state_their_own_endpoint_and_setting(self):
         when = (T0 + timedelta(minutes=1)).isoformat()
         books = self.scheduled()
