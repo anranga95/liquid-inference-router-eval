@@ -1,0 +1,71 @@
+{
+  "experiment_id": "astropy21004-quote-01",
+  "status": "Proposed 2026-12-10. Not approved: no paid request may be sent until the user names a figure.",
+  "purpose": "First block on astropy/astropy#21004, the next task in the pre-registered draw after pytest 15439, which every router solved. Same venues, arms, Architect buyer caps and quote panels as pytest15439-quote-02.",
+  "task": "astropy__astropy-21004",
+  "repository": "astropy/astropy",
+  "difficulty": "medium",
+  "replicate": 1,
+  "task_dir": "manifests/astropy/21004",
+  "prompt": "manifests/astropy/21004/prompt.txt",
+  "prompt_sha256": "a3902d4b8794efad25e63a8a185618b60534ef586325410994bf2b0dd41a0cf3",
+  "base_commit": "9a89cad2ebe0e0d7eb9657bb8aa4279fe6b15c5a",
+  "tests_sha256": "a91bbaa527b6d88fa880834d6ba00d6fbffd71884c194c6609754d300ff0db77",
+  "grader_image": "cvi/astropy-21004:grader@sha256:549cd25533882af218299df60748d2d7a2027b377f5942cecf0a0a34ba02b19d",
+  "production_prefix": "astropy/",
+  "review": {
+    "baseline": "baseline/astropy-21004",
+    "title": "astropy 21004",
+    "commit_message": "Submit checksum comment candidate",
+    "body_file": "manifests/astropy/21004/task.md"
+  },
+  "approval": {
+    "total_usd": 0,
+    "source": ""
+  },
+  "routers": {
+    "architect": {
+      "proposed_usd": 3.5,
+      "arm_caps": {
+        "premium": 2.24,
+        "cheapest": 0.42,
+        "balanced": 0.42,
+        "economy": 0.42
+      },
+      "approved_usd": 0
+    },
+    "auto-code": {
+      "proposed_usd": 3.5,
+      "approved_usd": 0
+    },
+    "jev-router": {
+      "proposed_usd": 4.5,
+      "approved_usd": 0
+    },
+    "pareto-code": {
+      "proposed_usd": 3.75,
+      "approved_usd": 0
+    }
+  },
+  "captures": {
+    "router_candidates": [
+      "anthropic/claude-opus-5.5",
+      "anthropic/claude-sonnet-5.5",
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna",
+      "x-ai/grok-4.7",
+      "openai/gpt-6.1-terra",
+      "google/gemini-4-carbon"
+    ],
+    "block_dispatch": [
+      "google/gemini-4-neon",
+      "openai/gpt-6.2-sol",
+      "google/gemini-4-hydrogen",
+      "anthropic/claude-fable-5.2",
+      "moonshotai/kimi-k3.1-pro",
+      "deepseek/deepseek-v4.1-flash-1017",
+      "meta/muse-wonder",
+      "z-ai/glm-5.3-flash"
+    ]
+  }
+}
