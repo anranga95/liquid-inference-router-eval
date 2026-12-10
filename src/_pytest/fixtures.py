@@ -1286,7 +1286,11 @@ class FixtureDef(Generic[FixtureValue]):
         # of each test, before any higher-scoped fixture can be torn down or
         # invalidated, so registering with requested fixtures is not needed and
         # would only accumulate finalizers on them (#4871).
-        if self._scope is not Scope.Function:
+        # The request scope may be wider than the fixture's declared scope
+        # (e.g. via indirect parametrization with a wider scope); in that case
+        # the fixture is effectively promoted and must still be finalized when
+        # the parent changes, so register with the parent fixtures as well.
+        if self._scope is not Scope.Function or request._scope is not Scope.Function:
             for parent_fixture in requested_fixtures_that_should_finalize_us:
                 parent_fixture.addfinalizer(finalizer)
 
