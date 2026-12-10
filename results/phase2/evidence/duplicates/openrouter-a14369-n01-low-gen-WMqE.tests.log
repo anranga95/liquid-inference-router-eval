@@ -1,0 +1,5 @@
+RESET_HEAD=fa4e8d1cd279acf9b24560813c8652494ccd5922
+error: patch failed: astropy/units/format/cds.py:189
+error: astropy/units/format/cds.py: patch does not apply
+CANDIDATE_APPLY=failed
+DOCKER_EXIT=3

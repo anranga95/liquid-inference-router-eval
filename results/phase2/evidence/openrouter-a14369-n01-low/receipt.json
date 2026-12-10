@@ -1,0 +1,224 @@
+{
+  "label": "14369-low",
+  "batch": "astropy14369-native-01",
+  "replicate": 1,
+  "http_status": 200,
+  "t_start_utc": "2026-12-10T01:05:22Z",
+  "t_end_utc": "2026-12-10T01:09:07Z",
+  "client_wall_s": 225.106,
+  "session_id": "orp2a14369-fb9c85aed616b02d",
+  "generation_id": "gen-1796864722-YI1TMb9xjUX6yeQ4bI9D",
+  "request_body_sans_prompt": {
+    "model": "openrouter/auto-code",
+    "messages": [
+      {
+        "role": "user",
+        "content": "<prompts/14369.prompt.txt sha256=682a1c4ea8794e4973174f1974f2cb40adb162625dbf668429b51de2ada3564f>"
+      }
+    ],
+    "session_id": "orp2a14369-fb9c85aed616b02d",
+    "plugins": [
+      {
+        "id": "auto-router",
+        "cost_tier": "low"
+      }
+    ]
+  },
+  "request_headers_extra": {
+    "X-OpenRouter-Metadata": "enabled"
+  },
+  "controls_sent": "model, messages, session_id, plugins[auto-router].cost_tier only. No max_tokens, reasoning, provider, max_price, models or excluded_models.",
+  "account_preflight": {
+    "checked_utc": "2026-12-10T01:06:24Z",
+    "key": {
+      "limit": 250,
+      "limit_remaining": 249.633060987,
+      "is_free_tier": false,
+      "allowed_data_regions": [
+        "global"
+      ],
+      "effective_budget": {
+        "scope": "key_limit",
+        "guardrail_id": null,
+        "budget_id": null,
+        "limit_usd": 250,
+        "spend_usd": 0.366939013,
+        "remaining_usd": 249.633060987,
+        "reset_interval": null,
+        "resets_at": null,
+        "include_byok": false
+      },
+      "include_byok_in_limit": false
+    },
+    "credits": {
+      "total_credits": 25,
+      "total_usage": 0.496208563
+    },
+    "auto_code_catalog": {
+      "id": "openrouter/auto-code",
+      "canonical_slug": "openrouter/auto-code",
+      "hugging_face_id": null,
+      "is_open_weight": false,
+      "name": "Auto Code",
+      "created": 1793884321,
+      "description": "Auto Code is OpenRouter\u2019s router built specifically for coding agents and harnesses. It uses the same routing engine as the [Auto Router](https://openrouter.ai/openrouter/auto), with every request treated as part of an...",
+      "context_length": 2000000,
+      "architecture": {
+        "modality": "text+image+file+audio+video->text+image",
+        "input_modalities": [
+          "text",
+          "image",
+          "audio",
+          "file",
+          "video"
+        ],
+        "output_modalities": [
+          "text",
+          "image"
+        ],
+        "tokenizer": "Router",
+        "instruct_type": null
+      },
+      "pricing": {
+        "prompt": "-1",
+        "completion": "-1"
+      },
+      "top_provider": {
+        "context_length": null,
+        "max_completion_tokens": 128000,
+        "is_moderated": false
+      },
+      "per_request_limits": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "logit_bias",
+        "logprobs",
+        "max_completion_tokens",
+        "max_tokens",
+        "min_p",
+        "parallel_tool_calls",
+        "presence_penalty",
+        "reasoning",
+        "reasoning_effort",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "strict_tool_schemas",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p",
+        "verbosity"
+      ],
+      "default_parameters": {},
+      "supported_voices": null,
+      "knowledge_cutoff": null,
+      "expiration_date": null,
+      "links": {
+        "details": "/api/v1/models/openrouter/auto-code/endpoints"
+      },
+      "endpoints": [
+        "/api/v1/chat/completions",
+        "/api/v1/completions",
+        "/api/v1/messages",
+        "/api/v1/responses"
+      ]
+    },
+    "credits_before_call": null,
+    "key_usage_before_call": 0.292811013
+  },
+  "response_headers": {},
+  "response_sans_reasoning": {
+    "response_body_lost": true,
+    "note": "HTTP 200 with 8,546 content characters (client dispatch log). A concurrent duplicate dispatch from another session overwrote the saved body before extraction, so the diff was never graded. t_end is t_start + client wall time; response headers were not kept."
+  },
+  "raw_response_sha256": null,
+  "response_body_lost": true,
+  "client_dispatch_log": {
+    "label": "14369-low",
+    "status": 200,
+    "wall_s": 225.106,
+    "gen": "gen-1796864722-YI1TMb9xjUX6yeQ4bI9D",
+    "model": "google/gemini-4-neon-20261118",
+    "provider": "Google",
+    "in/out/reason": [
+      6411,
+      26420,
+      22627
+    ],
+    "finish": "stop",
+    "billed": 0.415533,
+    "usage_cost": 0.415533,
+    "content_chars": 8546
+  },
+  "generation_record": {
+    "data": {
+      "created_at": "2026-12-10T01:05:22.797Z",
+      "model": "google/gemini-4-neon-20261118",
+      "app_id": null,
+      "external_user": null,
+      "streamed": true,
+      "cancelled": false,
+      "latency": 4254,
+      "moderation_latency": null,
+      "generation_time": 224512,
+      "tokens_prompt": 4932,
+      "tokens_completion": 6281,
+      "native_tokens_prompt": 6411,
+      "native_tokens_completion": 26420,
+      "native_tokens_completion_images": 0,
+      "native_tokens_reasoning": 22627,
+      "native_tokens_cached": 0,
+      "num_media_prompt": null,
+      "num_input_audio_prompt": null,
+      "num_media_completion": 0,
+      "num_search_results": null,
+      "num_fetches": null,
+      "web_search_engine": null,
+      "origin": "",
+      "is_byok": false,
+      "finish_reason": "stop",
+      "native_finish_reason": "STOP",
+      "service_tier": "provisioned",
+      "usage": 0.415533,
+      "router": "openrouter/auto-code",
+      "user_agent": "Python-urllib/3.12",
+      "http_referer": null,
+      "request_id": "req-1796864722-dA4Xu6XW22RqQ6vj3fuB",
+      "session_id": "orp2a14369-fb9c85aed616b02d",
+      "preset_id": null,
+      "api_type": "completions",
+      "id": "gen-1796864722-YI1TMb9xjUX6yeQ4bI9D",
+      "upstream_id": "0_oZa6m7HMCB4OUPkdrU0AI",
+      "provider_responses": [
+        {
+          "endpoint_id": "cbc1d01f-e431-41ec-9abb-36c1a5b10cb4",
+          "id": "0_oZa6m7HMCB4OUPkdrU0AI",
+          "is_byok": false,
+          "latency": 4254,
+          "model_permaslug": "google/gemini-4-neon-20261118",
+          "provider_name": "Google",
+          "status": 200
+        }
+      ],
+      "total_cost": 0.415533,
+      "cache_discount": null,
+      "upstream_inference_cost": 0,
+      "provider_name": "Google",
+      "response_cache_source_id": null,
+      "data_region": "global",
+      "workspace_id": "6737c622-6769-53e1-8e26-a78b4fca176e",
+      "billed_duration_ms": null
+    }
+  },
+  "generation_record_refetched_utc": "2026-12-10T01:16:24Z",
+  "extraction": {
+    "status": null
+  },
+  "grade": null
+}

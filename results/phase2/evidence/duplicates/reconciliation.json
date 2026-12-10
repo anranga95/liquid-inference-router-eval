@@ -1,0 +1,60 @@
+{
+  "key_usage_before_first_call_usd": "0.292811013",
+  "key_usage_after_usd": "2.736424513",
+  "key_usage_delta_usd": "2.443613500",
+  "sum_of_generation_charges_usd": "2.4436135",
+  "reconciled": true,
+  "counted_six_usd": "2.0330865",
+  "duplicate_two_usd": "0.410527",
+  "generations": [
+    {
+      "cell": "astropy14365-native-01-openrouter-high",
+      "generation_id": "gen-1796864722-6pB6sm6uH9UrSQbNn6fI",
+      "counted": true,
+      "settled_usd": 0.0682485
+    },
+    {
+      "cell": "astropy14365-native-01-openrouter-low",
+      "generation_id": "gen-1796864692-aDzilIKBu0MUrAqDV0Qp",
+      "counted": true,
+      "settled_usd": 0.135807
+    },
+    {
+      "cell": "astropy14365-native-01-openrouter-medium",
+      "generation_id": "gen-1796864722-bNFfZyDAeQRPShgZTw9g",
+      "counted": true,
+      "settled_usd": 0.207537
+    },
+    {
+      "cell": "astropy14369-native-01-openrouter-high",
+      "generation_id": "gen-1796864722-K0Fhk2rMPMCxOfXyff4v",
+      "counted": true,
+      "settled_usd": 0.462288
+    },
+    {
+      "cell": "astropy14369-native-01-openrouter-low",
+      "generation_id": "gen-1796864722-YI1TMb9xjUX6yeQ4bI9D",
+      "counted": true,
+      "settled_usd": 0.415533
+    },
+    {
+      "cell": "astropy14369-native-01-openrouter-medium",
+      "generation_id": "gen-1796864722-VGNMsG1VJerukQU688PD",
+      "counted": true,
+      "settled_usd": 0.743673
+    },
+    {
+      "cell": "openrouter-a14365-n01-low-gen-v46A08",
+      "generation_id": "gen-1796864722-v46A08Ptc8c7QSOrDUZK",
+      "counted": false,
+      "settled_usd": 0.074128
+    },
+    {
+      "cell": "openrouter-a14369-n01-low-gen-WMqE",
+      "generation_id": "gen-1796864855-WMqE15FO8wIbbxr380YA",
+      "counted": false,
+      "settled_usd": 0.336399
+    }
+  ],
+  "note": "Each generation charge equals the response usage.cost where a body was kept. No other calls were made on the key in this window."
+}
