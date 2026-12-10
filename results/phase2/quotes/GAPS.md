@@ -1,6 +1,6 @@
 # Remaining evidence gaps: native-routing blocks, replicate 1
 
-Status on 2026-12-10 03:45 UTC for [the joined table](QUOTE-JOIN.md). Each gap says who can close it. None of these is filled by assumption in the table.
+Status on 2026-12-10 04:20 UTC for [the joined table](QUOTE-JOIN.md). Each gap says who can close it. None of these is filled by assumption in the table.
 
 ## Charges and outcomes
 
@@ -23,12 +23,15 @@ Status on 2026-12-10 03:45 UTC for [the joined table](QUOTE-JOIN.md). Each gap s
 | `claude-fable-latest` → `anthropic/claude-fable-5.2` alias is inferred from matching list prices | Cross-venue repricing for premium rests on that assumption | Labelled in `model-aliases.json` |
 | No row carries hardware evidence | Nothing about hardware can be inferred | None: provider, latency, reasoning and price cannot identify a GPU |
 
-## The quote-linked replicate in progress: `astropy14365-quote-02`
+## The quote-linked replicate: `astropy14365-quote-02`
 
-- Codex took capture `20261210T033604Z-458cd9` at 03:36:04–03:36:07 UTC (8 feeds: three books and five OpenRouter panels) and dispatched all four Architect arms at 03:36:34.6–03:36:35.4 UTC. Results: premium 9/9, balanced 8/9, cheapest 8/9, economy HTTP 524 with an unknown charge.
-- Joined in memory against that capture, the Architect books were 30.3–31.0 s old at dispatch, and every bill matched an unexpired ask (balanced's Kimi ask expired 9 s after dispatch). This validates the linkage, but the four records leave `quote_capture_run_id` and `quote_manifest_sha256` null. Codex should fill them from [the ledger](astropy14365-quote-02.json) before the block is joined.
-- **The Auto Code arms are not dispatched.** Codex's capture is now older than the 300 s limit, so arms sent against it would be labelled stale. The [handoff](https://github.com/anranga95/liquid-inference-router-eval/blob/main/handoffs/phase2-astropy14365-quote-02-auto-code.md) proposes one new capture (`role: openrouter_dispatch`, all eight panels) immediately before the three Auto Code arms. The block is therefore split in time across venues and must be reported that way.
-- A second HTTP 524 on Architect economy (now 3 of 6 economy/premium cells on Astropy) is itself a reliability finding. Its charge is unknown.
+[Block table](QUOTE-JOIN-quote-02.md) · [ledger](astropy14365-quote-02.json)
+
+- **Architect (Codex):** capture `20261210T033604Z-458cd9`, then all four arms at 03:36:34.6–03:36:35.4 UTC. Quotes were 30.3–31.0 s old and fresh. Every bill matched an unexpired ask; balanced's Kimi ask expired 9 s after dispatch. Premium 9/9; balanced and cheapest 8/9; economy HTTP 524 with an unknown charge. Codex's records leave `quote_capture_run_id` null, so the join takes that capture from the ledger by role and says so.
+- **Auto Code (Claude):** the dedicated capture started at 03:57:21 UTC and failed. The collector host (Mac mini) lost network, with DNS already failing from about 03:50. The failure is recorded in the ledger and was not retried. Under the pre-registered rule, the arms were dispatched at 04:04:52 (high), 04:06:29 (medium) and 04:07:14 (low), in randomized order (seed 1324107381). They are labelled `stale` against Codex's capture, 1,727–1,870 s old. That capture still has endpoint panels for Gemini 4 Neon and Hydrogen. Both bills match the standard Google Vertex list price, although the Neon response reported `service_tier: provisioned`. Muse Wonder had no panel, so its provider price is unobserved. The laptop's scheduled catalog at 04:00:54 UTC is newer, but it is catalog only.
+- **The block is split in time across venues,** about 28–31 minutes apart, and must be reported that way.
+- **Auto Code results:** low (Muse Wonder) 9/9; medium (Gemini 4 Hydrogen) 8/9, failing `test_roundtrip[True]`, the same test Hydrogen failed in replicate 1; high (Gemini 4 Neon) 9/9. The high patch is byte-identical to the replicate-1 low and medium Neon patches. Generation charges total $0.288406.
+- **Reliability:** Architect economy has now timed out on 3 of its 6 Astropy cells: both 14369 cells and quote-02 economy. Their charges are unknown.
 
 ## Spend reconciliation
 
@@ -38,9 +41,10 @@ Status on 2026-12-10 03:45 UTC for [the joined table](QUOTE-JOIN.md). Each gap s
 
 ## Collector
 
-- The Mac mini runs collector `46ec488`; its auto-update to `ad5b492` (10-minute text books) was rejected because `test_same_host_requests_are_paced` failed on the mini. Scheduled text books stay at 15 minutes until that is fixed. Coordinated captures work on `46ec488` (verified below).
-- The laptop's older archive job still runs beside it. This join used the laptop archive (`Markets/3-Index/research/inference/history`).
-- Claude's preflight verification capture: `astropy14365-native-02-preflight`, run `20261210T033024Z-dbca46`, exit 0, 11 of 11 feeds saved between 03:30:24.48 and 03:30:29.37 UTC, manifest SHA-256 `dbb5767e…1f81`, every book hash verified by `quote_link.py`. Mini clock minus laptop clock: +0.15 s (0.21 s round trip). [Ledger](astropy14365-native-02-preflight.json) · [mirrored capture](captures/experiments/astropy14365-native-02-preflight/). This capture is verification only; no attempt uses it.
+- The Mac mini is retired from this study. It lost network around 03:50–04:00 UTC on 2026-12-10, in the middle of a capture. Whether that capture partly ran there is unknown. The collector is moving to a Cloudflare Worker. Until then, captures run on this laptop, the same machine that dispatches, which also removes the cross-host clock offset. No new capture infrastructure is being built in the meantime.
+- Before the outage, the mini had auto-updated to `65fc202` at 03:37:44 UTC; that update fixed the pacing test. Codex's 03:36 capture ran on `46ec488`.
+- The laptop's older archive job keeps running and is the scheduled source for these joins (`Markets/3-Index/research/inference/history`).
+- Claude's preflight verification capture is `astropy14365-native-02-preflight`, run `20261210T033024Z-dbca46`. It exited 0, with 11 of 11 feeds saved between 03:30:24.48 and 03:30:29.37 UTC. Its manifest SHA-256 is `dbb5767e…1f81`, and `quote_link.py` verified every book hash. [Ledger](astropy14365-native-02-preflight.json) · [mirrored capture](captures/experiments/astropy14365-native-02-preflight/)
 
 ## What these runs cannot show
 

@@ -1,0 +1,133 @@
+{
+  "batch": "astropy14365-quote-02",
+  "task": "astropy__astropy-14365",
+  "repository": "astropy/astropy",
+  "difficulty": "medium",
+  "replicate": 2,
+  "venue": "OpenRouter Auto Code",
+  "policy": "medium",
+  "model": "google/gemini-4-hydrogen-20261112",
+  "provider": "Google",
+  "hardware": null,
+  "base_commit": "7269fa3e33e8d02485a647da91a5a2a60a06af61",
+  "prompt_sha256": "3ef22dd791cd3987722096c7644cf152a2b06bdb0db4b84e1af2d83cfec83c8f",
+  "tests_sha256": "5cbd47cf923d44a177ab9e49af25f13104565e8030327f888fe56f6a9d41049f",
+  "grader_image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14365@sha256:70da5c0d4fcbbc2cbc46bbccf8d9ac2dfd4453cf7a19f9fa150b30bb7346f2f4",
+  "request_id": "gen-1796875589-NkpG4F4d1mW8N41U79pg",
+  "receipt_url": "https://github.com/anranga95/liquid-inference-router-eval/blob/results/december-pilot/results/phase2/evidence/openrouter-a14365-q02-medium/receipt.json",
+  "requested_effort": null,
+  "effective_effort": "high",
+  "reasoning_budget": null,
+  "output_limit": null,
+  "effective_output_limit": null,
+  "input_tokens": 6404,
+  "output_tokens": 5462,
+  "reasoning_tokens": 5293,
+  "cached_tokens": 0,
+  "quote_input_per_m": null,
+  "quote_output_per_m": null,
+  "settled_usd": 0.050571,
+  "latency_s": 33.827,
+  "status": "Applied",
+  "tests_passed": 8,
+  "tests_required": 9,
+  "test_exit": 1,
+  "greptile_score": null,
+  "reviewed_commit": null,
+  "pr_url": "https://github.com/anranga95/liquid-inference-router-eval/pull/70",
+  "patch_commit": "6837e56f44a893dddb0d4d70273429f0d999ba4a",
+  "protocol_version": "2",
+  "requested_endpoint": "openrouter/auto-code",
+  "echoed_tier": "auto-code",
+  "model_revision": "google/gemini-4-hydrogen-20261112",
+  "deployment": "3936f89d-7d96-43b5-adaf-f690b9de1298",
+  "quote_timestamp": null,
+  "cache_write_tokens": 0,
+  "visible_output_tokens": 169,
+  "finish_reason": "stop",
+  "provider_filters": null,
+  "eligible_models": [
+    "google/gemini-4-hydrogen-20261112",
+    "google/gemini-4-neon-20261118",
+    "openai/gpt-6.2-sol-20261117",
+    "openai/gpt-6.2-sol-20261117",
+    "google/gemini-4-neon-20261118",
+    "meta/muse-wonder-20261012"
+  ],
+  "reasoning_budget_accepted": null,
+  "hard_budget_usd": null,
+  "fees_usd": null,
+  "credits_usd": null,
+  "first_token_s": 1.664,
+  "patch_url": "https://github.com/anranga95/liquid-inference-router-eval/pull/70/files",
+  "test_log_url": "https://github.com/anranga95/liquid-inference-router-eval/blob/results/december-pilot/results/phase2/evidence/openrouter-a14365-q02-medium/tests.log",
+  "review_url": "https://github.com/anranga95/liquid-inference-router-eval/pull/70",
+  "native_finish_reason": "STOP",
+  "openrouter_request_id": "req-1796875589-aaWnzEgwkg6K6HQ0e7nV",
+  "session_id": "orp2-astropy14365-quote-02-medium-a3c681462561",
+  "cost_tier_requested": "medium",
+  "cost_tier_accepted": true,
+  "router_policy_version": "jev-code-edit-weights-20261208",
+  "router_pool_model_count": 19,
+  "router_selection_probabilities": [
+    {
+      "model": "google/gemini-4-hydrogen-20261112",
+      "effort": "high",
+      "probability": 0.26101660769959645
+    },
+    {
+      "model": "google/gemini-4-neon-20261118",
+      "effort": "medium",
+      "probability": 0.270624099286328
+    },
+    {
+      "model": "openai/gpt-6.2-sol-20261117",
+      "effort": "high",
+      "probability": 0.031807778182056136
+    },
+    {
+      "model": "openai/gpt-6.2-sol-20261117",
+      "effort": "xhigh",
+      "probability": 0.003815702077293234
+    },
+    {
+      "model": "google/gemini-4-neon-20261118",
+      "effort": "high",
+      "probability": 0.15908269585659024
+    },
+    {
+      "model": "meta/muse-wonder-20261012",
+      "effort": "high",
+      "probability": 0.27365311689813593
+    }
+  ],
+  "router_estimated_output_tokens": 2048,
+  "router_provider_rule": "none",
+  "router_applied_model_lists": {
+    "models": null,
+    "excluded_models": null
+  },
+  "generation_time_s": 33.541,
+  "response_usage_cost_usd": 0.050571,
+  "service_tier": "default",
+  "candidate_id": "cand-301848",
+  "account_restrictions": {
+    "key_limit_usd": 250,
+    "credit_balance_before_usd": 22.200251282,
+    "saved_routing_lists_applied": false,
+    "allowed_data_regions": [
+      "global"
+    ]
+  },
+  "first_attempt": true,
+  "synthetic": false,
+  "experiment_id": "astropy14365-quote-02",
+  "quote_capture_run_id": "20261210T033604Z-458cd9",
+  "quote_manifest": "/Users/anr/cxy-collector/data/experiments/astropy14365-quote-02/20261210T033604Z-458cd9/manifest.json",
+  "quote_manifest_sha256": "edd0e6d6fe2defeb974ccb9e5e385b5267e3d3adec53f1ceee611add586fc52c",
+  "dispatch_utc": "2026-12-10T04:06:29.261+00:00",
+  "dispatch_time_source": "runner_clock_before_post",
+  "quote_age_at_dispatch_s": 1821.9,
+  "quote_evidence_at_dispatch": "stale: 1822 s old, over 300 s; the Auto Code capture failed (collector host offline)",
+  "arm_order_position": 2
+}

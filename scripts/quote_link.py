@@ -327,6 +327,14 @@ def join_one(record, books, aliases):
         return row
 
     manifest = digest = None
+    if not record.get('quote_capture_run_id') and (QUOTES / f"{row['experiment_id']}.json").exists():
+        role = 'architect_dispatch' if record['venue'] == 'Architect' else 'openrouter_dispatch'
+        ledger = json.loads((QUOTES / f"{row['experiment_id']}.json").read_text())
+        hit = next((c for c in ledger['captures'] if c.get('role') == role and c.get('manifest')), None)
+        if hit:
+            record = dict(record, quote_capture_run_id=hit['run_id'])
+            row['quote_capture_run_id'] = hit['run_id']
+            notes.append(f'Record names no capture; the block ledger\'s {role} capture was used.')
     if record.get('quote_capture_run_id'):
         manifest, digest = books.manifest(row['experiment_id'], record['quote_capture_run_id'])
         if manifest is None:
@@ -584,7 +592,8 @@ def join(args):
                                 order[r['venue']], arms.index(r['policy'])))
     rows = [join_one(r, books, aliases) for r in records]
     QUOTES.mkdir(parents=True, exist_ok=True)
-    with (QUOTES / 'quote-join.csv').open('w', newline='') as f:
+    tag = '' if args.batches == '-native-01' else '-' + args.batches.strip('-')
+    with (QUOTES / f'quote-join{tag}.csv').open('w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows({k: ('' if v is None else v) for k, v in r.items()} for r in rows)
@@ -660,8 +669,10 @@ The same token counts valued at another venue's list price from the same book. A
 
 {table(['Block', 'Arm', 'Selected model', 'Billed before promotion', 'Architect asks', 'OpenRouter catalog', 'Vercel catalog'], hypo)}
 """
-    (QUOTES / 'QUOTE-JOIN.md').write_text(doc)
-    print(f'wrote {QUOTES / "quote-join.csv"} and QUOTE-JOIN.md ({len(rows)} attempts)')
+    if tag:
+        doc = doc.replace('# Phase 2 native-routing first attempts: auditable table', f'# Phase 2 block {args.batches}: auditable table', 1)
+    (QUOTES / f'QUOTE-JOIN{tag}.md').write_text(doc)
+    print(f'wrote quote-join{tag}.csv and QUOTE-JOIN{tag}.md ({len(rows)} attempts)')
 
 
 def main(argv=None):
