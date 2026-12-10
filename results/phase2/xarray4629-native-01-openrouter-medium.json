@@ -119,5 +119,11 @@
     ]
   },
   "first_attempt": true,
-  "synthetic": false
+  "synthetic": false,
+  "experiment_id": "xarray4629-native-01",
+  "quote_capture_run_id": null,
+  "quote_manifest": null,
+  "quote_manifest_sha256": null,
+  "dispatch_utc": "2026-12-10T00:44:13Z",
+  "dispatch_time_source": "receipt_client_start_1s"
 }

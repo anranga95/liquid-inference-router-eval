@@ -1,0 +1,156 @@
+{
+  "experiment_id": "astropy14365-native-02-preflight",
+  "data_kind": "advertised_quotes_not_execution",
+  "captures": [
+    {
+      "phase": "pre",
+      "exit_code": 0,
+      "outcome": "complete",
+      "run_id": "20261210T033024Z-dbca46",
+      "manifest": "/Users/anr/cxy-collector/data/experiments/astropy14365-native-02-preflight/20261210T033024Z-dbca46/manifest.json",
+      "manifest_sha256": "dbb5767e6b849b5fe27f12bba6e6c21e118a0a18f1baf0c81bf5a4abd1821f81",
+      "capture_complete": true,
+      "requested_utc": "2026-12-10T03:30:24.312926+00:00",
+      "completed_utc": "2026-12-10T03:30:29.375505+00:00",
+      "models": [
+        "google/gemini-4-neon",
+        "google/gemini-4-hydrogen",
+        "meta/muse-wonder",
+        "deepseek/deepseek-v4.1-flash-1017",
+        "z-ai/glm-5.3-flash",
+        "moonshotai/kimi-k3.1-pro",
+        "anthropic/claude-fable-5.2",
+        "upstage/solar-mini-4-5"
+      ],
+      "collector_code_sha256": {
+        "experiment.py": "91b34a5579de9b13d1360f2c9772983cf3d8daf8000d83d788c1ad523b866a65",
+        "collect.py": "bc95ca57953c1c2226cc582bdb5c68da88357ccd5bd8942af6602310b34a9443",
+        "fetch.py": "501e4e40371defb2ab50870171b435e30a36fd94156df8f5e62c4969faa1e603",
+        "feeds.py": "1205cca9181abac61c585037ca9985f2c15ac5d2462199ab7f771002a36dfa54",
+        "storage.py": "adc36506f30385012ea1287e5e7ecd9cfd8ce5108447c21d817420e2dd8d0d29"
+      },
+      "feeds": [
+        {
+          "feed": "liquid",
+          "outcome": "saved",
+          "received_utc": "2026-12-10T03:30:24.478941+00:00",
+          "rows": 911,
+          "file": "experiments/astropy14365-native-02-preflight/20261210T033024Z-dbca46/books/2026-12-10/033024478941-liquid.json.gz",
+          "sha256": "e040f3eaedb2f6877e88363ddf5d55a7d317f1619b3ef390e9055e9dfb1c6920",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter",
+          "outcome": "saved",
+          "received_utc": "2026-12-10T03:30:24.593261+00:00",
+          "rows": 475,
+          "file": "experiments/astropy14365-native-02-preflight/20261210T033024Z-dbca46/books/2026-12-10/033024593261-openrouter.json.gz",
+          "sha256": "bc6cc9e2beec10ed779868ce0f4a442e5a00508ba2a94c35d912d8c80a279655",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "vercel",
+          "outcome": "saved",
+          "received_utc": "2026-12-10T03:30:24.734519+00:00",
+          "rows": 535,
+          "file": "experiments/astropy14365-native-02-preflight/20261210T033024Z-dbca46/books/2026-12-10/033024734519-vercel.json.gz",
+          "sha256": "33aed2b71cb8fecd77fc1f7df0b24346caf258e6a091e70e53cddf3b4c916c95",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-google_gemini-4-neon",
+          "outcome": "saved",
+          "received_utc": "2026-12-10T03:30:25.247684+00:00",
+          "rows": 5,
+          "file": "experiments/astropy14365-native-02-preflight/20261210T033024Z-dbca46/books/2026-12-10/033025247684-openrouter-google_gemini-4-neon.json.gz",
+          "sha256": "8911f436aada2e07e1ca7dbef84bd11834c180398727a65233a18c86fd324067",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-google_gemini-4-hydrogen",
+          "outcome": "saved",
+          "received_utc": "2026-12-10T03:30:25.791527+00:00",
+          "rows": 5,
+          "file": "experiments/astropy14365-native-02-preflight/20261210T033024Z-dbca46/books/2026-12-10/033025791527-openrouter-google_gemini-4-hydrogen.json.gz",
+          "sha256": "ee1ff6819afd27004a5fc346f1d34060e40d280b97d0980527d2fd6e92f2c03f",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-meta_muse-wonder",
+          "outcome": "saved",
+          "received_utc": "2026-12-10T03:30:26.339476+00:00",
+          "rows": 2,
+          "file": "experiments/astropy14365-native-02-preflight/20261210T033024Z-dbca46/books/2026-12-10/033026339476-openrouter-meta_muse-wonder.json.gz",
+          "sha256": "0692f6c96e2b7cafdd642eb6828104ad9f507fbbd3fb88af27f7ca8187d6ddeb",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-deepseek_deepseek-v4.1-flash-1017",
+          "outcome": "saved",
+          "received_utc": "2026-12-10T03:30:27.033736+00:00",
+          "rows": 59,
+          "file": "experiments/astropy14365-native-02-preflight/20261210T033024Z-dbca46/books/2026-12-10/033027033736-openrouter-deepseek_deepseek-v4.1-flash-1017.json.gz",
+          "sha256": "839441ea02aa83f793c3ea3a6488a053a70d8a651b4138c01dc7872935575412",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-z-ai_glm-5.3-flash",
+          "outcome": "saved",
+          "received_utc": "2026-12-10T03:30:27.601918+00:00",
+          "rows": 43,
+          "file": "experiments/astropy14365-native-02-preflight/20261210T033024Z-dbca46/books/2026-12-10/033027601918-openrouter-z-ai_glm-5.3-flash.json.gz",
+          "sha256": "f8eac4121cab453c778055030f56523055b460e98741fa1a0ab9dcf06599b718",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-moonshotai_kimi-k3.1-pro",
+          "outcome": "saved",
+          "received_utc": "2026-12-10T03:30:28.226126+00:00",
+          "rows": 37,
+          "file": "experiments/astropy14365-native-02-preflight/20261210T033024Z-dbca46/books/2026-12-10/033028226126-openrouter-moonshotai_kimi-k3.1-pro.json.gz",
+          "sha256": "8ec22239f469a729b3cc0004707209a5cbf1848459aaf3e199b12ce391bf95d0",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-anthropic_claude-fable-5.2",
+          "outcome": "saved",
+          "received_utc": "2026-12-10T03:30:28.822806+00:00",
+          "rows": 4,
+          "file": "experiments/astropy14365-native-02-preflight/20261210T033024Z-dbca46/books/2026-12-10/033028822806-openrouter-anthropic_claude-fable-5.2.json.gz",
+          "sha256": "9df9ee894f8a2cee2d492ba269b3e91293e780ddfdbcca8a6253de1b557e7964",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-upstage_solar-mini-4-5",
+          "outcome": "saved",
+          "received_utc": "2026-12-10T03:30:29.369100+00:00",
+          "rows": 1,
+          "file": "experiments/astropy14365-native-02-preflight/20261210T033024Z-dbca46/books/2026-12-10/033029369100-openrouter-upstage_solar-mini-4-5.json.gz",
+          "sha256": "9c2031989a395e7cc581c61b3fad41931af126713efbee140521bdbfd2201e52",
+          "error_kind": null,
+          "http_status": 200
+        }
+      ]
+    }
+  ],
+  "collector_host": "mini",
+  "clock_offset": {
+    "host": "mini",
+    "offset_s": 0.15,
+    "round_trip_s": 0.206,
+    "measured_utc": "2026-12-10T03:36:02.259+00:00",
+    "note": "measured about 10 minutes after the capture; lowest round trip of three"
+  },
+  "max_quote_age_s": 300,
+  "purpose": "Verification that the collector host can produce a timestamped pre-dispatch manifest for the next block's model panels. Not the block's capture; no attempt uses it."
+}

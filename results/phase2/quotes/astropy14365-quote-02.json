@@ -1,0 +1,133 @@
+{
+  "experiment_id": "astropy14365-quote-02",
+  "data_kind": "advertised_quotes_not_execution",
+  "captures": [
+    {
+      "phase": "pre",
+      "exit_code": 0,
+      "outcome": "complete",
+      "run_id": "20261210T033604Z-458cd9",
+      "manifest": "/Users/anr/cxy-collector/data/experiments/astropy14365-quote-02/20261210T033604Z-458cd9/manifest.json",
+      "manifest_sha256": "edd0e6d6fe2defeb974ccb9e5e385b5267e3d3adec53f1ceee611add586fc52c",
+      "capture_complete": true,
+      "requested_utc": "2026-12-10T03:36:04.166700+00:00",
+      "completed_utc": "2026-12-10T03:36:07.614996+00:00",
+      "models": [
+        "moonshotai/kimi-k3.1-pro",
+        "deepseek/deepseek-v4.1-flash-1017",
+        "z-ai/glm-5.3-flash",
+        "google/gemini-4-neon",
+        "google/gemini-4-hydrogen"
+      ],
+      "collector_code_sha256": {
+        "experiment.py": "91b34a5579de9b13d1360f2c9772983cf3d8daf8000d83d788c1ad523b866a65",
+        "collect.py": "bc95ca57953c1c2226cc582bdb5c68da88357ccd5bd8942af6602310b34a9443",
+        "fetch.py": "501e4e40371defb2ab50870171b435e30a36fd94156df8f5e62c4969faa1e603",
+        "feeds.py": "1205cca9181abac61c585037ca9985f2c15ac5d2462199ab7f771002a36dfa54",
+        "storage.py": "adc36506f30385012ea1287e5e7ecd9cfd8ce5108447c21d817420e2dd8d0d29"
+      },
+      "feeds": [
+        {
+          "feed": "liquid",
+          "outcome": "saved",
+          "received_utc": "2026-12-10T03:36:04.339810+00:00",
+          "rows": 911,
+          "file": "experiments/astropy14365-quote-02/20261210T033604Z-458cd9/books/2026-12-10/033604339810-liquid.json.gz",
+          "sha256": "6feeefe93e23afc5f875a42a1e14cb197509262ddcd67825f37f9290820ab927",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter",
+          "outcome": "saved",
+          "received_utc": "2026-12-10T03:36:04.489018+00:00",
+          "rows": 475,
+          "file": "experiments/astropy14365-quote-02/20261210T033604Z-458cd9/books/2026-12-10/033604489018-openrouter.json.gz",
+          "sha256": "b5170627b5de49e24a1b64ae32a0c77d1acc764fb267bb3726338ed385b2f176",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "vercel",
+          "outcome": "saved",
+          "received_utc": "2026-12-10T03:36:04.658746+00:00",
+          "rows": 535,
+          "file": "experiments/astropy14365-quote-02/20261210T033604Z-458cd9/books/2026-12-10/033604658746-vercel.json.gz",
+          "sha256": "0b077ea2ceb6a7a0a9913756235e100ea56267bf3c648190ddd6a259c06445cd",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-moonshotai_kimi-k3.1-pro",
+          "outcome": "saved",
+          "received_utc": "2026-12-10T03:36:05.205043+00:00",
+          "rows": 37,
+          "file": "experiments/astropy14365-quote-02/20261210T033604Z-458cd9/books/2026-12-10/033605205043-openrouter-moonshotai_kimi-k3.1-pro.json.gz",
+          "sha256": "52e39b0a6f17a66852246265ade4e7ad41f932a3d5ef54c903e8890e9f6cdd9b",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-deepseek_deepseek-v4.1-flash-1017",
+          "outcome": "saved",
+          "received_utc": "2026-12-10T03:36:05.726111+00:00",
+          "rows": 59,
+          "file": "experiments/astropy14365-quote-02/20261210T033604Z-458cd9/books/2026-12-10/033605726111-openrouter-deepseek_deepseek-v4.1-flash-1017.json.gz",
+          "sha256": "2ed5b8fcb596fddf7d19ed0c2efe7640c058bd834dd4077c4605d5433f731a5d",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-z-ai_glm-5.3-flash",
+          "outcome": "saved",
+          "received_utc": "2026-12-10T03:36:06.470225+00:00",
+          "rows": 43,
+          "file": "experiments/astropy14365-quote-02/20261210T033604Z-458cd9/books/2026-12-10/033606470225-openrouter-z-ai_glm-5.3-flash.json.gz",
+          "sha256": "936120cf5d8632a69e2def53b38d262f66aeb0f0a1c448c36e7b412fa4db44df",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-google_gemini-4-neon",
+          "outcome": "saved",
+          "received_utc": "2026-12-10T03:36:07.093588+00:00",
+          "rows": 5,
+          "file": "experiments/astropy14365-quote-02/20261210T033604Z-458cd9/books/2026-12-10/033607093588-openrouter-google_gemini-4-neon.json.gz",
+          "sha256": "ab2495a2d86f6dab6fa7598bb4afdd48eaed7cc6a52841ceaf7b8cde0a3a50c9",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-google_gemini-4-hydrogen",
+          "outcome": "saved",
+          "received_utc": "2026-12-10T03:36:07.609081+00:00",
+          "rows": 5,
+          "file": "experiments/astropy14365-quote-02/20261210T033604Z-458cd9/books/2026-12-10/033607609081-openrouter-google_gemini-4-hydrogen.json.gz",
+          "sha256": "a773c3582254fe331c0f7e741c2a4cad7309f0b971a0fccb7c5b6e5924eb5234",
+          "error_kind": null,
+          "http_status": 200
+        }
+      ],
+      "role": "architect_dispatch",
+      "taken_by": "Codex",
+      "exit_code_source": "not in Codex records; manifest capture_complete=true and all 8 feeds saved, so 0 is inferred",
+      "served_arms": [
+        "Architect cheapest",
+        "economy",
+        "balanced",
+        "premium (dispatched 03:36:34.6-03:36:35.4 UTC)"
+      ],
+      "codex_copy": "manifests/blocks/astropy14365-quote-02/20261210T033604Z-458cd9/manifest.json"
+    }
+  ],
+  "collector_host": "mini",
+  "clock_offset": {
+    "host": "mini",
+    "offset_s": 0.211,
+    "round_trip_s": 0.301,
+    "measured_utc": "2026-12-10T03:42:11.639+00:00",
+    "note": "measured by Claude after the Architect dispatch; laptop is the dispatch host for both venues"
+  },
+  "max_quote_age_s": 300,
+  "note": "Architect arms dispatched about 27 s after this capture completed. The Auto Code arms were not dispatched with it: by 03:41 UTC it was already older than 300 s. Any Auto Code capture is recorded here with role openrouter_dispatch."
+}

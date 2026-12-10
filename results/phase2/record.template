@@ -54,5 +54,13 @@
   "first_token_s": null,
   "patch_url": null,
   "test_log_url": null,
-  "review_url": null
+  "review_url": null,
+  "experiment_id": null,
+  "quote_capture_run_id": null,
+  "quote_manifest": null,
+  "quote_manifest_sha256": null,
+  "dispatch_utc": null,
+  "dispatch_time_source": null,
+  "quote_age_at_dispatch_s": null,
+  "quote_evidence_at_dispatch": null
 }

@@ -1,0 +1,23 @@
+{
+  "note": "Hand-checked identifiers for models that phase-two attempts actually selected. Used only to look up list prices. A shared name does not establish the same revision, precision, region, latency terms or serving provider. Checked against the 2026-12-10 00:30 UTC books.",
+  "models": [
+    {"key": "kimi-k3.1-pro", "liquid": "kimi-k3.1-pro", "openrouter": "moonshotai/kimi-k3.1-pro", "vercel": "moonshotai/kimi-k3.1-pro",
+     "served_ids": ["kimi-k3.1-pro"], "basis": "Same public name on all three. OpenRouter slug is dated 20261023; Liquid and Vercel publish no revision."},
+    {"key": "glm-5.3-flash", "liquid": "glm-5.3-flash", "openrouter": "z-ai/glm-5.3-flash", "vercel": "zai/glm-5.3-flash",
+     "served_ids": ["glm-5.3-flash"], "basis": "Same public name. OpenRouter slug is dated 20260826; Vercel flags varies_by_provider."},
+    {"key": "deepseek-v4.1-flash-1017", "liquid": "deepseek-v4.1-flash-1017", "openrouter": "deepseek/deepseek-v4.1-flash-1017", "vercel": "deepseek/deepseek-v4.1-flash-1017",
+     "served_ids": ["deepseek-v4.1-flash-1017"], "basis": "The 1017 revision is listed separately on each venue. The scheduled OpenRouter endpoint panel covers deepseek/deepseek-v4.1-flash, which is the 0910 revision and is not this model."},
+    {"key": "solar-mini-4.5", "liquid": "solar-mini-4.5", "openrouter": "upstage/solar-mini-4-5", "vercel": null,
+     "served_ids": ["solar-mini-4.5"], "basis": "OpenRouter slug is dated 20261125. No Vercel entry found."},
+    {"key": "claude-fable-latest", "liquid": "claude-fable-latest", "openrouter": "anthropic/claude-fable-5.2", "vercel": "anthropic/claude-fable-5.2",
+     "served_ids": ["claude-fable-latest"], "basis": "Architect served a 'latest' alias and reported no revision. Mapping it to 5.2 is an assumption from matching list prices, not receipt evidence."},
+    {"key": "gemini-4-neon", "liquid": "gemini-4-neon", "openrouter": "google/gemini-4-neon", "vercel": "google/gemini-4-neon",
+     "served_ids": ["google/gemini-4-neon-20261118"], "basis": "OpenRouter canonical slug equals the served permaslug. Liquid and Vercel publish no revision."},
+    {"key": "gemini-4-hydrogen", "liquid": "gemini-4-hydrogen", "openrouter": "google/gemini-4-hydrogen", "vercel": "google/gemini-4-hydrogen",
+     "served_ids": ["google/gemini-4-hydrogen-20261112"], "basis": "OpenRouter canonical slug equals the served permaslug. Liquid and Vercel publish no revision."},
+    {"key": "muse-wonder", "liquid": "muse-wonder", "openrouter": "meta/muse-wonder", "vercel": "meta/muse-wonder-1.0",
+     "served_ids": ["meta/muse-wonder-20261012"], "basis": "OpenRouter canonical slug equals the served permaslug. Vercel names it 1.0; treated as the same model by name only."},
+    {"key": "aplomb-1", "liquid": "aplomb-1", "openrouter": null, "vercel": null,
+     "served_ids": ["aplomb-1"], "basis": "Listed on Liquid only (text offer with a zero output rate, and a separate decision market)."}
+  ]
+}

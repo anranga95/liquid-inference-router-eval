@@ -1,0 +1,178 @@
+"""Offline tests for quote_link.py. Fixtures are synthetic; nothing here is evidence."""
+import gzip
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import quote_link  # noqa: E402
+
+T0 = datetime(2026, 12, 10, 3, 0, 0, tzinfo=timezone.utc)
+ALIASES = [{'key': 'm', 'liquid': 'model-a', 'openrouter': 'pub/model-a', 'vercel': 'pub/model-a',
+            'served_ids': ['model-a', 'pub/model-a-20260101']}]
+
+
+def book(folder, feed, received, response):
+    path = folder / received.strftime('%Y-%m-%d') / (received.strftime('%H%M%S%f') + '-' + feed + '.json.gz')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(gzip.compress(json.dumps({'received_utc': received.isoformat(), 'response': response}).encode()))
+    return path
+
+
+def offer(valid_until, rate_in='1.0', rate_out='2.0'):
+    return {'model': 'model-a', 'region': 'us', 'precision': 'fp8', 'valid_until': valid_until.isoformat(),
+            'pricing': [{'billable': 'input.text', 'unit': 'mtok', 'usd': float(rate_in)},
+                        {'billable': 'output.text', 'unit': 'mtok', 'usd': float(rate_out)}]}
+
+
+CATALOG = {'data': [{'id': 'pub/model-a', 'canonical_slug': 'pub/model-a-20260101',
+                     'pricing': {'prompt': '0.000003', 'completion': '0.000015', 'input_cache_read': '0.0000003'}},
+                    {'id': 'pub/model-a:batch', 'canonical_slug': 'pub/model-a-20260101',
+                     'pricing': {'prompt': '0.0000015', 'completion': '0.0000075'}}]}
+PANEL = {'data': {'endpoints': [{'provider_name': 'Alpha', 'quantization': 'fp8', 'pricing': {'prompt': '0.000002', 'completion': '0.00001'}},
+                                {'provider_name': 'Beta', 'quantization': 'fp8', 'pricing': {'prompt': '0.000003', 'completion': '0.000015'}}]}}
+VERCEL = {'data': [{'id': 'pub/model-a', 'pricing': {'input': '0.000003', 'output': '0.000015'}}]}
+
+
+def record(venue, **extra):
+    base = {'batch': 'block-01', 'task': 't', 'difficulty': 'easy', 'replicate': 1, 'venue': venue,
+            'policy': 'balanced' if venue == 'Architect' else 'low', 'request_id': 'r1',
+            'model': 'model-a' if venue == 'Architect' else 'pub/model-a-20260101', 'provider': 'Alpha',
+            'input_tokens': 1000, 'cached_tokens': 0, 'output_tokens': 100, 'reasoning_tokens': 60,
+            'settled_usd': 0.0035, 'latency_s': 5.0, 'status': 'Applied', 'tests_passed': 3, 'tests_required': 3,
+            'test_exit': 0, 'greptile_score': None, 'receipt_url': None}
+    base.update(extra)
+    return base
+
+
+class Join(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        quote_link.ROOT = self.root / 'phase2'
+        quote_link.QUOTES = quote_link.ROOT / 'quotes'
+        quote_link.QUOTES.mkdir(parents=True)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def scheduled(self):
+        history = self.root / 'history'
+        book(history, 'liquid', T0, [offer(T0 + timedelta(minutes=2)), offer(T0 + timedelta(minutes=20), '1.5', '3.0')])
+        book(history, 'openrouter', T0, CATALOG)
+        book(history, 'openrouter-pub_model-a', T0, PANEL)
+        book(history, 'vercel', T0, VERCEL)
+        book(history, 'openrouter', T0 + timedelta(minutes=30), {'data': []})  # later book must never be used
+        return quote_link.Books(scheduled=history)
+
+    def test_scheduled_context_uses_newest_book_before_dispatch_and_endpoint_price(self):
+        row = quote_link.join_one(record('OpenRouter Auto Code', dispatch_utc=(T0 + timedelta(minutes=10)).isoformat()),
+                                  self.scheduled(), ALIASES)
+        self.assertEqual((row['quote_context'], row['quote_coverage'], row['quote_age_s']), ('scheduled_archive', 'endpoint_panel', 600.0))
+        self.assertEqual(row['quote_identity'], 'catalog_revision_equals_served')
+        self.assertEqual(row['quote_implied_usd'], Decimal('0.003'))
+        self.assertEqual(row['bill_minus_quote_usd'], Decimal('0.0005'))
+        self.assertEqual(row['hypothetical_reprice_vercel_usd'], Decimal('0.0045'))
+
+    def test_catalog_only_when_no_panel_and_batch_variant_is_not_matched(self):
+        books = self.scheduled()
+        next((self.root / 'history').glob('*/*-openrouter-pub_model-a.json.gz')).unlink()
+        row = quote_link.join_one(record('OpenRouter Auto Code', dispatch_utc=(T0 + timedelta(minutes=1)).isoformat()), books, ALIASES)
+        self.assertEqual((row['quote_coverage'], row['quote_in_per_m']), ('catalog_only', Decimal('3.000000')))
+
+    def test_offer_expiry_is_checked_against_each_arms_dispatch(self):
+        books = self.scheduled()
+        early = quote_link.join_one(record('Architect', dispatch_utc=(T0 + timedelta(minutes=1)).isoformat()), books, ALIASES)
+        late = quote_link.join_one(record('Architect', dispatch_utc=(T0 + timedelta(minutes=10)).isoformat()), books, ALIASES)
+        self.assertEqual((early['offers_listed'], early['offers_unexpired_at_dispatch']), (2, 2))
+        self.assertEqual((late['offers_listed'], late['offers_unexpired_at_dispatch']), (2, 1))
+
+    def test_same_provider_service_tiers_are_told_apart_by_the_bill(self):
+        tiers = {'data': {'endpoints': [
+            {'provider_name': 'Alpha', 'service_tier': 'flex', 'tag': 'alpha/flex', 'pricing': {'prompt': '0.0000015', 'completion': '0.0000075'}},
+            {'provider_name': 'Alpha', 'service_tier': None, 'tag': 'alpha', 'pricing': {'prompt': '0.000003', 'completion': '0.000015'}},
+            {'provider_name': 'Alpha', 'service_tier': 'priority', 'tag': 'alpha/priority', 'pricing': {'prompt': '0.0000054', 'completion': '0.000027'}}]}}
+        history = self.root / 'history'
+        book(history, 'openrouter', T0, CATALOG)
+        book(history, 'openrouter-pub_model-a', T0, tiers)
+        books = quote_link.Books(scheduled=history)
+        when = (T0 + timedelta(minutes=1)).isoformat()
+        standard = quote_link.join_one(record('OpenRouter Auto Code', dispatch_utc=when, settled_usd=0.0045), books, ALIASES)
+        self.assertEqual(standard['quote_coverage'], 'endpoint_panel')
+        self.assertIn('standard tier (alpha)', standard['provider_match'])
+        unmatched = quote_link.join_one(record('OpenRouter Auto Code', dispatch_utc=when, settled_usd=0.01), books, ALIASES)
+        self.assertEqual(unmatched['quote_coverage'], 'catalog_only')
+        self.assertIn('ambiguous: 3 endpoints', unmatched['provider_match'])
+
+    def test_requested_tier_is_confirmed_only_by_an_echo(self):
+        when = (T0 + timedelta(minutes=1)).isoformat()
+        books = self.scheduled()
+        echoed = quote_link.join_one(record('OpenRouter Auto Code', dispatch_utc=when, echoed_tier='auto-code-low'), books, ALIASES)
+        lost = quote_link.join_one(record('OpenRouter Auto Code', dispatch_utc=when, echoed_tier=None, status='Response lost; not graded',
+                                          tests_passed=None, test_exit=None), books, ALIASES)
+        self.assertTrue(echoed['policy_confirmation'].startswith('confirmed'))
+        self.assertEqual(lost['policy_confirmation'], 'requested only: response body lost')
+        self.assertFalse(lost['solved'])
+
+    def test_no_dispatch_time_means_no_quote_join(self):
+        row = quote_link.join_one(record('Architect', model=None, input_tokens=None, output_tokens=None, settled_usd=None),
+                                  self.scheduled(), ALIASES)
+        self.assertEqual((row['quote_context'], row['quote_received_utc']), ('none', None))
+
+    def coordinated(self, received):
+        data = self.root / 'data'
+        folder = data / 'experiments' / 'block-01' / 'run-1'
+        feeds = []
+        for feed, response in (('liquid', [offer(received + timedelta(minutes=3))]), ('openrouter', CATALOG), ('vercel', VERCEL)):
+            path = book(folder / 'books', feed, received, response)
+            feeds.append({'feed': feed, 'outcome': 'saved', 'file': str(path.relative_to(data)), 'received_utc': received.isoformat(),
+                          'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'rows': 1})
+        manifest = {'experiment_id': 'block-01', 'run_id': 'run-1', 'phase': 'pre', 'capture_complete': True, 'models': [],
+                    'requested_utc': received.isoformat(), 'completed_utc': received.isoformat(), 'feeds': feeds}
+        (folder / 'manifest.json').write_text(json.dumps(manifest))
+        return quote_link.Books(collector_data=data), folder / 'manifest.json'
+
+    def test_coordinated_capture_is_used_and_its_books_are_hash_checked(self):
+        books, manifest = self.coordinated(T0)
+        linked = record('Architect', experiment_id='block-01', quote_capture_run_id='run-1',
+                        dispatch_utc=(T0 + timedelta(minutes=5)).isoformat())
+        row = quote_link.join_one(linked, books, ALIASES)
+        self.assertEqual((row['quote_context'], row['quote_age_s'], row['offers_unexpired_at_dispatch']), ('coordinated_capture', 300.0, 0))
+        self.assertEqual(row['quote_manifest_sha256'], hashlib.sha256(manifest.read_bytes()).hexdigest())
+        tampered = next((manifest.parent / 'books').glob('*/*-liquid.json.gz'))
+        tampered.write_bytes(tampered.read_bytes() + b'x')
+        with self.assertRaises(SystemExit):
+            quote_link.join_one(linked, quote_link.Books(collector_data=self.root / 'data'), ALIASES)
+
+    def test_capture_received_after_dispatch_is_not_a_pre_request_quote(self):
+        books, _ = self.coordinated(T0)
+        row = quote_link.join_one(record('Architect', experiment_id='block-01', quote_capture_run_id='run-1',
+                                         dispatch_utc=(T0 - timedelta(minutes=1)).isoformat()), books, ALIASES)
+        self.assertIsNone(row['quote_received_utc'])
+        self.assertIn('executable quote evidence missing', row['notes'])
+
+    def test_attach_records_busy_capture_without_a_manifest(self):
+        args = type('A', (), {'experiment_id': 'block-01', 'phase': 'pre', 'exit_code': 75, 'manifest_copy': None,
+                              'summary': json.dumps({'outcome': 'collector_busy', 'run_id': 'run-9', 'manifest': None})})
+        quote_link.attach(args)
+        ledger = json.loads((quote_link.QUOTES / 'block-01.json').read_text())
+        self.assertEqual((ledger['captures'][0]['outcome'], ledger['captures'][0]['manifest']), ('collector_busy', None))
+
+    def test_attach_records_manifest_hash_and_refuses_a_second_copy(self):
+        _, manifest = self.coordinated(T0)
+        args = type('A', (), {'experiment_id': 'block-01', 'phase': 'pre', 'exit_code': 0, 'manifest_copy': None,
+                              'summary': json.dumps({'outcome': 'complete', 'run_id': 'run-1', 'manifest': str(manifest)})})
+        quote_link.attach(args)
+        entry = json.loads((quote_link.QUOTES / 'block-01.json').read_text())['captures'][0]
+        self.assertEqual(entry['manifest_sha256'], hashlib.sha256(manifest.read_bytes()).hexdigest())
+        with self.assertRaises(SystemExit):
+            quote_link.attach(args)
+
+
+if __name__ == '__main__':
+    unittest.main()
