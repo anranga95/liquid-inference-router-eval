@@ -868,6 +868,11 @@ class _ValidHDU(_BaseHDU, _Verify):
         self._datasum = None
         self._datasum_valid = None
 
+        # Comments explicitly supplied by the user via add_checksum/add_datasum
+        # ``when`` argument; preserved on automatic checksum updates.
+        self._checksum_when = None
+        self._datasum_when = None
+
         if name is not None:
             self.name = name
         if ver is not None:
@@ -1212,6 +1217,8 @@ class _ValidHDU(_BaseHDU, _Verify):
         """
         cs = self._calculate_datasum()
 
+        self._datasum_when = when
+
         if when is None:
             when = f"data unit checksum updated {self._get_timestamp()}"
 
@@ -1260,6 +1267,8 @@ class _ValidHDU(_BaseHDU, _Verify):
         else:
             # Just calculate the data checksum
             data_cs = self._calculate_datasum()
+
+        self._checksum_when = when
 
         if when is None:
             when = f"HDU checksum updated {self._get_timestamp()}"
@@ -1370,12 +1379,28 @@ class _ValidHDU(_BaseHDU, _Verify):
                 )
             )
         ):
+            checksum_when = getattr(self, "_checksum_when", None)
+            datasum_when = getattr(self, "_datasum_when", None)
             if self._output_checksum == "datasum":
-                self.add_datasum(datasum_keyword=datasum_keyword)
+                self.add_datasum(when=datasum_when, datasum_keyword=datasum_keyword)
             elif self._output_checksum:
-                self.add_checksum(
-                    checksum_keyword=checksum_keyword, datasum_keyword=datasum_keyword
-                )
+                if checksum_when == datasum_when:
+                    self.add_checksum(
+                        when=checksum_when,
+                        checksum_keyword=checksum_keyword,
+                        datasum_keyword=datasum_keyword,
+                    )
+                else:
+                    self.add_datasum(
+                        when=datasum_when, datasum_keyword=datasum_keyword
+                    )
+                    self.add_checksum(
+                        when=checksum_when,
+                        override_datasum=True,
+                        checksum_keyword=checksum_keyword,
+                        datasum_keyword=datasum_keyword,
+                    )
+                    self._datasum_when = datasum_when
 
     def _get_timestamp(self):
         """
