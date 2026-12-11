@@ -1,6 +1,6 @@
 # xarray 11947 · quote-linked block, replicate 1
 
-**Status: proposed 2026-12-11, not approved.** No paid request until the user names a figure.
+**Status: approved $15.25 by the user at 2026-12-11T01:57Z; started by `start_block.py`.**
 
 ## Why this task
 
@@ -16,7 +16,7 @@ The next task in the pre-registered draw ([selection.json](selection.json), posi
 | Grader | [Dockerfile](../../xarray/11947/Dockerfile): the same pinned `python:3.12-slim` digest; xarray editable plus scipy, cftime, dask[array], hypothesis and the pytest plugins its config needs (not the full `[complete]` extra). Local image `cvi/xarray-11947:grader`, ID `sha256:b6705ec1…`, linux/arm64, xarray `2026.9.1.dev220+gdd55260aa`, numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, pytest 9.2.0. Run with `--network none` by the same [grade_docker.sh](../../xarray/11947/grade_docker.sh). `tests_sha256` `4d89da75…b956` |
 | Review | Greptile on PRs against `baseline/xarray-11947` (`missing.py` at the base commit), body = problem statement only |
 
-## Proposed figure: $15.25
+## Figure: $15.25 (approved)
 
 The same split and Architect buyer caps as the earlier blocks: Architect $3.50 (premium cap 2.24; cheapest, balanced and economy 0.42 each), Auto Code $3.50, Jev Router $4.50, Pareto Code $3.75. OpenRouter credit left before this block: $15.50.
 
