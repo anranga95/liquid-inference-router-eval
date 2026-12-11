@@ -109,5 +109,15 @@ class Observed(unittest.TestCase):
         self.assertIsNone(bp.observed('jev-router', {'generation_record': None}, {})['settled_usd'])
 
 
+class NeedsRequestTest(unittest.TestCase):
+    def test_a_review_request_is_sent_once_and_only_for_an_unreviewed_commit(self):
+        g = lambda sha, at: {'user': {'login': 'greptile-apps[bot]'}, 'commit_id': sha, 'submitted_at': at}
+        ask = lambda at: {'body': '@greptileai review', 'created_at': at}
+        self.assertTrue(bp.needs_request([], [], 'abc'))
+        self.assertFalse(bp.needs_request([g('abc', '2026-12-11T01:00:00Z')], [], 'abc'))
+        self.assertFalse(bp.needs_request([], [ask('2026-12-11T02:00:00Z')], 'abc'))
+        self.assertTrue(bp.needs_request([g('old', '2026-12-11T03:00:00Z')], [ask('2026-12-11T02:00:00Z')], 'abc'))
+
+
 if __name__ == '__main__':
     unittest.main()

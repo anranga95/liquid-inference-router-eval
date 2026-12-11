@@ -3,13 +3,14 @@
   python3 scripts/block_pipeline.py extract    --block <id>   first fenced diff of each response; production paths only; apply check
   python3 scripts/block_pipeline.py grade      --block <id>   the task's frozen grade_docker.sh on each applicable patch (local Docker)
   python3 scripts/block_pipeline.py review-prs --block <id>   one blind review PR per applicable patch (pushes branches, opens PRs)
+  python3 scripts/block_pipeline.py request-reviews --block <id>   ask Greptile again (one '@greptileai review' comment) on PRs it has not reviewed
   python3 scripts/block_pipeline.py reviews    --block <id>   read Greptile's score for each PR, only if it reviewed the candidate commit
   python3 scripts/block_pipeline.py records    --block <id>   results/phase2 records and allowlisted receipts
   python3 scripts/block_pipeline.py status     --block <id>   one line per arm
 
 The manifest is manifests/blocks/<id>/run.json (see RUNBOOK.md). Dispatch output is read from
 <blocks>/<id>/ as scripts/openrouter_block.py wrote it; working files go to <blocks>/<id>/pipeline/.
-Nothing here sends an inference request. `review-prs` is the only step that publishes anything.
+Nothing here sends an inference request. `review-prs` and `request-reviews` are the only steps that publish anything.
 Reasoning text is never copied into a receipt. A value that was not observed stays null: an unknown
 bill is never written as zero.
 """
@@ -207,6 +208,26 @@ def review_prs(b, a):
         subprocess.run(['git', 'worktree', 'remove', '--force', str(wt)], cwd=REPO)
 
 
+def needs_request(reviews, comments, sha):
+    """True if Greptile has not reviewed the candidate commit and no '@greptileai' request is newer than its last review."""
+    if any('greptile' in r['user']['login'] and r['commit_id'] == sha for r in reviews):
+        return False
+    last = max((r.get('submitted_at') or '' for r in reviews if 'greptile' in r['user']['login']), default='')
+    return not any('@greptileai' in (c.get('body') or '') and c['created_at'] > last for c in comments)
+
+
+def request_reviews(b, a):
+    """Re-ask Greptile on PRs it skipped (for example while the account had no credits). The comment names nothing about the candidate."""
+    gh = lambda path: json.loads(subprocess.check_output(['gh', 'api', f'repos/{GH}/{path}']))
+    for label, p in b.prs().items():
+        n = p['pr'].rsplit('/', 1)[1]
+        if needs_request(gh(f'pulls/{n}/reviews'), gh(f'issues/{n}/comments'), p['sha']):
+            subprocess.run(['gh', 'pr', 'comment', n, '--repo', GH, '--body', '@greptileai review'], check=True, capture_output=True)
+            print(label, 'requested', p['pr'])
+        else:
+            print(label, 'already reviewed or requested')
+
+
 def reviews(b, a):
     gh = lambda path: json.loads(subprocess.check_output(['gh', 'api', f'repos/{GH}/{path}']))
     out = {}
@@ -400,14 +421,14 @@ def status(b, a):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('command', choices=('extract', 'grade', 'review-prs', 'reviews', 'records', 'status'))
+    p.add_argument('command', choices=('extract', 'grade', 'review-prs', 'request-reviews', 'reviews', 'records', 'status'))
     p.add_argument('--block', required=True)
     p.add_argument('--blocks', default=str(REPO.parent / 'run-phase2-linked' / 'blocks'))
     p.add_argument('--out', default=str(REPO / 'results' / 'phase2'))
     p.add_argument('--again', action='store_true', help='grade: regrade arms that already have a grade')
     a = p.parse_args(argv)
     b = Block(a.block, a.blocks)
-    {'extract': extract, 'grade': grade, 'review-prs': review_prs, 'reviews': reviews, 'records': records, 'status': status}[a.command](b, a)
+    {'extract': extract, 'grade': grade, 'review-prs': review_prs, 'request-reviews': request_reviews, 'reviews': reviews, 'records': records, 'status': status}[a.command](b, a)
 
 
 if __name__ == '__main__':

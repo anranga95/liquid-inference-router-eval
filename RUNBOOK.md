@@ -37,6 +37,7 @@ Jev Router is the decision model behind Auto Code, so those two are not independ
        python3 scripts/block_pipeline.py grade      --block <id>     # local Docker, no network
        python3 scripts/block_pipeline.py review-prs --block <id>     # pushes review/cand-* branches and opens PRs
        python3 scripts/block_pipeline.py reviews    --block <id>     # repeat until every PR is scored; Greptile takes a few minutes
+       python3 scripts/block_pipeline.py request-reviews --block <id>  # only if Greptile skipped PRs (e.g. no credits): one '@greptileai review' comment each, then run reviews again
        python3 scripts/block_pipeline.py records    --block <id>
        python3 scripts/quote_link.py join --scheduled ~/cxy-collector-data/history --batches <id>
 

@@ -1,6 +1,6 @@
 # pytest 15486 · quote-linked block, replicate 1
 
-**Status: run 2026-12-10.** Approved $15.25 at 23:27 UTC. Captures at about 23:29 (extra panels) and 23:34 UTC (block); dispatch on all four venues at 23:35:37 UTC. Joined table: [QUOTE-JOIN-pytest15486-quote-01.md](../../../results/phase2/quotes/QUOTE-JOIN-pytest15486-quote-01.md). **Greptile reviews are pending:** review PRs 109–120 are open, but the Greptile account is out of review credits.
+**Status: run 2026-12-10.** Approved $15.25 at 23:27 UTC. Captures at about 23:29 (extra panels) and 23:34 UTC (block); dispatch on all four venues at 23:35:37 UTC. Joined table: [QUOTE-JOIN-pytest15486-quote-01.md](../../../results/phase2/quotes/QUOTE-JOIN-pytest15486-quote-01.md). Greptile scored every review PR (109–120) on 2026-12-11 after credits were added.
 
 ## Why this task
 
@@ -30,19 +30,19 @@ The same split and Architect buyer caps as the earlier blocks: Architect $3.50 (
 
 | Arm | Served | Settled | Tests | Greptile |
 |---|---|---|---|---|
-| Architect cheapest | deepseek-v4.1-flash-1017 (marin) | $0.000390 | **200/200** | pending |
+| Architect cheapest | deepseek-v4.1-flash-1017 (marin) | $0.000390 | **200/200** | 5/5 |
 | Architect economy | glm-5.3-flash (marscompute) | $0.001559 | no applicable diff | — |
-| Architect balanced | kimi-k3.1-pro (marscompute) | $0.026435 | **200/200** | pending |
-| Architect premium | claude-fable-latest | $0.671861 | **200/200** | pending |
-| Auto Code low | meta/muse-wonder | $0.139088 | **200/200** | pending |
-| Auto Code medium | gpt-6.2-sol | $0.068081 | **200/200** | pending |
-| Auto Code high | gemini-4-hydrogen | $0.072023 | **200/200** | pending |
-| Jev Router low | deepseek-v4.1-flash (Wafer) | $0.003795 | **200/200** | pending |
-| Jev Router medium | gpt-6.2-sol | $0.038551 | **200/200** | pending |
-| Jev Router high | gpt-6.2-sol | $0.041851 | **200/200** | pending |
-| Pareto Code low | claude-haiku-5.5 | $0.002624 | **200/200** | pending |
-| Pareto Code medium | gpt-6.1-terra | $0.016146 | **200/200** | pending |
-| Pareto Code high | claude-opus-5.5 | $0.101508 | **200/200** | pending |
+| Architect balanced | kimi-k3.1-pro (marscompute) | $0.026435 | **200/200** | 5/5 |
+| Architect premium | claude-fable-latest | $0.671861 | **200/200** | 5/5 |
+| Auto Code low | meta/muse-wonder | $0.139088 | **200/200** | 5/5 |
+| Auto Code medium | gpt-6.2-sol | $0.068081 | **200/200** | 5/5 |
+| Auto Code high | gemini-4-hydrogen | $0.072023 | **200/200** | 5/5 |
+| Jev Router low | deepseek-v4.1-flash (Wafer) | $0.003795 | **200/200** | 5/5 |
+| Jev Router medium | gpt-6.2-sol | $0.038551 | **200/200** | 5/5 |
+| Jev Router high | gpt-6.2-sol | $0.041851 | **200/200** | 5/5 |
+| Pareto Code low | claude-haiku-5.5 | $0.002624 | **200/200** | 5/5 |
+| Pareto Code medium | gpt-6.1-terra | $0.016146 | **200/200** | 5/5 |
+| Pareto Code high | claude-opus-5.5 | $0.101508 | **200/200** | 5/5 |
 
 Spend: $1.18391002 in all, every charge known. OpenRouter $0.48366619, equal to the account usage rise over the block; Architect $0.70024382 from four receipts.
 

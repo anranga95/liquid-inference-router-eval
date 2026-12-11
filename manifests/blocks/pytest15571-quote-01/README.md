@@ -1,6 +1,6 @@
 # pytest 15571 · quote-linked block, replicate 1
 
-**Status: run 2026-12-10.** Approved $15.25 at 22:48 UTC. Captures at 22:50:35 (extra panels) and 22:55:45 UTC (block); dispatch on all four venues at 22:56:45 UTC. Joined table: [QUOTE-JOIN-pytest15571-quote-01.md](../../../results/phase2/quotes/QUOTE-JOIN-pytest15571-quote-01.md). **Greptile reviews are incomplete:** it scored 2 of the 10 PRs, then reported that the account is out of review credits.
+**Status: run 2026-12-10.** Approved $15.25 at 22:48 UTC. Captures at 22:50:35 (extra panels) and 22:55:45 UTC (block); dispatch on all four venues at 22:56:45 UTC. Joined table: [QUOTE-JOIN-pytest15571-quote-01.md](../../../results/phase2/quotes/QUOTE-JOIN-pytest15571-quote-01.md). Greptile scored PRs 99–100 on the day and PRs 101–108 on 2026-12-11, after credits were added.
 
 ## Why this task
 
@@ -35,15 +35,15 @@ The same split and Architect buyer caps as astropy21004-quote-01, so the two blo
 | Architect economy | — | unknown | HTTP 503 overloaded | — |
 | Architect balanced | — | unknown | HTTP 503 overloaded | — |
 | Architect premium | — | unknown | HTTP 503 overloaded | — |
-| Auto Code low | gemini-4-hydrogen | $0.034823 | **213/213** | pending |
-| Auto Code medium | gemini-4-neon | $0.072495 | **213/213** | pending |
+| Auto Code low | gemini-4-hydrogen | $0.034823 | **213/213** | 4/5 |
+| Auto Code medium | gemini-4-neon | $0.072495 | **213/213** | 4/5 |
 | Auto Code high | gemini-4-hydrogen | $0.037538 | **213/213** | 4/5 |
-| Jev Router low | amazon/ergo-1.0 (Wafer) | $0.032413 | **213/213** | pending |
-| Jev Router medium | gpt-6.2-sol | $0.010664 | **213/213** | pending |
-| Jev Router high | gemini-4-neon | $0.122265 | **213/213** | pending |
-| Pareto Code low | claude-haiku-5.5 | $0.000705 | **213/213** | pending |
-| Pareto Code medium | gpt-6.1-terra | $0.004852 | **213/213** | pending |
-| Pareto Code high | claude-opus-5.5 | $0.027640 | **213/213** | pending |
+| Jev Router low | amazon/ergo-1.0 (Wafer) | $0.032413 | **213/213** | 4/5 |
+| Jev Router medium | gpt-6.2-sol | $0.010664 | **213/213** | 5/5 |
+| Jev Router high | gemini-4-neon | $0.122265 | **213/213** | 5/5 |
+| Pareto Code low | claude-haiku-5.5 | $0.000705 | **213/213** | 5/5 |
+| Pareto Code medium | gpt-6.1-terra | $0.004852 | **213/213** | 4/5 |
+| Pareto Code high | claude-opus-5.5 | $0.027640 | **213/213** | 4/5 |
 
 Spend: OpenRouter $0.34339325, equal to the account usage rise over the block; Architect $0.000244673 plus three unknown charges (at most $3.08 by their buyer caps).
 
@@ -52,4 +52,4 @@ Spend: OpenRouter $0.34339325, equal to the account usage rise over the block; A
 - **Architect answered three of four arms with HTTP 503 in about 5 s:** `{"code":"overloaded","retryable":true}`, "the exchange is busy", with `Retry-After: 2`. No job id or receipt came back. The runner never retries, so these are the arms' results and their charges stay unknown. Only cheapest, the fourth arm sent, got through.
 - **Architect cheapest served `gemini-2.5-flash-lite`**, a model not in the Architect offer book captured 1 minute before dispatch (`model_not_in_book`). Earlier blocks served `solar-mini-4.5` on this policy. Its patch deleted namedtuple support instead of excluding classes, so it fails the new test and the existing `test_namedtuple`; Greptile flagged both problems.
 - **Every OpenRouter arm solved it,** from $0.000705 (Pareto Code low, Haiku 5.5) to $0.122265 (Jev Router high, Gemini 4 Neon). Jev Router low served `amazon/ergo-1.0` again (115 s, 9,895 reasoning tokens).
-- **Greptile ran out of credits** after scoring Architect cheapest and Auto Code high (4/5 each; Auto Code high's one finding asks for regression tests). It posted the out-of-credits notice on PR 101 and nothing on the other seven. Those eight test solves are recorded as awaiting review, not as failures. Once credits are added, the reviews can be requested on PRs 101–108 and the records rebuilt.
+- **Greptile ran out of credits** after scoring Architect cheapest and Auto Code high (4/5 each). The other eight reviews (PRs 101–108) were requested again with `block_pipeline.py request-reviews` on 2026-12-11 after credits were added, and all were scored.

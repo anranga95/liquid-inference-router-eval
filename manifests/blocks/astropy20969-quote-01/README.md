@@ -1,6 +1,6 @@
 # astropy 20969 · quote-linked block, replicate 1
 
-**Status: run 2026-12-11.** Approved $15.25 at 00:33 UTC. Captures at about 00:35 (extra panels) and 00:40 UTC (block); dispatch on all four venues about a minute later. Joined table: [QUOTE-JOIN-astropy20969-quote-01.md](../../../results/phase2/quotes/QUOTE-JOIN-astropy20969-quote-01.md). **Greptile reviews are pending:** review PRs 121–130 are open, but the Greptile account is out of review credits.
+**Status: run 2026-12-11.** Approved $15.25 at 00:33 UTC. Captures at about 00:35 (extra panels) and 00:40 UTC (block); dispatch on all four venues about a minute later. Joined table: [QUOTE-JOIN-astropy20969-quote-01.md](../../../results/phase2/quotes/QUOTE-JOIN-astropy20969-quote-01.md). Greptile scored every review PR (121–130) on 2026-12-11 after credits were added.
 
 ## Why this task
 
@@ -30,18 +30,18 @@ The same split and Architect buyer caps as the earlier blocks: Architect $3.50 (
 
 | Arm | Served | Settled | Tests | Greptile |
 |---|---|---|---|---|
-| Architect cheapest | solar-mini-4.5 | $0.000000 | **47/47** | pending |
+| Architect cheapest | solar-mini-4.5 | $0.000000 | **47/47** | 5/5 |
 | Architect economy | — | unknown | HTTP 524 after 125.2 s | — |
-| Architect balanced | kimi-k3.1-pro (marscompute) | $0.036739 | **47/47** | pending |
-| Architect premium | claude-fable-latest | $0.344449 | **47/47** | pending |
-| Auto Code low | gemini-4-hydrogen | $0.141557 | **47/47** | pending |
-| Auto Code medium | gpt-6.2-sol | $0.054099 | **47/47** | pending |
-| Auto Code high | gemini-4-neon | $0.371943 | **47/47** | pending |
-| Jev Router low | deepseek-v4.1-flash (DigitalOcean) | $0.013701 | **47/47** | pending |
-| Jev Router medium | gemini-4-neon | $0.124998 | **47/47** | pending |
-| Jev Router high | gpt-6.2-sol | $0.079249 | **47/47** | pending |
+| Architect balanced | kimi-k3.1-pro (marscompute) | $0.036739 | **47/47** | 4/5 |
+| Architect premium | claude-fable-latest | $0.344449 | **47/47** | 4/5 |
+| Auto Code low | gemini-4-hydrogen | $0.141557 | **47/47** | 5/5 |
+| Auto Code medium | gpt-6.2-sol | $0.054099 | **47/47** | 4/5 |
+| Auto Code high | gemini-4-neon | $0.371943 | **47/47** | 4/5 |
+| Jev Router low | deepseek-v4.1-flash (DigitalOcean) | $0.013701 | **47/47** | 4/5 |
+| Jev Router medium | gemini-4-neon | $0.124998 | **47/47** | 4/5 |
+| Jev Router high | gpt-6.2-sol | $0.079249 | **47/47** | 4/5 |
 | Pareto Code low | claude-haiku-5.5 | $0.003717 | no applicable diff | — |
-| Pareto Code medium | gpt-6.1-terra | $0.026469 | **47/47** | pending |
+| Pareto Code medium | gpt-6.1-terra | $0.026469 | **47/47** | 4/5 |
 | Pareto Code high | claude-opus-5.5 | $0.144544 | no applicable diff | — |
 
 Spend: OpenRouter $0.96027544, equal to the account usage rise over the block; Architect $0.38118767 plus one unknown charge (economy, at most $0.42 by its buyer cap).
