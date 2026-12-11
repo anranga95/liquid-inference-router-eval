@@ -1,0 +1,309 @@
+{
+  "label": "pareto-code-medium",
+  "batch": "xarray11947-quote-01",
+  "replicate": 1,
+  "router": "pareto-code",
+  "venue": "OpenRouter Pareto Code",
+  "request_id": "gen-1796954794-xJ0ncZNobbKyt200fg5D",
+  "http_status": 200,
+  "dispatch_utc": "2026-12-11T02:06:34.130+00:00",
+  "t_end_utc": "2026-12-11T02:06:45Z",
+  "client_wall_s": 11.643,
+  "session_id": "orp2-xarray11947-quote-01-pareto-code-medium-defea98a1c66",
+  "generation_id": "gen-1796954794-xJ0ncZNobbKyt200fg5D",
+  "request_settings": {
+    "model": "openrouter/pareto-code",
+    "exchange": null
+  },
+  "request_body_sans_prompt": {
+    "model": "openrouter/pareto-code",
+    "messages": "[frozen prompt, sha256 in block]",
+    "session_id": "orp2-xarray11947-quote-01-pareto-code-medium-defea98a1c66",
+    "plugins": [
+      {
+        "id": "pareto-router",
+        "min_coding_score": 0.5
+      }
+    ]
+  },
+  "request_headers_extra": {
+    "X-OpenRouter-Metadata": "enabled"
+  },
+  "controls_sent": "model=openrouter/pareto-code, model, messages, session_id, plugins[pareto-router].min_coding_score only",
+  "block": {
+    "arm_order": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "arm_order_seed": null,
+    "arm_order_rule": "fixed",
+    "approved_usd": 3.75,
+    "probe_usd": 0.0,
+    "created_utc": "2026-12-11T02:06:12.333+00:00",
+    "credits_before": {
+      "total_credits": 25,
+      "total_usage": 9.50247837
+    },
+    "key_usage_delta_usd": 0.01757830000000027,
+    "exposure": {
+      "usd": 0.09299030000000001,
+      "unknown_bills": 0,
+      "basis": "sum of arm bills"
+    },
+    "stopped": null
+  },
+  "quote_at_dispatch": {
+    "experiment_id": "xarray11947-quote-01",
+    "quote_capture_run_id": "20261211T020512Z-f9ce7d",
+    "quote_capture_role": "block_dispatch",
+    "quote_manifest": "/Users/anr/cxy-collector-data/experiments/xarray11947-quote-01/20261211T020512Z-f9ce7d/manifest.json",
+    "quote_manifest_sha256": "1bed32319337b488def019f3c1c5d717c46337b5b10edfc5e57c7692dd3a9aa8",
+    "quote_age_at_dispatch_s": 75.4,
+    "clock_offset_s": 0.0,
+    "quote_evidence_at_dispatch": "fresh",
+    "other_pre_captures": [
+      {
+        "run_id": "20261211T020003Z-1d4db5",
+        "role": "router_candidates",
+        "manifest_sha256": "f3fc69e6e68a6443c0a1964e33dec3414b7042497c4bc9849e55945ecd0510cc",
+        "models": [
+          "anthropic/claude-opus-5.5",
+          "anthropic/claude-sonnet-5.5",
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna",
+          "x-ai/grok-4.7",
+          "openai/gpt-6.1-terra",
+          "google/gemini-4-carbon"
+        ],
+        "age_at_dispatch_s": 385.2
+      }
+    ]
+  },
+  "response_headers": {
+    "Date": "Fri, 11 Dec 2026 02:06:37 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "Server-Timing": "cfEdge;dur=12,cfOrigin;dur=0,cfWorker;dur=3012",
+    "Access-Control-Allow-Origin": "*",
+    "X-Generation-Id": "gen-1796954794-xJ0ncZNobbKyt200fg5D",
+    "access-control-expose-headers": "WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray",
+    "x-openrouter-release": "api;3dbcec94-1688-45c4-b955-f093b251b281",
+    "Permissions-Policy": "payment=(self \"https://checkout.stripe.com\" \"https://connect-js.stripe.com\" \"https://js.stripe.com\" \"https://*.js.stripe.com\" \"https://hooks.stripe.com\")",
+    "Referrer-Policy": "no-referrer, strict-origin-when-cross-origin",
+    "X-Content-Type-Options": "nosniff",
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+    "Server": "cloudflare",
+    "CF-RAY": "a680ee479d821923-ORD",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "response_sans_reasoning": {
+    "id": "gen-1796954794-xJ0ncZNobbKyt200fg5D",
+    "object": "chat.completion",
+    "created": 1796954794,
+    "model": "openai/gpt-6.1-terra",
+    "provider": "OpenAI",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "```diff\ndiff --git a/xarray/core/missing.py b/xarray/core/missing.py\n--- a/xarray/core/missing.py\n+++ b/xarray/core/missing.py\n@@ -604,8 +604,13 @@ def _floatize_x(\n             # offset (min(x)) and the variation (x - min(x)) can be\n             # represented by float.\n             xmin = x[i].values.min()\n-            x[i] = x[i]._to_numeric(offset=xmin, dtype=np.float64)\n-            new_x[i] = new_x[i]._to_numeric(offset=xmin, dtype=np.float64)\n+            # Use the same unit for both offsets, including when the target\n+            # has a finer resolution than the source.\n+            unit = np.datetime_data(x[i].dtype)[0] if x[i].dtype.kind in \"mM\" else None\n+            x[i] = x[i]._to_numeric(offset=xmin, datetime_unit=unit, dtype=np.float64)\n+            new_x[i] = new_x[i]._to_numeric(\n+                offset=xmin, datetime_unit=unit, dtype=np.float64\n+            )\n     return x, new_x\n```",
+          "refusal": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8345,
+      "completion_tokens": 946,
+      "total_tokens": 9291,
+      "cost": 0.0151605,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 8342,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0151605,
+        "upstream_inference_prompt_cost": 0.0104305,
+        "upstream_inference_completions_cost": 0.00473
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 688,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "openrouter_metadata": {
+      "requested": "openrouter/pareto-code",
+      "strategy": "pareto",
+      "region": "ORD",
+      "summary": "strategy=pareto, available=10, selected=OpenAI",
+      "attempt": 1,
+      "is_byok": false,
+      "endpoints": {
+        "total": 29,
+        "available": [
+          {
+            "provider": "OpenAI",
+            "model": "openai/gpt-6.1-terra-20261026",
+            "selected": true
+          },
+          {
+            "provider": "Google",
+            "model": "openai/gpt-6.1-terra-20261026",
+            "selected": false
+          },
+          {
+            "provider": "Azure",
+            "model": "openai/gpt-6.1-terra-20261026",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "google/gemini-4-neon-20261118",
+            "selected": false
+          },
+          {
+            "provider": "Google AI Studio",
+            "model": "google/gemini-4-neon-20261118",
+            "selected": false
+          },
+          {
+            "provider": "Claude Platform on AWS",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          },
+          {
+            "provider": "Amazon Bedrock",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          },
+          {
+            "provider": "Azure",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          },
+          {
+            "provider": "Anthropic",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          }
+        ]
+      },
+      "generation_time": 11476,
+      "pipeline": [
+        {
+          "type": "plugin",
+          "name": "pareto-router",
+          "summary": "Routed to openai/gpt-6.1-terra-20261026",
+          "data": {
+            "resolved_to": "openai/gpt-6.1-terra-20261026",
+            "tier_requested": "medium",
+            "tier_actual": "medium",
+            "fallback_models": [
+              "google/gemini-4-neon-20261118",
+              "anthropic/claude-opus-5.5-20260921"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "raw_response_sha256": "4480d7f3e0e1e1fd8e58584fae040018060ea692faeef5c97926b95287710e84",
+  "response_body_lost": false,
+  "generation_record": {
+    "data": {
+      "created_at": "2026-12-11T02:06:34.195Z",
+      "model": "openai/gpt-6.1-terra-20261026",
+      "app_id": null,
+      "external_user": null,
+      "streamed": true,
+      "cancelled": false,
+      "latency": 9562,
+      "moderation_latency": null,
+      "generation_time": 11476,
+      "tokens_prompt": 8901,
+      "tokens_completion": 233,
+      "native_tokens_prompt": 8345,
+      "native_tokens_completion": 946,
+      "native_tokens_completion_images": 0,
+      "native_tokens_reasoning": 688,
+      "native_tokens_cached": 0,
+      "num_media_prompt": null,
+      "num_input_audio_prompt": null,
+      "num_media_completion": 0,
+      "num_search_results": null,
+      "num_fetches": null,
+      "web_search_engine": null,
+      "origin": "",
+      "is_byok": false,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "service_tier": "default",
+      "usage": 0.0151605,
+      "router": "openrouter/pareto-code",
+      "user_agent": "Python-urllib/3.9",
+      "http_referer": null,
+      "request_id": "req-1796954794-j36t8t6U8Lwqm5uO9JAV",
+      "session_id": "orp2-xarray11947-quote-01-pareto-code-medium-defea98a1c66",
+      "preset_id": null,
+      "api_type": "completions",
+      "id": "gen-1796954794-xJ0ncZNobbKyt200fg5D",
+      "upstream_id": "resp_00238a07d93324bf016b1b5aaa761887d1b41277dff380508e",
+      "provider_responses": [
+        {
+          "endpoint_id": "2d2ad10f-098e-4bbf-aa95-11f705b2b9a2",
+          "id": "resp_00238a07d93324bf016b1b5aaa761887d1b41277dff380508e",
+          "is_byok": false,
+          "latency": 343,
+          "model_permaslug": "openai/gpt-6.1-terra-20261026",
+          "provider_name": "OpenAI",
+          "status": 200
+        }
+      ],
+      "total_cost": 0.0151605,
+      "cache_discount": -0.0020855,
+      "upstream_inference_cost": 0,
+      "provider_name": "OpenAI",
+      "response_cache_source_id": null,
+      "data_region": "global",
+      "workspace_id": "6737c622-6769-53e1-8e26-a78b4fca176e",
+      "billed_duration_ms": null
+    }
+  },
+  "gateway_routing": null,
+  "gateway_log": null,
+  "exchange": null,
+  "charge": null,
+  "timing": null,
+  "settlement": null,
+  "extraction": {
+    "label": "pareto-code-medium",
+    "status": "applicable",
+    "paths": [
+      "xarray/core/missing.py"
+    ]
+  },
+  "grade": {
+    "tests_required": 250,
+    "tests_passed": 250,
+    "test_exit": 0,
+    "candidate_apply": "ok",
+    "failing": [],
+    "solved": true
+  }
+}
