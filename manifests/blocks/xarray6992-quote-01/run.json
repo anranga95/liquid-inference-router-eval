@@ -1,0 +1,66 @@
+{
+  "experiment_id": "xarray6992-quote-01",
+  "status": "Proposed 2026-12-11; not approved. No paid request may be sent until the user names a figure.",
+  "purpose": "New hard column (xarray 6992) from the pilot's stratified SWE-bench Verified sample, run as a full block so all 13 router settings share one dispatch window, grader and review standard (Plus).",
+  "task": "pydata__xarray-6992",
+  "repository": "pydata/xarray",
+  "difficulty": "hard",
+  "replicate": 1,
+  "task_dir": "manifests/xarray/6992",
+  "prompt": "manifests/xarray/6992/prompt.txt",
+  "prompt_sha256": "6b6dee0c029880194caa366add9684c4c21d180290f68ec1092eeab028471b9e",
+  "base_commit": "45c0a114e2b7b27b83c9618bc05b36afac82183c",
+  "tests_sha256": "164fab5bcebf0d345b30d253b542b9567574e8b9295f5dbcd57f45675a365344",
+  "grader_image": "swebench/sweb.eval.x86_64.pydata_1776_xarray-6992@sha256:a70eb8c7e98b984c8c9a75c8e165d564d2f0bd16c1717320dbab40f771691112",
+  "production_prefix": "xarray/",
+  "review": {
+    "baseline": "baseline-v1/xarray-6992",
+    "tier": "plus",
+    "config_sha256": "b3d9bbb75f88bf4452b954d5f8b5aba5fbfbf105ae781223a3189549f0d7f4d4",
+    "title": "xarray 6992",
+    "commit_message": "Submit index refactor candidate",
+    "body_file": "manifests/xarray/6992/task.md"
+  },
+  "approval": null,
+  "routers": {
+    "architect": {
+      "proposed_usd": 3.5,
+      "arm_caps": {
+        "premium": 2.24,
+        "cheapest": 0.42,
+        "balanced": 0.42,
+        "economy": 0.42
+      }
+    },
+    "auto-code": {
+      "proposed_usd": 3.5
+    },
+    "jev-router": {
+      "proposed_usd": 4.5
+    },
+    "pareto-code": {
+      "proposed_usd": 3.75
+    }
+  },
+  "captures": {
+    "router_candidates": [
+      "anthropic/claude-opus-5.5",
+      "anthropic/claude-sonnet-5.5",
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna",
+      "x-ai/grok-4.7",
+      "openai/gpt-6.1-terra",
+      "google/gemini-4-carbon"
+    ],
+    "block_dispatch": [
+      "google/gemini-4-neon",
+      "openai/gpt-6.2-sol",
+      "google/gemini-4-hydrogen",
+      "anthropic/claude-fable-5.2",
+      "moonshotai/kimi-k3.1-pro",
+      "deepseek/deepseek-v4.1-flash-1017",
+      "meta/muse-wonder",
+      "z-ai/glm-5.3-flash"
+    ]
+  }
+}

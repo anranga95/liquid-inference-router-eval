@@ -1,0 +1,66 @@
+{
+  "experiment_id": "astropy13579-quote-01",
+  "status": "Proposed 2026-12-11; not approved. No paid request may be sent until the user names a figure.",
+  "purpose": "New hard column (Astropy 13579) from the pilot's stratified SWE-bench Verified sample, run as a full block so all 13 router settings share one dispatch window, grader and review standard (Plus).",
+  "task": "astropy__astropy-13579",
+  "repository": "astropy/astropy",
+  "difficulty": "hard",
+  "replicate": 1,
+  "task_dir": "manifests/astropy/13579",
+  "prompt": "manifests/astropy/13579/prompt.txt",
+  "prompt_sha256": "8e5553bdc69d21dc13301e60fefad4f0e39688313122f890039b196f12d28d61",
+  "base_commit": "0df94ff7097961e92fd7812036a24b145bc13ca8",
+  "tests_sha256": "e20662a7ded7130ecec68b492b38ddbdae83917a76db158982f4a716048be007",
+  "grader_image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-13579@sha256:f3dc11a37649430d6a7a3aac4858477db8f19d9a941f056f875e8e566066ffe3",
+  "production_prefix": "astropy/",
+  "review": {
+    "baseline": "baseline-v1/astropy-13579",
+    "tier": "plus",
+    "config_sha256": "b3d9bbb75f88bf4452b954d5f8b5aba5fbfbf105ae781223a3189549f0d7f4d4",
+    "title": "astropy 13579",
+    "commit_message": "Submit sliced WCS candidate",
+    "body_file": "manifests/astropy/13579/task.md"
+  },
+  "approval": null,
+  "routers": {
+    "architect": {
+      "proposed_usd": 3.5,
+      "arm_caps": {
+        "premium": 2.24,
+        "cheapest": 0.42,
+        "balanced": 0.42,
+        "economy": 0.42
+      }
+    },
+    "auto-code": {
+      "proposed_usd": 3.5
+    },
+    "jev-router": {
+      "proposed_usd": 4.5
+    },
+    "pareto-code": {
+      "proposed_usd": 3.75
+    }
+  },
+  "captures": {
+    "router_candidates": [
+      "anthropic/claude-opus-5.5",
+      "anthropic/claude-sonnet-5.5",
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna",
+      "x-ai/grok-4.7",
+      "openai/gpt-6.1-terra",
+      "google/gemini-4-carbon"
+    ],
+    "block_dispatch": [
+      "google/gemini-4-neon",
+      "openai/gpt-6.2-sol",
+      "google/gemini-4-hydrogen",
+      "anthropic/claude-fable-5.2",
+      "moonshotai/kimi-k3.1-pro",
+      "deepseek/deepseek-v4.1-flash-1017",
+      "meta/muse-wonder",
+      "z-ai/glm-5.3-flash"
+    ]
+  }
+}
