@@ -1,0 +1,38 @@
+[
+ {
+  "block": "pytest15571-quote-01",
+  "label": "architect-cheapest",
+  "cand": "cand-e8936361",
+  "base": "calib-01/pytest-15571",
+  "base_sha": "bee9a37b08355e4ed51a9f905bbf5e22a7c2f933",
+  "sha": "e0b5a65742f14192add07a1189775f17c9ebe06a",
+  "pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/142"
+ },
+ {
+  "block": "xarray11947-quote-01",
+  "label": "architect-balanced",
+  "cand": "cand-f8ed2d39",
+  "base": "calib-01/xarray-11947",
+  "base_sha": "bca1cc672c8f1a057fc4c4be8115e4411e563d49",
+  "sha": "0f173512cde98dacb82ec27e6f4fdcf79793b1e1",
+  "pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/143"
+ },
+ {
+  "block": "xarray11947-quote-01",
+  "label": "auto-code-medium",
+  "cand": "cand-4bbbfcd0",
+  "base": "calib-01/xarray-11947",
+  "base_sha": "bca1cc672c8f1a057fc4c4be8115e4411e563d49",
+  "sha": "dec4d842570b0d6c69ef7bcdfa9ff1a815235ba3",
+  "pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/144"
+ },
+ {
+  "block": "astropy20969-quote-01",
+  "label": "auto-code-medium",
+  "cand": "cand-b3a84730",
+  "base": "calib-01/astropy-20969",
+  "base_sha": "5bf78eedc1540e749980841e5498ef5ee2951fd1",
+  "sha": "191d8fda5e13cddf59303081ae883e460bb46ddc",
+  "pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/145"
+ }
+]

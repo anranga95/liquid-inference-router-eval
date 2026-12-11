@@ -1,0 +1,34 @@
+[
+ {
+  "block": "pytest15571-quote-01",
+  "label": "architect-cheapest",
+  "default_pr": 99,
+  "default_score": 4,
+  "tests": "211/213",
+  "expect": "below 5 (real bug: two tests fail; default review's P1 found it)"
+ },
+ {
+  "block": "xarray11947-quote-01",
+  "label": "architect-balanced",
+  "default_pr": 132,
+  "default_score": 4,
+  "tests": "246/250",
+  "expect": "below 5 (real bug: breaks cftime; default review's P1 found it)"
+ },
+ {
+  "block": "xarray11947-quote-01",
+  "label": "auto-code-medium",
+  "default_pr": 135,
+  "default_score": 4,
+  "tests": "250/250",
+  "expect": "5 (default review's only finding: no regression test)"
+ },
+ {
+  "block": "astropy20969-quote-01",
+  "label": "auto-code-medium",
+  "default_pr": 126,
+  "default_score": 4,
+  "tests": "47/47",
+  "expect": "5 (default review's only finding: no regression test)"
+ }
+]

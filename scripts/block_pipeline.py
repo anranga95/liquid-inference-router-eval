@@ -243,7 +243,9 @@ def reviews(b, a):
         body = ((rv or {}).get('body') or '') + '\n' + (desc if on_head else '')
         m = re.search(r'greptile_confidence_score:(\d)', body) or re.search(r'Confidence Score:\s*(\d)/5', body)
         comments = [c for c in gh(f'pulls/{n}/comments') if 'greptile' in c['user']['login'] and c.get('commit_id') == p['sha']]
+        tier = re.search(r'Review tier: ([a-z]+)', body)
         out[label] = {'pr': p['pr'], 'reviewed_commit': p['sha'] if m and (rv or on_head) else None, 'confidence_out_of_5': int(m.group(1)) if m else None,
+                      'tier': tier.group(1) if tier and m else None,
                       'review_status': (rv or {}).get('state'), 'submitted_at': (rv or {}).get('submitted_at'),
                       'findings': [{'path': c['path'], 'line': c.get('line'), 'body': c['body'][:400]} for c in comments]}
         print(label, out[label]['confidence_out_of_5'], len(comments), 'findings')
@@ -368,7 +370,7 @@ def records(b, a):
             'input_tokens': o['input_tokens'], 'output_tokens': tok_out, 'reasoning_tokens': reasoning, 'cached_tokens': o['cached_tokens'],
             'quote_input_per_m': None, 'quote_output_per_m': None, 'settled_usd': o['settled_usd'], 'latency_s': a_['wall_s'], 'status': status,
             'tests_passed': gr['tests_passed'] if applied else None, 'tests_required': nreq, 'test_exit': gr.get('test_exit') if applied else None,
-            'greptile_score': rv.get('confidence_out_of_5'), 'reviewed_commit': rv.get('reviewed_commit'), 'pr_url': pr.get('pr'), 'patch_commit': pr.get('sha'),
+            'greptile_score': rv.get('confidence_out_of_5'), 'greptile_tier': rv.get('tier'), 'reviewed_commit': rv.get('reviewed_commit'), 'pr_url': pr.get('pr'), 'patch_commit': pr.get('sha'),
             'protocol_version': '2', 'router': router, 'requested_endpoint': a_['request_body_sans_prompt'].get('model'), 'router_setting_name': setting,
             'router_setting_value': (a_['request_body_sans_prompt'].get('plugins') or [{}])[0].get(setting) if setting else None,
             'echoed_tier': par.get('tier_actual') if router == 'pareto-code' else jev.get('cost_tier') if setting == 'cost_tier' else None,
