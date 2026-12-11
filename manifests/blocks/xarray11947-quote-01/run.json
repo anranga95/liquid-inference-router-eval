@@ -1,0 +1,64 @@
+{
+  "experiment_id": "xarray11947-quote-01",
+  "status": "Proposed 2026-12-11; not approved. No paid request may be sent until the user names a figure.",
+  "purpose": "First block on pydata/xarray#11947, the next task in the pre-registered draw after astropy 20969. Same venues, arms, Architect buyer caps and quote panels as astropy20969-quote-01.",
+  "task": "pydata__xarray-11947",
+  "repository": "pydata/xarray",
+  "difficulty": "easy",
+  "replicate": 1,
+  "task_dir": "manifests/xarray/11947",
+  "prompt": "manifests/xarray/11947/prompt.txt",
+  "prompt_sha256": "3b2b952d21d4ebb52d701edae079ff744742af8e677766ffdb87183e53414859",
+  "base_commit": "dd55260aabf1f5ee14bd34de0e88a04a50b3e64e",
+  "tests_sha256": "4d89da75b95b1d683b9e34a7f0626a45524c80455b056040607b44a093c4b956",
+  "grader_image": "cvi/xarray-11947:grader@sha256:b6705ec12a1c8110dc7a263c46d8bccf3df8b14fde4b5a5db647f000fbecccd1",
+  "production_prefix": "xarray/",
+  "review": {
+    "baseline": "baseline/xarray-11947",
+    "title": "xarray 11947",
+    "commit_message": "Submit datetime interp candidate",
+    "body_file": "manifests/xarray/11947/task.md"
+  },
+  "approval": null,
+  "routers": {
+    "architect": {
+      "proposed_usd": 3.5,
+      "arm_caps": {
+        "premium": 2.24,
+        "cheapest": 0.42,
+        "balanced": 0.42,
+        "economy": 0.42
+      }
+    },
+    "auto-code": {
+      "proposed_usd": 3.5
+    },
+    "jev-router": {
+      "proposed_usd": 4.5
+    },
+    "pareto-code": {
+      "proposed_usd": 3.75
+    }
+  },
+  "captures": {
+    "router_candidates": [
+      "anthropic/claude-opus-5.5",
+      "anthropic/claude-sonnet-5.5",
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna",
+      "x-ai/grok-4.7",
+      "openai/gpt-6.1-terra",
+      "google/gemini-4-carbon"
+    ],
+    "block_dispatch": [
+      "google/gemini-4-neon",
+      "openai/gpt-6.2-sol",
+      "google/gemini-4-hydrogen",
+      "anthropic/claude-fable-5.2",
+      "moonshotai/kimi-k3.1-pro",
+      "deepseek/deepseek-v4.1-flash-1017",
+      "meta/muse-wonder",
+      "z-ai/glm-5.3-flash"
+    ]
+  }
+}

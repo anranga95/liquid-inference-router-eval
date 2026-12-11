@@ -1,0 +1,19 @@
+{
+ "rule": "Same pre-registered rule, seed and draw order as manifests/blocks/pytest15439-quote-01/selection.json (fixed 2026-12-10 before any output). This block continues down the same order and takes the next draw that passes checks (a)-(c).",
+ "draw_source": "manifests/blocks/pytest15439-quote-01/selection.json",
+ "position_in_draw_order": 8,
+ "check": {
+  "pr": "pydata/xarray#11947",
+  "result": "accepted",
+  "issue": "pydata/xarray#11946 (opened 2026-11-27T05:57Z)",
+  "merged": "2026-12-01T09:10:08Z",
+  "merge_commit": "b2fd042edb01bc46a9575d158a3d2eac6f9bd874",
+  "base": "dd55260aabf1f5ee14bd34de0e88a04a50b3e64e (only parent of the squash merge)",
+  "eligibility": "bug fix merged after 2026-11-20; one linked issue opened after 2026-07-01; one non-test source file (xarray/core/missing.py, +9/-2) plus a whats-new entry; platform-independent; not a race",
+  "a": "pass: the issue has a reproduction and prose; no diff. The prose names _floatize_x and proposes the fix: pass the original coordinate's datetime unit to both conversions.",
+  "b": "pass. test_datetime_mismatched_units covers the issue's example over every pair of s/ms/us/ns units (the issue reports all six finer-target pairs failing and equal or coarser pairs working); test_timedelta_mismatched_units and test_datetime_mismatched_units_nd_and_dataset cover the timedelta, multidimensional, Dataset.interp and interp_like cases the issue lists. Chunked arrays, also listed, are not tested.",
+  "c": "pass: in the pinned grader 8 fail-to-pass cases fail on the base and pass with the upstream fix; 242 pass-to-pass cases (all of xarray/tests/test_interp.py that run in this image; 1 xfail excluded) pass on both; identical across three base and three fixed runs.",
+  "grader_note": "First xarray grader in these blocks. The image installs xarray in editable mode plus scipy, cftime, dask[array], hypothesis and the pytest plugins xarray's pytest config requires, not the full [complete] extra; tests needing other optional packages are skipped and so are not required.",
+  "recall_note": "The issue was public from 2026-11-27 and the PR from the same day. Only amazon/ergo-1.0 (2026-12-01) among models seen in these blocks was released after that; its training cutoff is not published."
+ }
+}
