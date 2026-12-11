@@ -607,8 +607,20 @@ def _floatize_x(
             # offset (min(x)) and the variation (x - min(x)) can be
             # represented by float.
             xmin = x[i].values.min()
-            x[i] = x[i]._to_numeric(offset=xmin, dtype=np.float64)
-            new_x[i] = new_x[i]._to_numeric(offset=xmin, dtype=np.float64)
+            # Use a common unit for both the original and the new coordinates,
+            # otherwise their numeric representations may have different scales
+            # (e.g. datetime64[us] coordinates and datetime64[ns] targets).
+            datetime_unit = None
+            if x[i].dtype.kind in "mM":
+                unit, _ = np.datetime_data(x[i].dtype)
+                if unit != "generic":
+                    datetime_unit = unit
+            x[i] = x[i]._to_numeric(
+                offset=xmin, datetime_unit=datetime_unit, dtype=np.float64
+            )
+            new_x[i] = new_x[i]._to_numeric(
+                offset=xmin, datetime_unit=datetime_unit, dtype=np.float64
+            )
     return x, new_x
 
 
