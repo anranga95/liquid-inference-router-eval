@@ -776,7 +776,7 @@ class BaseCoordinateFrame(MaskableShapedLikeNDArray):
                 "without positional (representation) data."
             )
 
-        if differential_data:
+        if differential_data is not None:
             # Check that differential data provided has units compatible
             # with time-derivative of representation data.
             # NOTE: there is no dimensionless time while lengths can be
