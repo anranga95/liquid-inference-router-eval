@@ -143,6 +143,13 @@ class CDS(Base):
         """
         tokens = cls._tokens
 
+        def collapse(x):
+            # combined_units yields a (numerator, denominator) pair; collapse
+            # it to a single unit. Other values are returned unchanged.
+            if isinstance(x, tuple):
+                return x[0] / x[1]
+            return x
+
         def p_main(p):
             """
             main : factor combined_units
@@ -156,11 +163,11 @@ class CDS(Base):
             from astropy.units.core import Unit
 
             if len(p) == 3:
-                p[0] = Unit(p[1] * p[2])
+                p[0] = Unit(p[1] * collapse(p[2]))
             elif len(p) == 4:
-                p[0] = dex(p[2])
+                p[0] = dex(collapse(p[2]))
             else:
-                p[0] = Unit(p[1])
+                p[0] = Unit(collapse(p[1]))
 
         def p_combined_units(p):
             """
@@ -174,20 +181,23 @@ class CDS(Base):
             product_of_units : unit_expression PRODUCT combined_units
                              | unit_expression
             """
+            # Each result is a (numerator, denominator) pair.
             if len(p) == 4:
-                p[0] = p[1] * p[3]
+                p[0] = (p[1] * p[3][0], p[3][1])
             else:
-                p[0] = p[1]
+                p[0] = (p[1], core.dimensionless_unscaled)
 
         def p_division_of_units(p):
             """
             division_of_units : DIVISION unit_expression
                               | unit_expression DIVISION combined_units
             """
+            # In CDS, everything following a '/' is in the denominator,
+            # so a/b/c means a/(b*c).
             if len(p) == 3:
-                p[0] = p[2] ** -1
+                p[0] = (core.dimensionless_unscaled, p[2])
             else:
-                p[0] = p[1] / p[3]
+                p[0] = (p[1], p[3][0] * p[3][1])
 
         def p_unit_expression(p):
             """
@@ -197,7 +207,7 @@ class CDS(Base):
             if len(p) == 2:
                 p[0] = p[1]
             else:
-                p[0] = p[2]
+                p[0] = collapse(p[2])
 
         def p_factor(p):
             """
