@@ -1,0 +1,319 @@
+{
+  "label": "pareto-code-high",
+  "batch": "astropy13579-quote-01",
+  "replicate": 1,
+  "router": "pareto-code",
+  "venue": "OpenRouter Pareto Code",
+  "request_id": "gen-1796968753-JHp7olezcxuzXcxNAlSe",
+  "http_status": 200,
+  "dispatch_utc": "2026-12-11T05:59:13.897+00:00",
+  "t_end_utc": "2026-12-11T05:59:24Z",
+  "client_wall_s": 10.435,
+  "session_id": "orp2-astropy13579-quote-01-pareto-code-high-037f33155781",
+  "generation_id": "gen-1796968753-JHp7olezcxuzXcxNAlSe",
+  "request_settings": {
+    "model": "openrouter/pareto-code",
+    "exchange": null
+  },
+  "request_body_sans_prompt": {
+    "model": "openrouter/pareto-code",
+    "messages": "[frozen prompt, sha256 in block]",
+    "session_id": "orp2-astropy13579-quote-01-pareto-code-high-037f33155781",
+    "plugins": [
+      {
+        "id": "pareto-router",
+        "min_coding_score": 0.8
+      }
+    ]
+  },
+  "request_headers_extra": {
+    "X-OpenRouter-Metadata": "enabled"
+  },
+  "controls_sent": "model=openrouter/pareto-code, model, messages, session_id, plugins[pareto-router].min_coding_score only",
+  "block": {
+    "arm_order": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "arm_order_seed": null,
+    "arm_order_rule": "fixed",
+    "approved_usd": 3.75,
+    "probe_usd": 0.0,
+    "created_utc": "2026-12-11T05:54:20.254+00:00",
+    "credits_before": {
+      "total_credits": 25,
+      "total_usage": 13.84837791
+    },
+    "key_usage_delta_usd": 0.5224543000000015,
+    "exposure": {
+      "usd": 0.062363800000000004,
+      "unknown_bills": 0,
+      "basis": "sum of arm bills"
+    },
+    "stopped": null
+  },
+  "quote_at_dispatch": {
+    "experiment_id": "astropy13579-quote-01",
+    "quote_capture_run_id": "20261211T055320Z-aa4045",
+    "quote_capture_role": "block_dispatch",
+    "quote_manifest": "/Users/anr/cxy-collector-data/experiments/astropy13579-quote-01/20261211T055320Z-aa4045/manifest.json",
+    "quote_manifest_sha256": "dbe9e9b21e7b32c39e7b92917d9f34b3d7190df263baf8c114177fd27fc4a515",
+    "quote_age_at_dispatch_s": 346.3,
+    "clock_offset_s": 0.0,
+    "quote_evidence_at_dispatch": "stale: 346 s old, over 300 s",
+    "other_pre_captures": [
+      {
+        "run_id": "20261211T054810Z-3a2d30",
+        "role": "router_candidates",
+        "manifest_sha256": "f9561a9053fabbac616ef3ec8c18e27544793eacc945facd6c4d84a4035a66b6",
+        "models": [
+          "anthropic/claude-opus-5.5",
+          "anthropic/claude-sonnet-5.5",
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna",
+          "x-ai/grok-4.7",
+          "openai/gpt-6.1-terra",
+          "google/gemini-4-carbon"
+        ],
+        "age_at_dispatch_s": 657.3
+      }
+    ]
+  },
+  "response_headers": {
+    "Date": "Fri, 11 Dec 2026 05:59:16 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "Server-Timing": "cfEdge;dur=11,cfOrigin;dur=0,cfWorker;dur=3008",
+    "Access-Control-Allow-Origin": "*",
+    "X-Generation-Id": "gen-1796968753-JHp7olezcxuzXcxNAlSe",
+    "access-control-expose-headers": "WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray",
+    "x-openrouter-release": "api;90976c4c-d9ff-4a78-8588-00bc1f114ff1",
+    "Permissions-Policy": "payment=(self \"https://checkout.stripe.com\" \"https://connect-js.stripe.com\" \"https://js.stripe.com\" \"https://*.js.stripe.com\" \"https://hooks.stripe.com\")",
+    "Referrer-Policy": "no-referrer, strict-origin-when-cross-origin",
+    "X-Content-Type-Options": "nosniff",
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+    "Server": "cloudflare",
+    "CF-RAY": "a68243183813fa17-ORD",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "response_sans_reasoning": {
+    "id": "gen-1796968753-JHp7olezcxuzXcxNAlSe",
+    "object": "chat.completion",
+    "created": 1796968754,
+    "model": "anthropic/claude-opus-5.5",
+    "provider": "Claude Platform on AWS",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "end_turn",
+        "message": {
+          "role": "assistant",
+          "content": "The bug is in `SlicedLowLevelWCS.world_to_pixel_values`, and the patch below changes only that method. I haven't run your reproduction against it.\n\n**Why it happens:** when a world dimension has been sliced away, the wrapper still has to pass a value for it to the underlying WCS. It currently passes a hard-coded `1.` (here, 1 m of wavelength rather than 1.05 \u00c5). Your PC matrix couples wavelength with a spatial pixel axis (`PC2_3 = -1`). So that wrong wavelength pushes the first spatial pixel coordinate to about 1.8e11.\n\n**Fix:** for each dropped world dimension, use the value it actually has on the slice. This is found by converting pixel coordinates `0` for the kept axes, together with the fixed sliced indices, to world coordinates. The `dropped_world_dimensions` property already computes these values the same way. With your example, the dropped wavelength becomes 1.05 \u00c5, and the sliced `world_to_pixel` should give the same spatial pixels as the full WCS.\n\n```diff\n--- a/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n+++ b/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n@@ -243,6 +243,8 @@ class SlicedLowLevelWCS(BaseWCSWrapper):\n         return world_arrays\n \n     def world_to_pixel_values(self, *world_arrays):\n+        sliced_out_world_coords = self._pixel_to_world_values_all(*[0]*len(self._pixel_keep))\n+\n         world_arrays = tuple(map(np.asanyarray, world_arrays))\n         world_arrays_new = []\n         iworld_curr = -1\n@@ -251,7 +253,7 @@ class SlicedLowLevelWCS(BaseWCSWrapper):\n                 iworld_curr += 1\n                 world_arrays_new.append(world_arrays[iworld_curr])\n             else:\n-                world_arrays_new.append(1.)\n+                world_arrays_new.append(sliced_out_world_coords[iworld])\n \n         world_arrays_new = np.broadcast_arrays(*world_arrays_new)\n         pixel_arrays = list(self._wcs.world_to_pixel_values(*world_arrays_new))\n```",
+          "refusal": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6583,
+      "completion_tokens": 1124,
+      "total_tokens": 7707,
+      "cost": 0.048812,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.048812,
+        "upstream_inference_prompt_cost": 0.026332,
+        "upstream_inference_completions_cost": 0.02248
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 328,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "openrouter_metadata": {
+      "requested": "openrouter/pareto-code",
+      "strategy": "pareto",
+      "region": "ORD",
+      "summary": "strategy=pareto, available=12, selected=Claude Platform on AWS",
+      "attempt": 1,
+      "is_byok": false,
+      "endpoints": {
+        "total": 29,
+        "available": [
+          {
+            "provider": "Claude Platform on AWS",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": true
+          },
+          {
+            "provider": "Amazon Bedrock",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          },
+          {
+            "provider": "Azure",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          },
+          {
+            "provider": "Anthropic",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          },
+          {
+            "provider": "Anthropic",
+            "model": "anthropic/claude-fable-5.2-20261109",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "anthropic/claude-fable-5.2-20261109",
+            "selected": false
+          },
+          {
+            "provider": "Azure",
+            "model": "anthropic/claude-fable-5.2-20261109",
+            "selected": false
+          },
+          {
+            "provider": "OpenAI",
+            "model": "openai/gpt-6.2-astra-20261117",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "openai/gpt-6.2-astra-20261117",
+            "selected": false
+          },
+          {
+            "provider": "Azure",
+            "model": "openai/gpt-6.2-astra-20261117",
+            "selected": false
+          },
+          {
+            "provider": "Amazon Bedrock",
+            "model": "openai/gpt-6.2-astra-20261117",
+            "selected": false
+          }
+        ]
+      },
+      "generation_time": 10184,
+      "pipeline": [
+        {
+          "type": "plugin",
+          "name": "pareto-router",
+          "summary": "Routed to anthropic/claude-opus-5.5-20260921",
+          "data": {
+            "resolved_to": "anthropic/claude-opus-5.5-20260921",
+            "tier_requested": "high",
+            "tier_actual": "high",
+            "fallback_models": [
+              "anthropic/claude-fable-5.2-20261109",
+              "openai/gpt-6.2-astra-20261117"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "raw_response_sha256": "2851c3d3ffbecb6769be3560c4e5f7c284d1bfad2534561129529ece34182e51",
+  "response_body_lost": false,
+  "generation_record": {
+    "data": {
+      "created_at": "2026-12-11T05:59:13.97Z",
+      "model": "anthropic/claude-opus-5.5-20260921",
+      "app_id": null,
+      "external_user": null,
+      "streamed": true,
+      "cancelled": false,
+      "latency": 2778,
+      "moderation_latency": null,
+      "generation_time": 10184,
+      "tokens_prompt": 4194,
+      "tokens_completion": 546,
+      "native_tokens_prompt": 6583,
+      "native_tokens_completion": 1124,
+      "native_tokens_completion_images": null,
+      "native_tokens_reasoning": 328,
+      "native_tokens_cached": 0,
+      "num_media_prompt": null,
+      "num_input_audio_prompt": null,
+      "num_media_completion": 0,
+      "num_search_results": null,
+      "num_fetches": null,
+      "web_search_engine": null,
+      "origin": "",
+      "is_byok": false,
+      "finish_reason": "stop",
+      "native_finish_reason": "end_turn",
+      "service_tier": "default",
+      "usage": 0.048812,
+      "router": "openrouter/pareto-code",
+      "user_agent": "Python-urllib/3.9",
+      "http_referer": null,
+      "request_id": "req-1796968753-XjOZSIAxB1VA9xJ9lifH",
+      "session_id": "orp2-astropy13579-quote-01-pareto-code-high-037f33155781",
+      "preset_id": null,
+      "api_type": "completions",
+      "id": "gen-1796968753-JHp7olezcxuzXcxNAlSe",
+      "upstream_id": "msg_011ChuRhzi5i4FiqXKJwoiQK",
+      "provider_responses": [
+        {
+          "endpoint_id": "3a2388bc-3740-4e64-a1f5-4e301726b6b9",
+          "id": "msg_011ChuRhzi5i4FiqXKJwoiQK",
+          "is_byok": false,
+          "latency": 160,
+          "model_permaslug": "anthropic/claude-opus-5.5-20260921",
+          "provider_name": "Claude Platform on AWS",
+          "status": 200
+        }
+      ],
+      "total_cost": 0.048812,
+      "cache_discount": null,
+      "upstream_inference_cost": 0,
+      "provider_name": "Claude Platform on AWS",
+      "response_cache_source_id": null,
+      "data_region": "global",
+      "workspace_id": "6737c622-6769-53e1-8e26-a78b4fca176e",
+      "billed_duration_ms": null
+    }
+  },
+  "gateway_routing": null,
+  "gateway_log": null,
+  "exchange": null,
+  "charge": null,
+  "timing": null,
+  "settlement": null,
+  "extraction": {
+    "label": "pareto-code-high",
+    "status": "applicable",
+    "paths": [
+      "astropy/wcs/wcsapi/wrappers/sliced_wcs.py"
+    ]
+  },
+  "grade": {
+    "tests_required": 41,
+    "tests_passed": 41,
+    "test_exit": 0,
+    "candidate_apply": "ok",
+    "failing": [],
+    "solved": true
+  }
+}

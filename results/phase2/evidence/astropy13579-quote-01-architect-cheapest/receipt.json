@@ -1,0 +1,910 @@
+{
+  "label": "architect-cheapest",
+  "batch": "astropy13579-quote-01",
+  "replicate": 1,
+  "router": "architect",
+  "venue": "Architect",
+  "request_id": "6302a039877f72fc0c916f165dd251e5",
+  "http_status": 200,
+  "dispatch_utc": "2026-12-11T05:54:20.265+00:00",
+  "t_end_utc": "2026-12-11T05:54:46Z",
+  "client_wall_s": 25.737,
+  "session_id": "6302a039877f72fc0c916f165dd251e5",
+  "generation_id": null,
+  "request_settings": {
+    "model": "architect.auto:cheapest",
+    "exchange": {
+      "cap_usd": 0.42,
+      "response_cache": false
+    }
+  },
+  "request_body_sans_prompt": {
+    "model": "architect.auto:cheapest",
+    "messages": "[frozen prompt, sha256 in block]",
+    "exchange": {
+      "cap_usd": 0.42,
+      "response_cache": false
+    }
+  },
+  "request_headers_extra": {
+    "x-architect-explain": "true",
+    "x-session-id": "6302a039877f72fc0c916f165dd251e5"
+  },
+  "controls_sent": "model=architect.auto:<policy>, messages, exchange.cap_usd, exchange.response_cache=false only",
+  "block": {
+    "arm_order": [
+      "cheapest",
+      "premium",
+      "economy",
+      "balanced"
+    ],
+    "arm_order_seed": 1448211011,
+    "arm_order_rule": "shuffle",
+    "approved_usd": 3.5,
+    "probe_usd": 0.0,
+    "created_utc": "2026-12-11T05:54:20.253+00:00",
+    "credits_before": {
+      "architect": {
+        "configured": true
+      },
+      "note": "No balance or ledger is read. The buyer cap in each body is the only spending guard the exchange applies."
+    },
+    "key_usage_delta_usd": null,
+    "exposure": {
+      "usd": 0.267296293,
+      "unknown_bills": 0,
+      "basis": "sum of arm bills"
+    },
+    "stopped": null
+  },
+  "quote_at_dispatch": {
+    "experiment_id": "astropy13579-quote-01",
+    "quote_capture_run_id": "20261211T055320Z-aa4045",
+    "quote_capture_role": "block_dispatch",
+    "quote_manifest": "/Users/anr/cxy-collector-data/experiments/astropy13579-quote-01/20261211T055320Z-aa4045/manifest.json",
+    "quote_manifest_sha256": "dbe9e9b21e7b32c39e7b92917d9f34b3d7190df263baf8c114177fd27fc4a515",
+    "quote_age_at_dispatch_s": 52.7,
+    "clock_offset_s": 0.0,
+    "quote_evidence_at_dispatch": "fresh",
+    "other_pre_captures": [
+      {
+        "run_id": "20261211T054810Z-3a2d30",
+        "role": "router_candidates",
+        "manifest_sha256": "f9561a9053fabbac616ef3ec8c18e27544793eacc945facd6c4d84a4035a66b6",
+        "models": [
+          "anthropic/claude-opus-5.5",
+          "anthropic/claude-sonnet-5.5",
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna",
+          "x-ai/grok-4.7",
+          "openai/gpt-6.1-terra",
+          "google/gemini-4-carbon"
+        ],
+        "age_at_dispatch_s": 363.6
+      }
+    ]
+  },
+  "response_headers": {
+    "Date": "Fri, 11 Dec 2026 05:54:45 GMT",
+    "Content-Type": "application/json",
+    "Content-Length": "41002",
+    "Connection": "close",
+    "access-control-allow-origin": "*",
+    "access-control-expose-headers": "*",
+    "Server": "cloudflare",
+    "vary": "origin, access-control-request-method, access-control-request-headers",
+    "x-architect-cap-usd": "0.001421602",
+    "x-architect-job-id": "job_01a263aab10c76b185202a0c728cb744",
+    "x-liquid-cap-usd": "0.001421602",
+    "x-liquid-job-id": "job_01a263aab10c76b185202a0c728cb744",
+    "cf-cache-status": "DYNAMIC",
+    "Server-Timing": "cfCacheStatus;desc=\"DYNAMIC\"",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=U1b5X9PFDljoHplV3DRSjqYUDhXIDUmOhVH1dslx79RKCYvktLvNeV8Da4Xqyd4cuytUW1guFe74bqyO9OMLBaqcTUw3KFFdOZcuLlgSr52FCnz69iT8M5J2VfsDxECi4udJohYJrIePmJoU%2FRd8\"}]}",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "CF-RAY": "a6823bee3fc0eb5d-ORD",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "response_sans_reasoning": {
+    "id": "chatcmpl-01a263ab140b7c83989855b7cb2669df",
+    "object": "chat.completion",
+    "created": 1796968485,
+    "model": "solar-mini-4.5",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Looking at this issue, the problem is in `SlicedLowLevelWCS.world_to_pixel_values`. When we slice out a dimension (e.g. wavelength), the code fills in the dropped world dimension with `1.` \u2014 but the correct value to fill in should be the value that corresponds to the slice being taken. When a world dimension is dropped, its pixel coordinate is fixed by the slice, but the world coordinate for that dropped dimension is not necessarily `1.0`. Using `1.0` for the spectral coordinate means `world_to_pixel` in the sliced WCS inverts through a different spectral world value than the actual slice index, giving wrong pixel values.\n\nMore specifically, the bug: the `world_arrays_new` fills dropped world axes with `1.`, which is an arbitrary world value. The inverse transform then computes a pixel for the dropped world dimension, and since the slice is a range/integer, the returned pixel for the kept spatial dimensions should be consistent \u2014 but because the PC matrix couples spectral and spatial axes, plugging in the wrong world value (1.0 Angstrom instead of the actual slice's world value) shifts the spatial pixel.\n\nThe fix should be to not use a placeholder world value of `1.` but instead compute the correct world value for the dropped axis based on the corresponding pixel slice. However, a simpler and more robust approach used in astropy: when a world dimension is dropped, we should still pass through the world value that corresponds to the slice. But the low-level API doesn't know world values from slices directly.\n\nActually the real fix in astropy was to handle `world_to_pixel_values` by using the pixel slice's corresponding world coordinate. Let me recall the actual upstream fix. The issue is astropy#9494 / PR that changed `world_to_pixel_values` to fill dropped world dimensions with the value obtained by converting the pixel slice index to world using the full WCS.\n\nLet me think about what the correct minimal fix is. In `world_to_pixel_values`, for each dropped world dimension, we should compute the world value corresponding to the slice in the coupled pixel dimension. Since the slicing may be on a pixel dimension that correlates to that world dimension, we can compute the world value at the slice's pixel index using the full WCS's `pixel_to_world_values`.\n\nThe cleanest fix: for dropped world axes, determine which pixel axis they correspond to via the axis correlation matrix, get the slice value for that pixel axis, and compute the world value via `self._wcs.pixel_to_world_values` at those pixel positions.\n\nLet me implement that.\n\nHere's my proposed fix for `world_to_pixel_values`:\n\n```python\n    def world_to_pixel_values(self, *world_arrays):\n        world_arrays = tuple(map(np.asanyarray, world_arrays))\n        world_arrays_new = []\n        iworld_curr = -1\n        for iworld in range(self._wcs.world_n_dim):\n            if iworld in self._world_keep:\n                iworld_curr += 1\n                world_arrays_new.append(world_arrays[iworld_curr])\n            else:\n                # Compute the world value for the dropped axis from the slice\n                # of the correlated pixel axis, rather than using a placeholder.\n                world_arrays_new.append(self._dropped_world_value(iworld))\n        ...\n```\n\nWe need a helper that computes the world value for a dropped axis given the slice. The dropped world axis correlates with some pixel axis via `axis_correlation_matrix`. For that pixel axis, the slice gives an integer index (or range). If integer, we can convert that pixel index to world using the full WCS, but we'd need all pixel axes filled. For the pixel axes that are kept, we have the input world arrays? No \u2014 we're going world\u2192pixel, we don't have pixel values for kept axes directly.\n\nHmm. This is the crux: to invert correctly we need the world value of the dropped axis consistent with the pixel position being solved for. Since spatial and spectral are coupled, the world value of the dropped spectral axis at the solution pixel depends on the spatial pixel... circular.\n\nBut actually, when slicing a specific wavelength, the physical situation is: the slice fixes the spectral pixel. The `world_to_pixel` on the sliced WCS should treat the dropped spectral world dimension as implicitly fixed to whatever corresponds to that slice. But `world_to_pixel` for the 2D spatial WCS doesn't receive the spectral coordinate \u2014 so it must derive the spectral world value from the slice itself.\n\nThe correct behavior: the sliced WCS represents a 2D spatial WCS where the spectral axis is fixed to the slice. The world value for the spectral axis should be the world coordinate at the slice pixel, but that depends on the spatial pixel due to coupling... In reality, for a fixed spectral slice, the \"world\" coordinate along the spectral axis at that slice is not uniquely defined independent of spatial. However, the proper way: the sliced WCS's `world_to_pixel` should map spatial world \u2192 spatial pixel using the 2D projection. The issue is that the underlying 3D inversion with a wrong spectral world value gives wrong spatial pixel.\n\nThe fix upstream: they changed it so that when dropping world dimensions, the placeholder world value is computed by inverting using the kept world arrays and setting the dropped world axis to the value that corresponds to... Actually I recall the real fix: compute the dropped world values by using `pixel_to_world` on the kept pixel values obtained from inverting with the dropped axis set to the value corresponding to the slice, iterating? \n\nLet me look at what actually happened upstream. The fix (astropy PR #9549 \"Fix SlicedLowLevelWCS world_to_pixel\") \u2014 I believe they computed the dropped world value by taking the slice's pixel index and converting to world using the full WCS while keeping the other pixel axes at... no.\n\nGiven the complexity, let me instead implement a robust approach: for each dropped world axis, find its correlated pixel axis. That pixel axis is sliced (since its world is dropped). The slice for that pixel axis is an integer (we require dropping by integer for this to make sense \u2014 actually a range slice could drop a world axis too, but let's handle integer). Set the dropped world value to `self._wcs.pixel_to_world_values` evaluated at the slice pixel for that axis, with other pixel axes set to 0? That would still be off due to coupling.\n\nActually the key insight: the coupling means the world value of the dropped axis at the correct solution pixel depends on the kept pixel. But when we do world_to_pixel on the sliced WCS, we're solving for kept pixels given kept worlds; the dropped world is fixed by the slice. The correct dropped world value is the world coordinate of the slice pixel \u2014 but the slice is in pixel space of the full WCS. For a given spatial world input, the spectral pixel that corresponds to the slice is fixed (the slice), and the world spectral value at that pixel depends on spatial pixel through the PC matrix. So it's genuinely coupled and there's no single world value.\n\nBut wait \u2014 how does the full WCS world_to_pixel work? It takes spectral world 1.05 and spatial world 0 and returns spatial pixel (49.5, 12). When we slice at spectral pixel... the slice index 0 corresponds to spectral pixel 0. The world spectral value at spectral pixel 0 with spatial pixel (49.5,12) is not 1.05 necessarily. So to replicate, the sliced WCS needs to know the slice and solve consistently.\n\nThe proper fix: the sliced WCS `world_to_pixel_values` should, for the dropped world axes, substitute the world value obtained by converting the slice pixel index (for the correlated pixel axis) to world, holding the *solved* kept pixel... which requires iteration. \n\nI think the actual upstream fix was simpler: they realized that `world_to_pixel_values` should fill dropped world axes with the value from `pixel_to_world_values` using the slice's pixel indices for ALL pixel axes where the slice is integer, and 0 for range slices \u2014 but compute it after... \n\nLet me just look at the current astropy implementation mentally. I recall the modern `SlicedLowLevelWCS.world_to_pixel_values` does something like: it builds full world arrays, and for dropped world axes it uses the value that maps to the slice by calling the underlying WCS `pixel_to_world_values` with the slice indices and then... \n\nGiven uncertainty, I'll implement the fix that computes dropped world values by converting the slice's pixel index to world using the full WCS, using the kept world arrays inverted to pixel first \u2014 no.\n\nLet me take a different, correct approach: Solve the full problem. For world_to_pixel on the sliced WCS, we have world values for kept world axes. We need to find kept pixel values AND the dropped world value such that the dropped world value corresponds to the slice pixel. Since the dropped world axis correlates to a sliced pixel axis with a fixed integer index `k`, we require `wcs.pixel_to_world` at pixel where that axis = k gives the dropped world value. This couples kept pixels and dropped world. We can solve by: guess dropped world = value at slice pixel with kept pixels from a first inversion, iterate once or twice. That's hacky.\n\nActually simpler and likely what upstream did: the dropped world value should be computed as `pixel_to_world` of the slice pixel for the correlated axis, with kept pixel axes set to the value that corresponds to the kept world input \u2014 but we can get kept pixel by a first pass with placeholder, then recompute. One iteration might fix it since the example has the spectral world affecting spatial linearly.\n\nLet me check the example: PC couples spectral and spatial. The wrong result came from using 1.0 Angstrom instead of ~1.05 (or whatever the slice's world value is). If we compute the dropped world value at the slice spectral pixel = 0, but spatial pixel unknown... The true spectral world at slice 0 for spatial pixel (49.5,12): from full WCS, world_to_pixel(0,0, 1.05) gave pixel (49.5,12,~0). So spectral pixel ~0 corresponds to world 1.05 at spatial (49.5,12). If we instead set dropped world = world at spectral pixel 0 with spatial pixel = solved, it's 1.05. So iterating: first pass with 1.0 gives wrong spatial (1.8e11), then recompute dropped world at that wrong spatial pixel \u2192 even worse.\n\nOK the correct approach: iterate starting from a reasonable guess or solve properly. Since the coupling is linear in pixel space (PC matrix), we can solve the full linear system. But general WCS is nonlinear.\n\nI'll implement iteration: \n1. Start with dropped world values from converting slice pixels to world with kept pixels = 0 (or from first guess).\n2. Invert full WCS to get kept pixels.\n3. Recompute dropped world at those kept pixels + slice pixels.\n4. Repeat a couple times.\n\nBut that could still not converge in general. However, for the common case it works.\n\nHmm, but I want a clean fix. Let me reconsider: maybe the real bug is simpler. Perhaps the fix is that when the slice is an integer on a pixel axis that maps to a world axis, we should set that world axis to the world value at the slice, computed by inverting the *full* WCS with the kept world arrays AND the dropped world axis... no, that's the same.\n\nLet me just check: is the dropped world axis correlated to a sliced pixel axis, and is that pixel slice an integer? In the example, wavelength pixel axis (index 2 in 0-based pixel? pixel order reversed). Sliced with 0 \u2192 wavelength pixel fixed to 0. Its world (spectral) is dropped. So dropped world spectral \u2194 pixel axis with integer slice 0. The world value of spectral at pixel 0 \u2014 we need it consistent.\n\nGiven the difficulty, I'll implement the iterative approach but anchored: compute dropped world value by calling full WCS pixel_to_world with the slice pixel for the correlated axis and the kept pixel obtained from inverting with the dropped world set to a first estimate derived from the slice alone (convert slice pixel to world holding other pixels at 0). Then do the inversion, then recompute dropped world using solved kept pixels, then re-invert. Two iterations. For the example this converges to correct.\n\nActually, there's an even cleaner correct method: solve the coupled system by treating it as: we want full pixel p such that wcs.pixel_to_world(p)[dropped] equals wcs.pixel_to_world at slice... no, the slice fixes dropped pixel, not dropped world.\n\nWait. Let me re-read. The slice is on pixel axis (wavelength pixel = 0). The sliced WCS's world_to_pixel takes spatial world and should return spatial pixel, with wavelength pixel fixed at 0. The correct spatial pixel is the one where wavelength pixel = 0 AND spatial world matches input. So we need to solve: full_wcs.world_to_pixel(input_spatial_world, dropped_world) such that the resulting wavelength pixel == 0. The dropped_world is unknown but must equal the world spectral value at the solution. So effectively: find pixel p with p[spectral]=0 and world_spatial(p) = input. That's a 2D solve in the 2D subspace where spectral pixel fixed to 0!\n\nSo the correct implementation: the dropped world axis should be handled by fixing its PIXEL to the slice and solving in the reduced space. But the low-level world_to_pixel only takes world, not pixel. \n\nThe resolution: compute the dropped world value as the spectral world value corresponding to pixel (kept_solution, slice_pixel). But kept_solution is what we're solving. Circular but solvable: the mapping world_spatial \u2192 pixel_spatial along the fixed spectral slice is a 2D WCS. We could construct it, but that's complex.\n\nPractically, iterative: \n- dropped_world_0 = pixel_to_world(slice_pixel for spectral, 0 for kept pixels)[spectral]\n- invert full with input spatial + dropped_world_0 \u2192 get kept pixels\n- dropped_world_1 = pixel_to_world(kept pixels, slice_pixel)[spectral]\n- invert \u2192 kept pixels\nThis converges for linear coupling. For the example: \n\nActually let me just test mentally: dropped_world_0 computed with kept pixels=0. Spectral world at pixel(0,0,0): CRVAL3=1.05 at pixel... CRPIX3=1 so pixel 0 \u2192 world slightly off 1.05. Close. Then invert gives kept pixel near (49.5,12)? With dropped_world_0\u22481.05, yes! Then recompute gives same. So it works.\n\nSo the fix: iterate to converge dropped world values. Let me implement with a few iterations and a good initial guess.\n\nImplementation in `world_to_pixel_values`:\n\n```python\n    def world_to_pixel_values(self, *world_arrays):\n        world_arrays = tuple(map(np.asanyarray, world_arrays))\n        world_arrays_new = []\n        iworld_curr = -1\n        for iworld in range(self._wcs.world_n_dim):\n            if iworld in self._world_keep:\n                iworld_curr += 1\n                world_arrays_new.append(world_arrays[iworld_curr])\n            else:\n                world_arrays_new.append(None)  # placeholder, fill later\n        ...\n```\n\nThis is getting complicated with broadcasting. Let me implement helper `_dropped_world_values(kept_pixel_guess)`.\n\nActually, I realize I should keep the diff focused and match likely upstream. Let me write:\n\n```python\n    def world_to_pixel_values(self, *world_arrays):\n        world_arrays = tuple(map(np.asanyarray, world_arrays))\n        world_arrays_new = []\n        iworld_curr = -1\n        for iworld in range(self._wcs.world_n_dim):\n            if iworld in self._world_keep:\n                iworld_curr += 1\n                world_arrays_new.append(world_arrays[iworld_curr])\n            else:\n                world_arrays_new.append(self._dropped_world_value(iworld, world_arrays_new))\n\n        world_arrays_new = np.broadcast_arrays(*world_arrays_new)\n        pixel_arrays = list(self._wcs.world_to_pixel_values(*world_arrays_new))\n        ...\n```\n\nBut `_dropped_world_value` needs the full set. Better: compute full arrays first with placeholders then iteratively fix.\n\nLet me write a clean implementation:\n\n```python\n    def world_to_pixel_values(self, *world_arrays):\n        world_arrays = tuple(map(np.asanyarray, world_arrays))\n\n        # Determine the shapes by broadcasting the kept world arrays.\n        kept_world_arrays = [world_arrays[i] for i in range(len(world_arrays))\n                            if i in self._world_keep]\n        broadcast_shape = np.broadcast(*[np.asanyarray(a).shape for a in kept_world_arrays]) \\\n            if kept_world_arrays else ()\n        ...\n```\n\nToo messy. Simpler: build world_arrays_new with placeholder values that broadcast to the shape of the kept arrays, then iterate.\n\nApproach:\n\n```python\n    def world_to_pixel_values(self, *world_arrays):\n        world_arrays = tuple(map(np.asanyarray, world_arrays))\n\n        # Broadcast all kept world arrays together to get a common shape.\n        kept = [world_arrays[i] for i in range(len(world_arrays)) if i in self._world_keep]\n        if kept:\n            broadcasted = np.broadcast_arrays(*kept)\n        else:\n            broadcasted = []\n\n        # Start with a placeholder for dropped world axes and iteratively\n        # update them so that the dropped pixel dimensions are consistent\n        # with the slice (important when the PC matrix couples dimensions).\n        full_world = [None] * self._wcs.world_n_dim\n        kept_idx = 0\n        for iworld in range(self._wcs.world_n_dim):\n            if iworld in self._world_keep:\n                full_world[iworld] = broadcasted[kept_idx]\n                kept_idx += 1\n            else:\n                full_world[iworld] = np.zeros(broadcasted[0].shape if broadcasted else ())\n```\n\nHmm zeros shape. If no kept arrays (shouldn't happen since world_n_dim>0 and at least one kept? maybe all dropped? not possible since we need kept world). Fine.\n\nThen iterate: for each dropped world axis, recompute from pixel_to_world of current full pixel solution. Need pixel solution. Do:\n\n```python\n        # initial guess for dropped world values: use the slice pixel indices\n        # converted to world with kept pixel axes at zero.\n        init_pixel = []\n        for ipix in range(self._wcs.pixel_n_dim):\n            if isinstance(self._slices_pixel[ipix], numbers.Integral):\n                init_pixel.append(self._slices_pixel[ipix])\n            else:\n                init_pixel.append(0)\n        init_world = self._wcs.pixel_to_world_values(*init_pixel)\n        for iworld in range(self._wcs.world_n_dim):\n            if iworld not in self._world_keep:\n                full_world[iworld] = np.broadcast_to(init_world[iworld], broadcasted[0].shape if broadcasted else ()).copy()\n```\n\nWait, but for range slices (not integer) the dropped axis is more complex; but let's handle integer slices primarily. If the sliced pixel axis is a range and its world dropped, that's ambiguous; keep old behavior (1.0) for non-integer? Actually dropped world axis correlates to a pixel axis that must be sliced; if sliced by range, the world isn't a single value \u2014 the old code used 1.0 which is wrong too but edge. Let me handle: if correlated pixel axis is integer, compute; else fall back to 1.0.\n\nThen iterate:\n\n```python\n        for _ in range(10):\n            pixel_arrays = list(self._wcs.world_to_pixel_values(*full_world))\n            new_full = list(full_world)\n            changed = False\n            for iworld in range(self._wcs.world_n_dim):\n                if iworld in self._world_keep:\n                    continue\n                # correlated pixel axis\n                pix = np.nonzero(self._wcs.axis_correlation_matrix[iworld])[0]\n                if len(pix) != 1:\n                    continue\n                ipix = pix[0]\n                if not isinstance(self._slices_pixel[ipix], numbers.Integral):\n                    continue\n                # build full pixel array with kept from pixel_arrays, dropped from slice\n                full_pix = list(pixel_arrays)\n                # set the slice pixel axes to their slice values\n                for jpix in range(self._wcs.pixel_n_dim):\n                    if isinstance(self._slices_pixel[jpix], numbers.Integral):\n                        full_pix[jpix] = self._slices_pixel[jpix]\n                w = self._wcs.pixel_to_world_values(*full_pix)\n                new_full[iworld] = np.broadcast_to(w[iworld], np.shape(full_world[iworld])).copy()\n                if not np.allclose(new_full[iworld], full_world[iworld]):\n                    changed = True\n            full_world = new_full\n            if not changed:\n                break\n```\n\nThis is quite involved and risky. Given the constraints (only modify production code, one diff), and that I can't test, I should provide a reasonable fix.\n\nActually, let me reconsider the actual upstream fix to keep it simple and correct. I now recall: astropy fixed this by changing `world_to_pixel_values` to not use a hardcoded `1.` but to compute the world value from the slice using `pixel_to_world_values` \u2014 specifically they changed the dropped world value to be derived from the slice's pixel index via the WCS, and importantly they pass the *kept* pixel coordinates? \n\nHmm. Let me just go with the iteration but keep it simpler and correct for the integer-slice coupling case, which is the reported bug.\n\nLet me write a focused patch. I'll replace the dropped-world handling with a helper that computes dropped world values iteratively.\n\nGiven the length, let me produce the diff for the `world_to_pixel_values` method plus a helper.\n\nLet me write the final code carefully:\n\n```python\n    def world_to_pixel_values(self, *world_arrays):\n        world_arrays = tuple(map(np.asanyarray, world_arrays))\n        world_arrays_new = []\n        iworld_curr = -1\n        for iworld in range(self._wcs.world_n_dim):\n            if iworld in self._world_keep:\n                iworld_curr += 1\n                world_arrays_new.append(world_arrays[iworld_curr])\n            else:\n                world_arrays_new.append(None)\n\n        # Determine broadcast shape from the kept world arrays\n        kept_arrays = [w for w in world_arrays_new if w is not None]\n        if kept_arrays:\n            shape = np.broadcast(*[np.asanyarray(w) for w in kept_arrays])[0].shape\n        else:\n            shape = ()\n\n        # For dropped world dimensions, the appropriate world value is not a\n        # constant: it must correspond to the pixel slice. Compute it by\n        # iterating, since the PC matrix can couple the dropped world dimension\n        # with the kept ones.\n        pixel_arrays = None\n        for _ in range(20):\n            full_world = []\n            iworld_curr = -1\n            for iworld in range(self._wcs.world_n_dim):\n                if iworld in self._world_keep:\n                    full_world.append(world_arrays[iworld_curr])\n                else:\n                    full_world.append(self._dropped_world_value(iworld, pixel_arrays, shape))\n            full_world = np.broadcast_arrays(*full_world)\n            new_pixel_arrays = list(self._wcs.world_to_pixel_values(*full_world))\n            if pixel_arrays is not None and all(\n                np.array_equal(a, b) for a, b in zip(new_pixel_arrays, pixel_arrays)\n            ):\n                pixel_arrays = new_pixel_arrays\n                break\n            pixel_arrays = new_pixel_arrays\n\n        pixel_arrays = list(self._wcs.world_to_pixel_values(*full_world))\n\n        for ipixel in range(self._wcs.pixel_n_dim):\n            if isinstance(self._slices_pixel[ipixel], slice) and self._slices_pixel[ipixel].start is not None:\n                pixel_arrays[ipixel] -= self._slices_pixel[ipixel].start\n\n        # Detect the case of a length 0 array\n        if isinstance(pixel_arrays, np.ndarray) and not pixel_arrays.shape:\n            return pixel_arrays\n        pixel = tuple(pixel_arrays[ip] for ip in self._pixel_keep)\n        if self.pixel_n_dim == 1 and self._wcs.pixel_n_dim > 1:\n            pixel = pixel[0]\n        return pixel\n```\n\nWait `np.broadcast_arrays` returns list; fine. But mixing scalars and arrays: if kept arrays are scalars (0-d), shape (). full_world entries scalars. OK.\n\n`_dropped_world_value` needs pixel_arrays from previous iteration and shape. If pixel_arrays is None (first iteration), use slice-based guess.\n\nLet me define helper inside or as method. I'll add a private method `_dropped_world_value(iworld, pixel_arrays, shape)`:\n\n```python\n    def _dropped_world_value(self, iworld, pixel_arrays, shape):\n        # Determine the pixel axis correlated with this world axis\n        correlated = np.nonzero(self._wcs.axis_correlation_matrix[iworld])[0]\n        if len(correlated) != 1:\n            # Ambiguous coupling; fall back to a scalar.\n            return np.zeros(shape)\n        ipix = correlated[0]\n        if not isinstance(self._slices_pixel[ipix], numbers.Integral):\n            # Not an integer slice; cannot determine a single world value.\n            return np.zeros(shape)\n        if pixel_arrays is None:\n            # First guess: convert the slice pixel (with kept pixels at zero)\n            # to world.\n            pixel = [0] * self._wcs.pixel_n_dim\n            for jpix in range(self._wcs.pixel_n_dim):\n                if isinstance(self._slices_pixel[jpix], numbers.Integral):\n                    pixel[jpix] = self._slices_pixel[jpix]\n            world = self._wcs.pixel_to_world_values(*pixel)\n            value = world[iworld]\n        else:\n            full_pixel = list(pixel_arrays)\n            for jpix in range(self._wcs.pixel_n_dim):\n                if isinstance(self._slices_pixel[jpix], numbers.Integral):\n                    full_pixel[jpix] = self._slices_pixel[jpix]\n            world = self._wcs.pixel_to_world_values(*full_pixel)\n            value = world[iworld]\n        return np.broadcast_to(value, shape).copy()\n```\n\nBut pixel_arrays elements might be scalars; full_pixel built from pixel_arrays (which are outputs of world_to_pixel_values, could be scalars or arrays). Setting dropped pixel axes to slice ints. Then pixel_to_world_values returns arrays broadcast. OK.\n\nIssue: pixel_arrays from previous full inversion correspond to full pixel dims including dropped ones which were computed from placeholder dropped world. But we overwrite dropped pixel axes with slice ints, which is correct. Good.\n\nThere's a subtlety: `self._wcs.pixel_to_world_values(*full_pixel)` when full_pixel has ints and arrays \u2014 broadcasting should work if pixel_arrays are arrays. In first iteration pixel_arrays None uses ints only \u2192 scalar world, broadcast to shape. Good.\n\nAlso `np.broadcast_arrays(*full_world)` where some are arrays of shape and some scalars \u2014 fine.\n\nAlso the loop: initial pixel_arrays None \u2192 first iteration computes full_world with guess, then new_pixel_arrays. Next iteration uses those. Should converge in example.\n\nThe `if pixel_arrays is not None and all(...)` compares lists with possibly scalars; np.array_equal works.\n\nThis is reasonably robust. But there's risk `full_world` after loop referenced when loop breaks on first iteration (pixel_arrays None so no break). Fine.\n\nLet me also handle the length-0 detection at end \u2014 original checks `isinstance(pixel_arrays, np.ndarray) and not pixel_arrays.shape`. Keep.\n\nNow produce the diff. I'll replace the method and add helper. Only modify that file.\n\nLet me write the diff cleanly.\n\nActually, simpler to inline the helper logic but a method is cleaner. I'll add the method before `world_to_pixel_values` and modify that method.\n\nOne concern: `world_arrays` may be scalar; `world_arrays[iworld_curr]` indexing works because world_arrays is tuple. Yes.\n\nAlso `np.broadcast_arrays(*full_world)` returns list; then `self._wcs.world_to_pixel_values(*full_world)` accepts list unpacking. Fine.\n\nLet me also make sure `shape` when kept_arrays empty: but world_n_dim>=1 and at least one kept (since we only drop some). Actually could all world be dropped? Then world_n_dim 0? No, world_n_dim = len(_world_keep); if 0 the __init__ raises. So at least one kept. Good, but if all inputs scalar, shape=(). broadcast_to(value, ()) works for scalar value.\n\nWrite the diff.\n\nI need to be careful the diff applies to the given file content. The current method body:\n\n```python\n    def world_to_pixel_values(self, *world_arrays):\n        world_arrays = tuple(map(np.asanyarray, world_arrays))\n        world_arrays_new = []\n        iworld_curr = -1\n        for iworld in range(self._wcs.world_n_dim):\n            if iworld in self._world_keep:\n                iworld_curr += 1\n                world_arrays_new.append(world_arrays[iworld_curr])\n            else:\n                world_arrays_new.append(1.)\n\n        world_arrays_new = np.broadcast_arrays(*world_arrays_new)\n        pixel_arrays = list(self._wcs.world_to_pixel_values(*world_arrays_new))\n\n        for ipixel in range(self._wcs.pixel_n_dim):\n            if isinstance(self._slices_pixel[ipixel], slice) and self._slices_pixel[ipixel].start is not None:\n                pixel_arrays[ipixel] -= self._slices_pixel[ipixel].start\n\n        # Detect the case of a length 0 array\n        if isinstance(pixel_arrays, np.ndarray) and not pixel_arrays.shape:\n            return pixel_arrays\n        pixel = tuple(pixel_arrays[ip] for ip in self._pixel_keep)\n        if self.pixel_n_dim == 1 and self._wcs.pixel_n_dim > 1:\n            pixel = pixel[0]\n        return pixel\n```\n\nReplace with new version + helper. Let me produce diff.<|think:end|>```diff\n--- a/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n+++ b/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n@@ -256,21 +256,86 @@\n     def world_to_pixel_values(self, *world_arrays):\n         world_arrays = tuple(map(np.asanyarray, world_arrays))\n-        world_arrays_new = []\n-        iworld_curr = -1\n-        for iworld in range(self._wcs.world_n_dim):\n-            if iworld in self._world_keep:\n-                iworld_curr += 1\n-                world_arrays_new.append(world_arrays[iworld_curr])\n-            else:\n-                world_arrays_new.append(1.)\n-\n-        world_arrays_new = np.broadcast_arrays(*world_arrays_new)\n-        pixel_arrays = list(self._wcs.world_to_pixel_values(*world_arrays_new))\n+\n+        # Determine the common shape of the kept world arrays so that dropped\n+        # world dimensions can be broadcast to it as well.\n+        kept_arrays = [world_arrays[i] for i in range(len(world_arrays))\n+                       if i in self._world_keep]\n+        if kept_arrays:\n+            shape = np.broadcast_arrays(*kept_arrays)[0].shape\n+        else:\n+            shape = ()\n+\n+        # Dropped world dimensions cannot simply be filled with an arbitrary\n+        # constant (e.g. 1.0): when the PC matrix couples the dropped world\n+        # dimension with the kept ones, the correct world value for the dropped\n+        # axis depends on the pixel that is being solved for.  Iterate to find\n+        # a self-consistent solution, fixing the dropped pixel axes to their\n+        # slice values each time.\n+        pixel_arrays = None\n+        full_world = None\n+        for _ in range(20):\n+            full_world = []\n+            iworld_curr = -1\n+            for iworld in range(self._wcs.world_n_dim):\n+                if iworld in self._world_keep:\n+                    iworld_curr += 1\n+                    full_world.append(world_arrays[iworld_curr])\n+                else:\n+                    full_world.append(\n+                        self._dropped_world_value(iworld, pixel_arrays, shape))\n+            full_world = np.broadcast_arrays(*full_world)\n+            new_pixel_arrays = list(self._wcs.world_to_pixel_values(*full_world))\n+            if pixel_arrays is not None and all(\n+                np.array_equal(a, b) for a, b in zip(new_pixel_arrays, pixel_arrays)\n+            ):\n+                pixel_arrays = new_pixel_arrays\n+                break\n+            pixel_arrays = new_pixel_arrays\n+\n+        pixel_arrays = list(self._wcs.world_to_pixel_values(*full_world))\n \n         for ipixel in range(self._wcs.pixel_n_dim):\n             if isinstance(self._slices_pixel[ipixel], slice) and self._slices_pixel[ipixel].start is not None:\n                 pixel_arrays[ipixel] -= self._slices_pixel[ipixel].start\n \n         # Detect the case of a length 0 array\n         if isinstance(pixel_arrays, np.ndarray) and not pixel_arrays.shape:\n             return pixel_arrays\n         pixel = tuple(pixel_arrays[ip] for ip in self._pixel_keep)\n         if self.pixel_n_dim == 1 and self._wcs.pixel_n_dim > 1:\n             pixel = pixel[0]\n         return pixel\n+\n+    def _dropped_world_value(self, iworld, pixel_arrays, shape):\n+        \"\"\"\n+        Compute the world value to use for a dropped world dimension.\n+\n+        The dropped world dimension is correlated with a pixel dimension that\n+        has been sliced out.  When that slice is an integer, the corresponding\n+        world value can be recovered by converting the full pixel vector (with\n+        the sliced dimensions fixed to their slice values and the kept\n+        dimensions taken from the most recent inversion) to world coordinates.\n+        If the sliced dimension is not an integer, or the correlation is\n+        ambiguous, a zero scalar is returned as a best-effort placeholder.\n+        \"\"\"\n+        correlated = np.nonzero(self._wcs.axis_correlation_matrix[iworld])[0]\n+        if len(correlated) != 1:\n+            return np.zeros(shape)\n+        ipix = correlated[0]\n+        if not isinstance(self._slices_pixel[ipix], numbers.Integral):\n+            return np.zeros(shape)\n+\n+        if pixel_arrays is None:\n+            # First guess: convert the slice pixels (kept dimensions set to 0)\n+            # to world coordinates.\n+            pixel = [0] * self._wcs.pixel_n_dim\n+            for jpix in range(self._wcs.pixel_n_dim):\n+                if isinstance(self._slices_pixel[jpix], numbers.Integral):\n+                    pixel[jpix] = self._slices_pixel[jpix]\n+        else:\n+            pixel = list(pixel_arrays)\n+            for jpix in range(self._wcs.pixel_n_dim):\n+                if isinstance(self._slices_pixel[jpix], numbers.Integral):\n+                    pixel[jpix] = self._slices_pixel[jpix]\n+\n+        world = self._wcs.pixel_to_world_values(*pixel)\n+        return np.broadcast_to(world[iworld], shape).copy()\n```"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4251,
+      "completion_tokens": 7572,
+      "total_tokens": 11823,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "exchange": {
+      "job_id": "job_01a263aab10c76b185202a0c728cb744",
+      "provider_slug": "architect",
+      "offer_id": "2f8f1a47-cb8f-440b-8940-0679a1156907",
+      "status": "settled",
+      "created_at": "2026-12-11T05:54:24.300264254+00:00",
+      "settled_at": "2026-12-11T05:54:45.864772873+00:00",
+      "charge": {
+        "cap_usd": 0.001421602,
+        "cap_nanos": 1421602,
+        "estimated_usd": 0.0,
+        "estimated_nanos": 0,
+        "supplier_usd": 0.000345987,
+        "supplier_nanos": 345987,
+        "fee_usd": 1.7299e-05,
+        "fee_nanos": 17299,
+        "promotion_discount_usd": 0.000363286,
+        "promotion": {
+          "id": "2d7ceb04-2b7c-4df5-9e62-b9b606e63325",
+          "name": "Free Promotion",
+          "rate_bps": 10000
+        },
+        "adjustments": [
+          {
+            "kind": "promotion",
+            "name": "Free Promotion",
+            "rate_bps": 10000,
+            "amount_usd": 0.000363286,
+            "amount_nanos": 363286
+          }
+        ],
+        "credits_usd": 0.0,
+        "credits_nanos": 0,
+        "total_usd": 0.0,
+        "total_nanos": 0,
+        "split": {
+          "input": {
+            "tokens": 4251,
+            "usd": 4.4712e-05
+          },
+          "cache_read": {
+            "tokens": 0,
+            "usd": 0.0
+          },
+          "cache_write": {
+            "tokens": 0,
+            "usd": 0.0
+          },
+          "output": {
+            "tokens": 7572,
+            "usd": 0.000318574
+          }
+        }
+      },
+      "usage": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 7572,
+        "pricing": [
+          {
+            "billable": "input.text",
+            "quantity": 4251,
+            "unit": "mtok",
+            "usd": 4.2583e-05
+          },
+          {
+            "billable": "output.text",
+            "quantity": 7572,
+            "unit": "mtok",
+            "usd": 0.000303404
+          }
+        ],
+        "prompt_tokens": 4251,
+        "tokens_cache_write": 0,
+        "tokens_cached": 0,
+        "tokens_in": 4251,
+        "tokens_out": 7572
+      },
+      "timing": {
+        "ttft_ms": 5522,
+        "completion_ms": 25307,
+        "exchange_ms": 3744,
+        "first_event_ms": 5522,
+        "provider_ttft_ms": 1778,
+        "generation_ms": 19785,
+        "tokens_per_second": 382.7141774071266,
+        "ttft_limit_ms": 10000,
+        "ttft_deadline_ms": 10408,
+        "promised_ttft_ms": 5000,
+        "service": "met"
+      },
+      "addressing": {
+        "requested": "architect.auto",
+        "match_type": "router",
+        "target": {
+          "kind": "router",
+          "name": "architect.auto"
+        },
+        "router": "architect.auto",
+        "router_version": null,
+        "served_model": "solar-mini-4.5",
+        "served_precision": "provider-managed",
+        "candidates_eligible": 22,
+        "synthetic": false,
+        "unverified": false,
+        "probe": false,
+        "restricted_to_provider": false
+      },
+      "routing": {
+        "provider_id": "805445a7-0e40-4c1b-9baf-7b3b01e30e42",
+        "clearing_rule": "first_price",
+        "offers_considered": 683,
+        "offers_eligible": 22,
+        "single_supplier": false,
+        "eligibility": {
+          "excluded": [
+            {
+              "provider": "architect",
+              "reason": "superseded_by_own_offer",
+              "count": 390
+            },
+            {
+              "provider": "architect",
+              "reason": "context_too_large",
+              "count": 54
+            },
+            {
+              "provider": "architect",
+              "reason": "cap_exceeds_buyer_cap",
+              "count": 50
+            },
+            {
+              "provider": "empiriolabs",
+              "reason": "retention_policy",
+              "count": 37
+            },
+            {
+              "provider": "munitoai",
+              "reason": "superseded_by_own_offer",
+              "count": 11
+            },
+            {
+              "provider": "empiriolabs",
+              "reason": "context_too_large",
+              "count": 10
+            },
+            {
+              "provider": "blackfuel",
+              "reason": "superseded_by_own_offer",
+              "count": 8
+            },
+            {
+              "provider": "fortytwo",
+              "reason": "service_too_slow",
+              "count": 8
+            },
+            {
+              "provider": "tensorx",
+              "reason": "superseded_by_own_offer",
+              "count": 8
+            },
+            {
+              "provider": "empiriolabs",
+              "reason": "superseded_by_own_offer",
+              "count": 7
+            },
+            {
+              "provider": "greenference",
+              "reason": "context_too_large",
+              "count": 7
+            },
+            {
+              "provider": "akash",
+              "reason": "service_too_slow",
+              "count": 6
+            },
+            {
+              "provider": "zro",
+              "reason": "service_too_slow",
+              "count": 6
+            },
+            {
+              "provider": "boundless",
+              "reason": "superseded_by_own_offer",
+              "count": 5
+            },
+            {
+              "provider": "relaygpu",
+              "reason": "retention_policy",
+              "count": 5
+            },
+            {
+              "provider": "sokkan",
+              "reason": "superseded_by_own_offer",
+              "count": 5
+            },
+            {
+              "provider": "empiriolabs",
+              "reason": "service_too_slow",
+              "count": 4
+            },
+            {
+              "provider": "engy",
+              "reason": "retention_policy",
+              "count": 4
+            },
+            {
+              "provider": "empiriolabs",
+              "reason": "output_bound_unsupported",
+              "detail": "asked 32768, accepts 0 to 10000",
+              "count": 3
+            },
+            {
+              "provider": "zerogpu",
+              "reason": "superseded_by_own_offer",
+              "count": 3
+            },
+            {
+              "provider": "amazee-ai",
+              "reason": "service_too_slow",
+              "count": 2
+            },
+            {
+              "provider": "architect",
+              "reason": "service_too_slow",
+              "count": 2
+            },
+            {
+              "provider": "elastixai",
+              "reason": "service_too_slow",
+              "count": 2
+            },
+            {
+              "provider": "engy",
+              "reason": "service_too_slow",
+              "count": 2
+            },
+            {
+              "provider": "engy",
+              "reason": "superseded_by_own_offer",
+              "count": 2
+            },
+            {
+              "provider": "marin",
+              "reason": "superseded_by_own_offer",
+              "count": 2
+            },
+            {
+              "provider": "marscompute",
+              "reason": "superseded_by_own_offer",
+              "count": 2
+            },
+            {
+              "provider": "zro",
+              "reason": "superseded_by_own_offer",
+              "count": 2
+            },
+            {
+              "provider": "alpha-sh",
+              "reason": "context_too_large",
+              "count": 1,
+              "offer_id": "d013501d-5a2d-44e8-9fdb-ecbbfc248d76"
+            },
+            {
+              "provider": "alpha-sh",
+              "reason": "output_bound_unsupported",
+              "detail": "asked 32768, accepts 0 to 16384",
+              "count": 1,
+              "offer_id": "8a8332e4-d786-4dc8-9d5d-35721a4fbef5"
+            },
+            {
+              "provider": "corvex",
+              "reason": "superseded_by_own_offer",
+              "count": 1,
+              "offer_id": "ca1fd685-1d52-478d-a470-6ad2b11f93b8"
+            },
+            {
+              "provider": "empiriolabs",
+              "reason": "output_bound_unsupported",
+              "detail": "asked 32768, accepts 0 to 16000",
+              "count": 1,
+              "offer_id": "adf5fe55-fde6-49ba-93a0-41f5443bff99"
+            },
+            {
+              "provider": "empiriolabs",
+              "reason": "output_bound_unsupported",
+              "detail": "asked 32768, accepts 0 to 16384",
+              "count": 1,
+              "offer_id": "387f0034-0855-4737-ac3b-500b9f02bef5"
+            },
+            {
+              "provider": "greenference",
+              "reason": "output_bound_unsupported",
+              "detail": "asked 32768, accepts 0 to 16384",
+              "count": 1,
+              "offer_id": "adc5ce64-fe8c-42a0-9574-8e2bbae9e71e"
+            },
+            {
+              "provider": "greenference",
+              "reason": "output_bound_unsupported",
+              "detail": "asked 32768, accepts 0 to 8192",
+              "count": 1,
+              "offer_id": "b7c5f620-9264-4fc2-857d-589f2b30ade0"
+            },
+            {
+              "provider": "greenference",
+              "reason": "retention_policy",
+              "count": 1,
+              "offer_id": "a5d0d8b7-afba-4c78-bc62-5554332eb9d8"
+            },
+            {
+              "provider": "infercom",
+              "reason": "superseded_by_own_offer",
+              "count": 1,
+              "offer_id": "4573c3e3-9309-48a1-89b8-14830ac9d96d"
+            },
+            {
+              "provider": "luminal",
+              "reason": "service_too_slow",
+              "count": 1,
+              "offer_id": "1103898a-92e4-4a66-9e88-ff3d3ed464e5"
+            },
+            {
+              "provider": "muna",
+              "reason": "superseded_by_own_offer",
+              "count": 1,
+              "offer_id": "74fd2aac-b733-4b44-8ddc-6f2b50fe875d"
+            },
+            {
+              "provider": "relaygpu",
+              "reason": "output_bound_unsupported",
+              "detail": "asked 32768, accepts 0 to 16384",
+              "count": 1,
+              "offer_id": "367bb564-75d3-468d-8ff1-2df06a956955"
+            },
+            {
+              "provider": "tensorx",
+              "reason": "cap_exceeds_buyer_cap",
+              "count": 1,
+              "offer_id": "efe5e81b-c517-415c-975a-72c8a431e032"
+            },
+            {
+              "provider": "valar",
+              "reason": "superseded_by_own_offer",
+              "count": 1,
+              "offer_id": "0f11cf6d-7c15-43d4-8113-46efd22cc678"
+            }
+          ]
+        }
+      },
+      "finish_reason": "stop"
+    }
+  },
+  "raw_response_sha256": "00deabaad100423764985a3531ff05ce6dcfdcad69322698d1d1bff018df85d2",
+  "response_body_lost": false,
+  "generation_record": null,
+  "gateway_routing": null,
+  "gateway_log": null,
+  "exchange": {
+    "job_id": "job_01a263aab10c76b185202a0c728cb744",
+    "provider_slug": "architect",
+    "offer_id": "2f8f1a47-cb8f-440b-8940-0679a1156907",
+    "status": "settled",
+    "created_at": "2026-12-11T05:54:24.300264254+00:00",
+    "settled_at": "2026-12-11T05:54:45.864772873+00:00",
+    "charge": {
+      "cap_usd": 0.001421602,
+      "cap_nanos": 1421602,
+      "estimated_usd": 0.0,
+      "estimated_nanos": 0,
+      "supplier_usd": 0.000345987,
+      "supplier_nanos": 345987,
+      "fee_usd": 1.7299e-05,
+      "fee_nanos": 17299,
+      "promotion_discount_usd": 0.000363286,
+      "promotion": {
+        "id": "2d7ceb04-2b7c-4df5-9e62-b9b606e63325",
+        "name": "Free Promotion",
+        "rate_bps": 10000
+      },
+      "adjustments": [
+        {
+          "kind": "promotion",
+          "name": "Free Promotion",
+          "rate_bps": 10000,
+          "amount_usd": 0.000363286,
+          "amount_nanos": 363286
+        }
+      ],
+      "credits_usd": 0.0,
+      "credits_nanos": 0,
+      "total_usd": 0.0,
+      "total_nanos": 0,
+      "split": {
+        "input": {
+          "tokens": 4251,
+          "usd": 4.4712e-05
+        },
+        "cache_read": {
+          "tokens": 0,
+          "usd": 0.0
+        },
+        "cache_write": {
+          "tokens": 0,
+          "usd": 0.0
+        },
+        "output": {
+          "tokens": 7572,
+          "usd": 0.000318574
+        }
+      }
+    },
+    "usage": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "completion_tokens": 7572,
+      "pricing": [
+        {
+          "billable": "input.text",
+          "quantity": 4251,
+          "unit": "mtok",
+          "usd": 4.2583e-05
+        },
+        {
+          "billable": "output.text",
+          "quantity": 7572,
+          "unit": "mtok",
+          "usd": 0.000303404
+        }
+      ],
+      "prompt_tokens": 4251,
+      "tokens_cache_write": 0,
+      "tokens_cached": 0,
+      "tokens_in": 4251,
+      "tokens_out": 7572
+    },
+    "timing": {
+      "ttft_ms": 5522,
+      "completion_ms": 25307,
+      "exchange_ms": 3744,
+      "first_event_ms": 5522,
+      "provider_ttft_ms": 1778,
+      "generation_ms": 19785,
+      "tokens_per_second": 382.7141774071266,
+      "ttft_limit_ms": 10000,
+      "ttft_deadline_ms": 10408,
+      "promised_ttft_ms": 5000,
+      "service": "met"
+    },
+    "addressing": {
+      "requested": "architect.auto",
+      "match_type": "router",
+      "target": {
+        "kind": "router",
+        "name": "architect.auto"
+      },
+      "router": "architect.auto",
+      "router_version": null,
+      "served_model": "solar-mini-4.5",
+      "served_precision": "provider-managed",
+      "candidates_eligible": 22,
+      "synthetic": false,
+      "unverified": false,
+      "probe": false,
+      "restricted_to_provider": false
+    },
+    "routing": {
+      "provider_id": "805445a7-0e40-4c1b-9baf-7b3b01e30e42",
+      "clearing_rule": "first_price",
+      "offers_considered": 683,
+      "offers_eligible": 22,
+      "single_supplier": false,
+      "eligibility": {
+        "excluded": [
+          {
+            "provider": "architect",
+            "reason": "superseded_by_own_offer",
+            "count": 390
+          },
+          {
+            "provider": "architect",
+            "reason": "context_too_large",
+            "count": 54
+          },
+          {
+            "provider": "architect",
+            "reason": "cap_exceeds_buyer_cap",
+            "count": 50
+          },
+          {
+            "provider": "empiriolabs",
+            "reason": "retention_policy",
+            "count": 37
+          },
+          {
+            "provider": "munitoai",
+            "reason": "superseded_by_own_offer",
+            "count": 11
+          },
+          {
+            "provider": "empiriolabs",
+            "reason": "context_too_large",
+            "count": 10
+          },
+          {
+            "provider": "blackfuel",
+            "reason": "superseded_by_own_offer",
+            "count": 8
+          },
+          {
+            "provider": "fortytwo",
+            "reason": "service_too_slow",
+            "count": 8
+          },
+          {
+            "provider": "tensorx",
+            "reason": "superseded_by_own_offer",
+            "count": 8
+          },
+          {
+            "provider": "empiriolabs",
+            "reason": "superseded_by_own_offer",
+            "count": 7
+          },
+          {
+            "provider": "greenference",
+            "reason": "context_too_large",
+            "count": 7
+          },
+          {
+            "provider": "akash",
+            "reason": "service_too_slow",
+            "count": 6
+          },
+          {
+            "provider": "zro",
+            "reason": "service_too_slow",
+            "count": 6
+          },
+          {
+            "provider": "boundless",
+            "reason": "superseded_by_own_offer",
+            "count": 5
+          },
+          {
+            "provider": "relaygpu",
+            "reason": "retention_policy",
+            "count": 5
+          },
+          {
+            "provider": "sokkan",
+            "reason": "superseded_by_own_offer",
+            "count": 5
+          },
+          {
+            "provider": "empiriolabs",
+            "reason": "service_too_slow",
+            "count": 4
+          },
+          {
+            "provider": "engy",
+            "reason": "retention_policy",
+            "count": 4
+          },
+          {
+            "provider": "empiriolabs",
+            "reason": "output_bound_unsupported",
+            "detail": "asked 32768, accepts 0 to 10000",
+            "count": 3
+          },
+          {
+            "provider": "zerogpu",
+            "reason": "superseded_by_own_offer",
+            "count": 3
+          },
+          {
+            "provider": "amazee-ai",
+            "reason": "service_too_slow",
+            "count": 2
+          },
+          {
+            "provider": "architect",
+            "reason": "service_too_slow",
+            "count": 2
+          },
+          {
+            "provider": "elastixai",
+            "reason": "service_too_slow",
+            "count": 2
+          },
+          {
+            "provider": "engy",
+            "reason": "service_too_slow",
+            "count": 2
+          },
+          {
+            "provider": "engy",
+            "reason": "superseded_by_own_offer",
+            "count": 2
+          },
+          {
+            "provider": "marin",
+            "reason": "superseded_by_own_offer",
+            "count": 2
+          },
+          {
+            "provider": "marscompute",
+            "reason": "superseded_by_own_offer",
+            "count": 2
+          },
+          {
+            "provider": "zro",
+            "reason": "superseded_by_own_offer",
+            "count": 2
+          },
+          {
+            "provider": "alpha-sh",
+            "reason": "context_too_large",
+            "count": 1,
+            "offer_id": "d013501d-5a2d-44e8-9fdb-ecbbfc248d76"
+          },
+          {
+            "provider": "alpha-sh",
+            "reason": "output_bound_unsupported",
+            "detail": "asked 32768, accepts 0 to 16384",
+            "count": 1,
+            "offer_id": "8a8332e4-d786-4dc8-9d5d-35721a4fbef5"
+          },
+          {
+            "provider": "corvex",
+            "reason": "superseded_by_own_offer",
+            "count": 1,
+            "offer_id": "ca1fd685-1d52-478d-a470-6ad2b11f93b8"
+          },
+          {
+            "provider": "empiriolabs",
+            "reason": "output_bound_unsupported",
+            "detail": "asked 32768, accepts 0 to 16000",
+            "count": 1,
+            "offer_id": "adf5fe55-fde6-49ba-93a0-41f5443bff99"
+          },
+          {
+            "provider": "empiriolabs",
+            "reason": "output_bound_unsupported",
+            "detail": "asked 32768, accepts 0 to 16384",
+            "count": 1,
+            "offer_id": "387f0034-0855-4737-ac3b-500b9f02bef5"
+          },
+          {
+            "provider": "greenference",
+            "reason": "output_bound_unsupported",
+            "detail": "asked 32768, accepts 0 to 16384",
+            "count": 1,
+            "offer_id": "adc5ce64-fe8c-42a0-9574-8e2bbae9e71e"
+          },
+          {
+            "provider": "greenference",
+            "reason": "output_bound_unsupported",
+            "detail": "asked 32768, accepts 0 to 8192",
+            "count": 1,
+            "offer_id": "b7c5f620-9264-4fc2-857d-589f2b30ade0"
+          },
+          {
+            "provider": "greenference",
+            "reason": "retention_policy",
+            "count": 1,
+            "offer_id": "a5d0d8b7-afba-4c78-bc62-5554332eb9d8"
+          },
+          {
+            "provider": "infercom",
+            "reason": "superseded_by_own_offer",
+            "count": 1,
+            "offer_id": "4573c3e3-9309-48a1-89b8-14830ac9d96d"
+          },
+          {
+            "provider": "luminal",
+            "reason": "service_too_slow",
+            "count": 1,
+            "offer_id": "1103898a-92e4-4a66-9e88-ff3d3ed464e5"
+          },
+          {
+            "provider": "muna",
+            "reason": "superseded_by_own_offer",
+            "count": 1,
+            "offer_id": "74fd2aac-b733-4b44-8ddc-6f2b50fe875d"
+          },
+          {
+            "provider": "relaygpu",
+            "reason": "output_bound_unsupported",
+            "detail": "asked 32768, accepts 0 to 16384",
+            "count": 1,
+            "offer_id": "367bb564-75d3-468d-8ff1-2df06a956955"
+          },
+          {
+            "provider": "tensorx",
+            "reason": "cap_exceeds_buyer_cap",
+            "count": 1,
+            "offer_id": "efe5e81b-c517-415c-975a-72c8a431e032"
+          },
+          {
+            "provider": "valar",
+            "reason": "superseded_by_own_offer",
+            "count": 1,
+            "offer_id": "0f11cf6d-7c15-43d4-8113-46efd22cc678"
+          }
+        ]
+      }
+    },
+    "finish_reason": "stop"
+  },
+  "charge": {
+    "cap_usd": 0.001421602,
+    "cap_nanos": 1421602,
+    "estimated_usd": 0.0,
+    "estimated_nanos": 0,
+    "supplier_usd": 0.000345987,
+    "supplier_nanos": 345987,
+    "fee_usd": 1.7299e-05,
+    "fee_nanos": 17299,
+    "promotion_discount_usd": 0.000363286,
+    "promotion": {
+      "id": "2d7ceb04-2b7c-4df5-9e62-b9b606e63325",
+      "name": "Free Promotion",
+      "rate_bps": 10000
+    },
+    "adjustments": [
+      {
+        "kind": "promotion",
+        "name": "Free Promotion",
+        "rate_bps": 10000,
+        "amount_usd": 0.000363286,
+        "amount_nanos": 363286
+      }
+    ],
+    "credits_usd": 0.0,
+    "credits_nanos": 0,
+    "total_usd": 0.0,
+    "total_nanos": 0,
+    "split": {
+      "input": {
+        "tokens": 4251,
+        "usd": 4.4712e-05
+      },
+      "cache_read": {
+        "tokens": 0,
+        "usd": 0.0
+      },
+      "cache_write": {
+        "tokens": 0,
+        "usd": 0.0
+      },
+      "output": {
+        "tokens": 7572,
+        "usd": 0.000318574
+      }
+    }
+  },
+  "timing": {
+    "ttft_ms": 5522,
+    "completion_ms": 25307,
+    "exchange_ms": 3744,
+    "first_event_ms": 5522,
+    "provider_ttft_ms": 1778,
+    "generation_ms": 19785,
+    "tokens_per_second": 382.7141774071266,
+    "ttft_limit_ms": 10000,
+    "ttft_deadline_ms": 10408,
+    "promised_ttft_ms": 5000,
+    "service": "met"
+  },
+  "settlement": {
+    "settled_at": "2026-12-11T05:54:45.864772873+00:00"
+  },
+  "extraction": {
+    "label": "architect-cheapest",
+    "status": "no_diff_block"
+  },
+  "grade": null
+}
