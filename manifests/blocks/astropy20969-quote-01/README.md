@@ -1,6 +1,6 @@
 # astropy 20969 · quote-linked block, replicate 1
 
-**Status: proposed 2026-12-10, not approved.** No paid request until the user names a figure.
+**Status: approved $15.25 by the user at 2026-12-11T00:33Z; started by `start_block.py`.**
 
 ## Why this task
 
@@ -16,7 +16,7 @@ The next task in the pre-registered draw ([selection.json](selection.json), posi
 | Grader | [Dockerfile](../../astropy/20969/Dockerfile): the astropy 21004 recipe with the new base commit. Local image `cvi/astropy-20969:grader`, ID `sha256:592a87f9…`, linux/arm64, astropy `9.0.0.dev27+g18191a83f`, numpy 2.5.5, pytest 9.2.0. Run with `--network none` by the same [grade_docker.sh](../../astropy/20969/grade_docker.sh). `tests_sha256` `eac2cff9…f0d6` |
 | Review | Greptile on PRs against `baseline/astropy-20969` (`baseframe.py` at the base commit), body = problem statement only |
 
-## Proposed figure: $15.25
+## Figure: $15.25 (approved)
 
 The same split and Architect buyer caps as the earlier blocks: Architect $3.50 (premium cap 2.24; cheapest, balanced and economy 0.42 each), Auto Code $3.50, Jev Router $4.50, Pareto Code $3.75. OpenRouter credit left before this block: $16.46.
 
