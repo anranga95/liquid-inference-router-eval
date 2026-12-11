@@ -1,6 +1,6 @@
 # astropy 14369 · quote-linked block, replicate 1
 
-**Status: proposed 2026-12-11, not approved.** No paid request until the user names a figure.
+**Status: approved $15.25 by the user at 2026-12-11T03:42Z; started by `start_block.py`.**
 
 ## Why this task
 
@@ -16,6 +16,6 @@ Hard column of the pilot matrix (Astropy 14369), run as a full block so the Jev 
 | Grader | The pilot's SWE-bench image, pinned by digest ([grader-image.txt](../../astropy/14369/grader-image.txt)), linux/amd64 under emulation, `--network none`, same pytest command as the pilot's grader, now in [grade_docker.sh](../../astropy/14369/grade_docker.sh). `tests_sha256` `67121a11…39b7` (a new hash over the full grader spec; test patch and required tests unchanged from the pilot) |
 | Review | Greptile at **Plus** with the v1 rules file, on PRs against `baseline-v1/astropy-14369` (the pilot baseline plus `.greptile/config.json`), body = problem statement only |
 
-## Proposed figure: $15.25
+## Figure: $15.25 (approved)
 
 The same split and Architect buyer caps as the earlier blocks: Architect $3.50 (premium cap 2.24; cheapest, balanced and economy 0.42 each), Auto Code $3.50, Jev Router $4.50, Pareto Code $3.75. Greptile review is extra: at most one review per usable patch at Plus.
