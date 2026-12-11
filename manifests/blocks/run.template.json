@@ -18,7 +18,8 @@
     "title": "<task> <number>",
     "commit_message": "Submit candidate patch",
     "config_sha256": "<sha256 of manifests/review/rules/<base|plus>.json, committed to the baseline as .greptile/config.json>",
-    "body_file": "manifests/<repo>/<number>/task.md"
+    "body_file": "manifests/<repo>/<number>/task.md",
+    "approval": {"credits": 0, "source": ""}
   },
   "approval": {
     "total_usd": 0,

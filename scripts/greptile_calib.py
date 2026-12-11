@@ -7,7 +7,7 @@
 (calib-<n>/<task>), so the file is on both sides of every PR and never in a candidate's diff.
 Candidates come from <id>/candidates.json (block + arm label); the patch is the block's frozen
 pipeline/patches/<label>.diff, committed with the block's own blind commit message, title and body.
-The existing review PRs and baselines are not touched. Never reply to a Greptile comment: it learns
+Opening PRs needs <id>/approval.json with the user's credit figure. The existing review PRs and baselines are not touched. Never reply to a Greptile comment: it learns
 from replies, which would change the reviewer between blocks.
 """
 import argparse
@@ -29,6 +29,10 @@ def git(*args, cwd):
 def open_prs(calib, blocks):
     cfg = calib / 'config.json'
     cands = json.loads((calib / 'candidates.json').read_text())
+    approval = json.loads((calib / 'approval.json').read_text()) if (calib / 'approval.json').exists() else None
+    budget = bp.review_budget_problem(approval, json.loads(cfg.read_text()).get('effort'), len(cands))
+    if budget:
+        raise SystemExit(budget + f' ({calib}/approval.json)')
     out_path = calib / 'prs.json'
     done = json.loads(out_path.read_text()) if out_path.exists() else []
     tag = calib.name.rsplit('-', 1)[-1]

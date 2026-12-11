@@ -130,5 +130,17 @@ class RulesProblemTest(unittest.TestCase):
         self.assertIn('not ' + sha, bp.rules_problem(sha, b'{"effort": "plus"}\n'))
 
 
+
+class ReviewBudgetTest(unittest.TestCase):
+    def test_greptile_reviews_need_a_credit_figure_from_the_user(self):
+        ok = {'credits': 6, 'source': 'User in chat'}
+        self.assertIsNone(bp.review_budget_problem(ok, 'base', 6))
+        self.assertIsNone(bp.review_budget_problem(ok, 'plus', 2))
+        self.assertIn('need 9 credits', bp.review_budget_problem(ok, 'plus', 3))
+        self.assertIn('no Greptile approval', bp.review_budget_problem(None, 'base', 1))
+        self.assertIn('no Greptile approval', bp.review_budget_problem({'credits': 5, 'source': ''}, 'base', 1))
+        self.assertIn('whole-number', bp.review_budget_problem({'credits': 'lots', 'source': 'x'}, 'base', 1))
+        self.assertIn('need 10 credits', bp.review_budget_problem({'credits': 9, 'source': 'x'}, 'auto', 1))
+
 if __name__ == '__main__':
     unittest.main()

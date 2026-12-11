@@ -222,6 +222,20 @@ def rules_baseline(b, a):
         subprocess.run(['git', 'worktree', 'remove', '--force', str(wt)], cwd=REPO)
 
 
+TIER_CREDITS = {'base': 1, 'plus': 3, 'apex': 10}
+
+
+def review_budget_problem(approval, tier, reviews):
+    """Greptile reviews need a credit figure the user named (METHODOLOGY.md section 8). None if `reviews` reviews at `tier` fit it."""
+    if not isinstance(approval, dict) or not str(approval.get('source') or '').strip():
+        return 'no Greptile approval recorded: put {"credits": N, "source": "<who approved, when, their words>"} in the review approval, from the user'
+    credits = approval.get('credits')
+    if not isinstance(credits, int) or credits < 0:
+        return 'the Greptile approval has no whole-number credits figure'
+    need = reviews * TIER_CREDITS.get(tier, 10)
+    return None if need <= credits else f'{reviews} review(s) at {tier} need {need} credits; the user approved {credits}'
+
+
 def review_prs(b, a):
     rv, prs = b.m['review'], b.prs()
     todo = [(label, b.work / 'patches' / f'{label}.diff') for _, _, label, _, _, _ in b.arms()
@@ -229,6 +243,9 @@ def review_prs(b, a):
     if not todo:
         print('no applicable patch without a PR')
         return
+    budget = review_budget_problem(rv.get('approval'), rv.get('tier'), len(prs) + len(todo))
+    if budget:
+        sys.exit(budget)
     wt = pathlib.Path(tempfile.mkdtemp()) / 'cand'
     git = lambda *args, cwd=wt: subprocess.run(['git', *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
     subprocess.run(['git', 'fetch', '-q', 'origin', rv['baseline']], cwd=REPO, check=True)
@@ -267,6 +284,9 @@ def needs_request(reviews, comments, sha):
 def request_reviews(b, a):
     """Re-ask Greptile on PRs it skipped (for example while the account had no credits). The comment names nothing about the candidate."""
     gh = lambda path: json.loads(subprocess.check_output(['gh', 'api', f'repos/{GH}/{path}']))
+    budget = review_budget_problem(b.m['review'].get('approval'), b.m['review'].get('tier'), 2 * len(b.prs()))
+    if budget:  # a re-request may be a second paid review of the same PR, so count every PR twice
+        sys.exit(budget)
     for label, p in b.prs().items():
         n = p['pr'].rsplit('/', 1)[1]
         if needs_request(gh(f'pulls/{n}/reviews'), gh(f'issues/{n}/comments'), p['sha']):
