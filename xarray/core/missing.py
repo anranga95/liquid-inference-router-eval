@@ -607,8 +607,22 @@ def _floatize_x(
             # offset (min(x)) and the variation (x - min(x)) can be
             # represented by float.
             xmin = x[i].values.min()
-            x[i] = x[i]._to_numeric(offset=xmin, dtype=np.float64)
-            new_x[i] = new_x[i]._to_numeric(offset=xmin, dtype=np.float64)
+            # Both sides must be expressed in the same unit: subtracting the
+            # offset promotes to the finer of the two units, so without an
+            # explicit unit ``x`` and ``new_x`` can end up on different
+            # numeric scales (e.g. microseconds vs. nanoseconds).
+            # For cftime (object dtype) the default unit is used for both.
+            datetime_unit = None
+            if x[i].dtype.kind in "mM":
+                unit, _ = np.datetime_data(x[i].dtype)
+                if unit != "generic":
+                    datetime_unit = unit
+            x[i] = x[i]._to_numeric(
+                offset=xmin, datetime_unit=datetime_unit, dtype=np.float64
+            )
+            new_x[i] = new_x[i]._to_numeric(
+                offset=xmin, datetime_unit=datetime_unit, dtype=np.float64
+            )
     return x, new_x
 
 
