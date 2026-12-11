@@ -438,7 +438,7 @@ def records(b, a):
             'input_tokens': o['input_tokens'], 'output_tokens': tok_out, 'reasoning_tokens': reasoning, 'cached_tokens': o['cached_tokens'],
             'quote_input_per_m': None, 'quote_output_per_m': None, 'settled_usd': o['settled_usd'], 'latency_s': a_['wall_s'], 'status': status,
             'tests_passed': gr['tests_passed'] if applied else None, 'tests_required': nreq, 'test_exit': gr.get('test_exit') if applied else None,
-            'greptile_score': rv.get('confidence_out_of_5'), 'greptile_tier': rv.get('tier'), 'reviewed_commit': rv.get('reviewed_commit'), 'pr_url': pr.get('pr'), 'patch_commit': pr.get('sha'),
+            'greptile_score': rv.get('confidence_out_of_5'), 'greptile_tier': rv.get('tier'), 'greptile_status': 'not reviewed' if (m.get('review') or {}).get('reviewed') is False else None, 'reviewed_commit': rv.get('reviewed_commit'), 'pr_url': pr.get('pr'), 'patch_commit': pr.get('sha'),
             'protocol_version': '2', 'router': router, 'requested_endpoint': a_['request_body_sans_prompt'].get('model'), 'router_setting_name': setting,
             'router_setting_value': (a_['request_body_sans_prompt'].get('plugins') or [{}])[0].get(setting) if setting else None,
             'echoed_tier': par.get('tier_actual') if router == 'pareto-code' else jev.get('cost_tier') if setting == 'cost_tier' else None,

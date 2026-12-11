@@ -337,7 +337,7 @@ def join_one(record, books, aliases):
     row = {k: record.get(k) for k in ('batch', 'task', 'difficulty', 'replicate', 'venue', 'policy', 'request_id', 'model', 'provider',
                                       'model_revision', 'input_tokens', 'cached_tokens', 'output_tokens', 'reasoning_tokens',
                                       'visible_output_tokens', 'finish_reason', 'latency_s', 'first_token_s', 'status',
-                                      'tests_passed', 'tests_required', 'greptile_score', 'echoed_tier')}
+                                      'tests_passed', 'tests_required', 'greptile_score', 'greptile_status', 'echoed_tier')}
     row.update(requested_policy=requested_policy(record, receipt), policy_confirmation=policy_confirmation(record, receipt),
                receipt_url=record.get('receipt_url'), test_log_url=record.get('test_log_url'),
                review_url=record.get('review_url') or (record.get('patch_url') or '').replace('/files', '') or None,
@@ -593,8 +593,9 @@ def test_result(r):
 
 
 def reviewed_solve(record):
-    """True or False once Greptile has scored a test solve; None while a test solve still has no score (pending, not a failure)."""
-    if not solved(record):
+    """True or False once Greptile has scored a test solve; None while a test solve still has no score (pending, not a failure).
+    False in a tests-only block (greptile_status 'not reviewed'): nothing is pending there."""
+    if not solved(record) or record.get('greptile_status') == 'not reviewed':
         return False
     score = record.get('greptile_score')
     return None if score is None else score == 5
@@ -606,6 +607,8 @@ def awaiting(rows):
 
 
 def greptile(r):
+    if r.get('greptile_status') == 'not reviewed':
+        return 'not reviewed (tests-only block)'
     if r['greptile_score'] is not None:
         return f"{r['greptile_score']}/5"
     if r['reviewed_solve'] is None:

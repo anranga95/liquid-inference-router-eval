@@ -34,6 +34,7 @@
   "test_exit": 0,
   "greptile_score": null,
   "greptile_tier": null,
+  "greptile_status": "not reviewed",
   "reviewed_commit": null,
   "pr_url": null,
   "patch_commit": null,
