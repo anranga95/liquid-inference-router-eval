@@ -1,7 +1,7 @@
 {
   "experiment_id": "astropy13579-quote-01",
-  "status": "Proposed 2026-12-11; not approved. No paid request may be sent until the user names a figure.",
-  "purpose": "New hard column (Astropy 13579) from the pilot's stratified SWE-bench Verified sample, run as a full block so all 13 router settings share one dispatch window, grader and review standard (Plus).",
+  "status": "Approved $15.25 by the user at 2026-12-11T05:45Z, tests only (no Greptile review); run 2026-12-11.",
+  "purpose": "New hard column (Astropy 13579) from the pilot's stratified SWE-bench Verified sample, run as a full block so all 13 router settings share one dispatch window and grader. Tests only: not reviewed by Greptile (METHODOLOGY section 7).",
   "task": "astropy__astropy-13579",
   "repository": "astropy/astropy",
   "difficulty": "hard",
@@ -19,9 +19,17 @@
     "config_sha256": "b3d9bbb75f88bf4452b954d5f8b5aba5fbfbf105ae781223a3189549f0d7f4d4",
     "title": "astropy 13579",
     "commit_message": "Submit sliced WCS candidate",
-    "body_file": "manifests/astropy/13579/task.md"
+    "body_file": "manifests/astropy/13579/task.md",
+    "reviewed": false,
+    "approval": {
+      "credits": 0,
+      "source": "User in chat, 2026-12-11T05:45Z: 'approved' \u2014 no Greptile credits approved; tests-only block' (reply to: 'Approve $15.25 each for blocks astropy13579-quote-01 and xarray6992-quote-01, tests only with no Greptile reviews, run one after the other?'; proposed split: Architect $3.50 with caps premium 2.24, cheapest/balanced/economy 0.42 each; Auto Code $3.50; Jev Router $4.50; Pareto Code $3.75)"
+    }
   },
-  "approval": null,
+  "approval": {
+    "total_usd": 15.25,
+    "source": "User in chat, 2026-12-11T05:45Z: 'approved' (reply to: 'Approve $15.25 each for blocks astropy13579-quote-01 and xarray6992-quote-01, tests only with no Greptile reviews, run one after the other?'; proposed split: Architect $3.50 with caps premium 2.24, cheapest/balanced/economy 0.42 each; Auto Code $3.50; Jev Router $4.50; Pareto Code $3.75)"
+  },
   "routers": {
     "architect": {
       "proposed_usd": 3.5,
@@ -30,16 +38,20 @@
         "cheapest": 0.42,
         "balanced": 0.42,
         "economy": 0.42
-      }
+      },
+      "approved_usd": 3.5
     },
     "auto-code": {
-      "proposed_usd": 3.5
+      "proposed_usd": 3.5,
+      "approved_usd": 3.5
     },
     "jev-router": {
-      "proposed_usd": 4.5
+      "proposed_usd": 4.5,
+      "approved_usd": 4.5
     },
     "pareto-code": {
-      "proposed_usd": 3.75
+      "proposed_usd": 3.75,
+      "approved_usd": 3.75
     }
   },
   "captures": {
