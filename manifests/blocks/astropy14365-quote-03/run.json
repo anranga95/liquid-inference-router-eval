@@ -1,0 +1,66 @@
+{
+  "experiment_id": "astropy14365-quote-03",
+  "status": "Proposed 2026-12-11; not approved. No paid request may be sent until the user names a figure.",
+  "purpose": "Medium column of the pilot matrix (Astropy 14365, third run), run as a full block so the Jev Router and Pareto Code cells are filled in the same dispatch window as the other venues.",
+  "task": "astropy__astropy-14365",
+  "repository": "astropy/astropy",
+  "difficulty": "medium",
+  "replicate": 1,
+  "task_dir": "manifests/astropy/14365",
+  "prompt": "manifests/astropy/14365/prompt.txt",
+  "prompt_sha256": "3ef22dd791cd3987722096c7644cf152a2b06bdb0db4b84e1af2d83cfec83c8f",
+  "base_commit": "7269fa3e33e8d02485a647da91a5a2a60a06af61",
+  "tests_sha256": "7d27141018553b9a6e1034381a54230d54605f798d4406661f2164b02995c5b7",
+  "grader_image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14365@sha256:70da5c0d4fcbbc2cbc46bbccf8d9ac2dfd4453cf7a19f9fa150b30bb7346f2f4",
+  "production_prefix": "astropy/",
+  "review": {
+    "baseline": "baseline-v1/astropy-14365",
+    "tier": "base",
+    "config_sha256": "1d6f50d3fb64495ba75142d3d7bd1251ebe23143c3429c9c7f30cfed89526532",
+    "title": "astropy 14365",
+    "commit_message": "Submit QDP case candidate",
+    "body_file": "manifests/astropy/14365/task.md"
+  },
+  "approval": null,
+  "routers": {
+    "architect": {
+      "proposed_usd": 3.5,
+      "arm_caps": {
+        "premium": 2.24,
+        "cheapest": 0.42,
+        "balanced": 0.42,
+        "economy": 0.42
+      }
+    },
+    "auto-code": {
+      "proposed_usd": 3.5
+    },
+    "jev-router": {
+      "proposed_usd": 4.5
+    },
+    "pareto-code": {
+      "proposed_usd": 3.75
+    }
+  },
+  "captures": {
+    "router_candidates": [
+      "anthropic/claude-opus-5.5",
+      "anthropic/claude-sonnet-5.5",
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna",
+      "x-ai/grok-4.7",
+      "openai/gpt-6.1-terra",
+      "google/gemini-4-carbon"
+    ],
+    "block_dispatch": [
+      "google/gemini-4-neon",
+      "openai/gpt-6.2-sol",
+      "google/gemini-4-hydrogen",
+      "anthropic/claude-fable-5.2",
+      "moonshotai/kimi-k3.1-pro",
+      "deepseek/deepseek-v4.1-flash-1017",
+      "meta/muse-wonder",
+      "z-ai/glm-5.3-flash"
+    ]
+  }
+}

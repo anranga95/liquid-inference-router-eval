@@ -13,7 +13,8 @@
   "grader_image": "<contents of grader-image.txt>",
   "production_prefix": "src/",
   "review": {
-    "baseline": "baseline/<task>",
+    "baseline": "baseline-v1/<task>",
+    "tier": "<base | plus>",
     "title": "<task> <number>",
     "commit_message": "Submit candidate patch",
     "config_sha256": "<sha256 of manifests/review/rules/<base|plus>.json, committed to the baseline as .greptile/config.json>",

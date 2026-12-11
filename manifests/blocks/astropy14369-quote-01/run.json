@@ -1,0 +1,66 @@
+{
+  "experiment_id": "astropy14369-quote-01",
+  "status": "Proposed 2026-12-11; not approved. No paid request may be sent until the user names a figure.",
+  "purpose": "Hard column of the pilot matrix (Astropy 14369), run as a full block so the Jev Router and Pareto Code cells are filled in the same dispatch window as the other venues. First hard task reviewed under the v1 standard (Plus).",
+  "task": "astropy__astropy-14369",
+  "repository": "astropy/astropy",
+  "difficulty": "hard",
+  "replicate": 1,
+  "task_dir": "manifests/astropy/14369",
+  "prompt": "manifests/astropy/14369/prompt.txt",
+  "prompt_sha256": "682a1c4ea8794e4973174f1974f2cb40adb162625dbf668429b51de2ada3564f",
+  "base_commit": "fa4e8d1cd279acf9b24560813c8652494ccd5922",
+  "tests_sha256": "67121a112483b997e3f349ec1d968a2b127c59f25109bb01ef51a7710b6c39b7",
+  "grader_image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14369@sha256:ba6a17ac704562c63d361457c25320d5dcf60b0d1592568e9264bbd148025140",
+  "production_prefix": "astropy/",
+  "review": {
+    "baseline": "baseline-v1/astropy-14369",
+    "tier": "plus",
+    "config_sha256": "b3d9bbb75f88bf4452b954d5f8b5aba5fbfbf105ae781223a3189549f0d7f4d4",
+    "title": "astropy 14369",
+    "commit_message": "Submit CDS units candidate",
+    "body_file": "manifests/astropy/14369/task.md"
+  },
+  "approval": null,
+  "routers": {
+    "architect": {
+      "proposed_usd": 3.5,
+      "arm_caps": {
+        "premium": 2.24,
+        "cheapest": 0.42,
+        "balanced": 0.42,
+        "economy": 0.42
+      }
+    },
+    "auto-code": {
+      "proposed_usd": 3.5
+    },
+    "jev-router": {
+      "proposed_usd": 4.5
+    },
+    "pareto-code": {
+      "proposed_usd": 3.75
+    }
+  },
+  "captures": {
+    "router_candidates": [
+      "anthropic/claude-opus-5.5",
+      "anthropic/claude-sonnet-5.5",
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna",
+      "x-ai/grok-4.7",
+      "openai/gpt-6.1-terra",
+      "google/gemini-4-carbon"
+    ],
+    "block_dispatch": [
+      "google/gemini-4-neon",
+      "openai/gpt-6.2-sol",
+      "google/gemini-4-hydrogen",
+      "anthropic/claude-fable-5.2",
+      "moonshotai/kimi-k3.1-pro",
+      "deepseek/deepseek-v4.1-flash-1017",
+      "meta/muse-wonder",
+      "z-ai/glm-5.3-flash"
+    ]
+  }
+}

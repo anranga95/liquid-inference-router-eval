@@ -47,7 +47,7 @@ Across columns, everything above is the same except the task-specific files, and
   - prompt = issue title, issue body, the fixed instruction, then the full production file(s): `title\nbody\n\n\nReturn one unified diff against the pinned checkout in a fenced diff block. Only modify production code.\n\nFile <path>\n<content>`;
   - required tests = the whole touched test file at the outer test level, fail-to-pass first, xfails excluded;
   - grader = a Dockerfile pinned by image digest, run with `--network none`; base and upstream fix each scored three times, identical results required;
-  - `grader-spec.json` holds the hashes; a `baseline/<task>` branch holds the production files at the base commit, plus the review rules file (section 7).
+  - `grader-spec.json` holds the hashes; a `baseline-v1/<task>` branch holds the production files at the base commit plus the review rules file (section 7). Pre-v1 `baseline/<task>` branches are never changed, because old review PRs target them.
 
 ## 4. Dispatch
 
@@ -68,7 +68,7 @@ Across columns, everything above is the same except the task-specific files, and
 
 ## 7. Review standard (Greptile)
 
-- **Rules file.** `.greptile/config.json` on every `baseline/<task>` branch, so it sits on both sides of each review PR and is never in a candidate's diff. Copy it byte for byte from [manifests/review/rules/](manifests/review/rules/) (`base.json` or `plus.json`): patches are production-only by design, so the reviewer must not ask for tests or lower the score for them, and judges correctness, regressions and edge cases. Only the `effort` value differs between the files. Record its SHA-256 as `review.config_sha256` in `run.json`; `block_pipeline.py review-prs` refuses to open PRs unless the baseline's copy matches.
+- **Rules file.** `.greptile/config.json` on every `baseline-v1/<task>` branch (made by `block_pipeline.py rules-baseline`), so it sits on both sides of each review PR and is never in a candidate's diff. Copy it byte for byte from [manifests/review/rules/](manifests/review/rules/) (`base.json` or `plus.json`): patches are production-only by design, so the reviewer must not ask for tests or lower the score for them, and judges correctness, regressions and edge cases. Only the `effort` value differs between the files. Record the tier as `review.tier` and the file's SHA-256 as `review.config_sha256` in `run.json`; `block_pipeline.py review-prs` refuses to open PRs unless the baseline's copy matches.
 - **Tier, fixed per column, never `auto`.** The `effort` key in the rules file sets it. Plus and Apex reviews show it in the footer ("Review tier: plus"); Base reviews show no badge, so a scored review without one is recorded as `base`. Records store it as `greptile_tier`. Bands: **easy and medium tasks at Base; hard tasks at Plus; Apex only after its own calibration**, which the first hard block provides. (Section 10 records the calibration behind this.)
 - **What is reviewed:** every applicable patch, including test failures, so reviewer-versus-tests agreement stays measurable. One review per PR.
 - **Blind.** Same title pattern, body (the problem statement) and commit message for every candidate; branch names are random (`review/cand-<hex>`). Nothing names the venue or setting.

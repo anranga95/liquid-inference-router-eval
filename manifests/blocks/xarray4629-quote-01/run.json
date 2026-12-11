@@ -1,0 +1,66 @@
+{
+  "experiment_id": "xarray4629-quote-01",
+  "status": "Proposed 2026-12-11; not approved. No paid request may be sent until the user names a figure.",
+  "purpose": "Easy column of the pilot matrix (xarray 4629), run again as a full block so the Jev Router and Pareto Code cells are filled in the same dispatch window as the other venues.",
+  "task": "pydata__xarray-4629",
+  "repository": "pydata/xarray",
+  "difficulty": "easy",
+  "replicate": 1,
+  "task_dir": "manifests/xarray/4629",
+  "prompt": "manifests/xarray/4629/prompt.txt",
+  "prompt_sha256": "f3ba96a347d4c2bdc39d1b7839839cee342661989c90521f71ca500ca0de5777",
+  "base_commit": "a41edc7bf5302f2ea327943c0c48c532b12009bc",
+  "tests_sha256": "cee74f9e184305d0f519fd35420804bf880064c19fa81321645d9a7566031b7e",
+  "grader_image": "swebench/sweb.eval.x86_64.pydata_1776_xarray-4629@sha256:033589865b8522fd28ad477db28dccb4fcfcc3e56174bbc95e7996b2a948135b",
+  "production_prefix": "xarray/",
+  "review": {
+    "baseline": "baseline-v1/xarray-4629",
+    "tier": "base",
+    "config_sha256": "1d6f50d3fb64495ba75142d3d7bd1251ebe23143c3429c9c7f30cfed89526532",
+    "title": "xarray 4629",
+    "commit_message": "Submit merge attrs candidate",
+    "body_file": "manifests/xarray/4629/task.md"
+  },
+  "approval": null,
+  "routers": {
+    "architect": {
+      "proposed_usd": 3.5,
+      "arm_caps": {
+        "premium": 2.24,
+        "cheapest": 0.42,
+        "balanced": 0.42,
+        "economy": 0.42
+      }
+    },
+    "auto-code": {
+      "proposed_usd": 3.5
+    },
+    "jev-router": {
+      "proposed_usd": 4.5
+    },
+    "pareto-code": {
+      "proposed_usd": 3.75
+    }
+  },
+  "captures": {
+    "router_candidates": [
+      "anthropic/claude-opus-5.5",
+      "anthropic/claude-sonnet-5.5",
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna",
+      "x-ai/grok-4.7",
+      "openai/gpt-6.1-terra",
+      "google/gemini-4-carbon"
+    ],
+    "block_dispatch": [
+      "google/gemini-4-neon",
+      "openai/gpt-6.2-sol",
+      "google/gemini-4-hydrogen",
+      "anthropic/claude-fable-5.2",
+      "moonshotai/kimi-k3.1-pro",
+      "deepseek/deepseek-v4.1-flash-1017",
+      "meta/muse-wonder",
+      "z-ai/glm-5.3-flash"
+    ]
+  }
+}

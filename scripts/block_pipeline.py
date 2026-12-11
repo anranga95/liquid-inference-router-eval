@@ -2,6 +2,7 @@
 
   python3 scripts/block_pipeline.py extract    --block <id>   first fenced diff of each response; production paths only; apply check
   python3 scripts/block_pipeline.py grade      --block <id>   the task's frozen grade_docker.sh on each applicable patch (local Docker)
+  python3 scripts/block_pipeline.py rules-baseline --block <id>   create baseline-v1/<task> (old baseline + review rules file at review.tier)
   python3 scripts/block_pipeline.py review-prs --block <id>   one blind review PR per applicable patch (pushes branches, opens PRs)
   python3 scripts/block_pipeline.py request-reviews --block <id>   ask Greptile again (one '@greptileai review' comment) on PRs it has not reviewed
   python3 scripts/block_pipeline.py reviews    --block <id>   read Greptile's score for each PR, only if it reviewed the candidate commit
@@ -10,7 +11,7 @@
 
 The manifest is manifests/blocks/<id>/run.json (see RUNBOOK.md). Dispatch output is read from
 <blocks>/<id>/ as scripts/openrouter_block.py wrote it; working files go to <blocks>/<id>/pipeline/.
-Nothing here sends an inference request. `review-prs` and `request-reviews` are the only steps that publish anything.
+Nothing here sends an inference request. `rules-baseline`, `review-prs` and `request-reviews` are the only steps that publish anything.
 Reasoning text is never copied into a receipt. A value that was not observed stays null: an unknown
 bill is never written as zero.
 """
@@ -181,11 +182,44 @@ def grade(b, a):
 def rules_problem(expected_sha256, baseline_rules):
     """Why review PRs must not be opened yet, or None. The baseline's .greptile/config.json must match run.json's review.config_sha256 (METHODOLOGY.md section 7)."""
     if not expected_sha256:
-        return 'run.json has no review.config_sha256: commit the rules file (manifests/review/rules/<tier>.json) to the baseline as .greptile/config.json and record its SHA-256'
+        return 'run.json has no review.config_sha256: set review.tier and config_sha256, then run rules-baseline (METHODOLOGY.md section 7)'
     if baseline_rules is None:
         return 'the baseline branch has no .greptile/config.json'
     got = hashlib.sha256(baseline_rules).hexdigest()
     return None if got == expected_sha256 else f'the baseline rules file has SHA-256 {got}, not {expected_sha256}'
+
+
+def rules_baseline(b, a):
+    """Create review.baseline (baseline-v1/<task>) from the pre-v1 baseline/<task> plus .greptile/config.json copied from
+    manifests/review/rules/<review.tier>.json, push it, and check review.config_sha256. Pre-v1 baselines are never changed,
+    because old review PRs still target them. An existing baseline-v1 branch is only checked, never rewritten."""
+    rv = b.m['review']
+    new, tier = rv['baseline'], rv.get('tier')
+    if not new.startswith('baseline-v1/') or tier not in ('base', 'plus', 'apex'):
+        sys.exit("run.json review.baseline must be baseline-v1/<task> and review.tier one of base, plus, apex")
+    rules = (REPO / 'manifests' / 'review' / 'rules' / f'{tier}.json').read_bytes()
+    if rv.get('config_sha256') != hashlib.sha256(rules).hexdigest():
+        sys.exit(f"review.config_sha256 must be {hashlib.sha256(rules).hexdigest()} (manifests/review/rules/{tier}.json)")
+    old = 'baseline/' + new.split('/', 1)[1]
+    exists = subprocess.run(['git', 'ls-remote', '--exit-code', 'origin', f'refs/heads/{new}'], cwd=REPO, capture_output=True).returncode == 0
+    if exists:
+        subprocess.run(['git', 'fetch', '-q', 'origin', new], cwd=REPO, check=True)
+        got = subprocess.run(['git', 'show', f'origin/{new}:.greptile/config.json'], cwd=REPO, capture_output=True)
+        print(new, 'exists;', rules_problem(rv['config_sha256'], got.stdout if got.returncode == 0 else None) or 'rules file matches')
+        return
+    wt = pathlib.Path(tempfile.mkdtemp()) / 'base'
+    git = lambda *args, cwd=wt: subprocess.run(['git', *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+    subprocess.run(['git', 'fetch', '-q', 'origin', old], cwd=REPO, check=True)
+    git('worktree', 'add', '-q', '--detach', str(wt), 'origin/' + old, cwd=REPO)
+    try:
+        (wt / '.greptile').mkdir(exist_ok=True)
+        (wt / '.greptile' / 'config.json').write_bytes(rules)
+        git('add', '.greptile/config.json')
+        git('commit', '-q', '-m', 'Add review rules')
+        git('push', '-q', 'origin', f'HEAD:refs/heads/{new}')
+        print(new, 'created from', old, 'at', git('rev-parse', 'HEAD'), f'with rules/{tier}.json')
+    finally:
+        subprocess.run(['git', 'worktree', 'remove', '--force', str(wt)], cwd=REPO)
 
 
 def review_prs(b, a):
@@ -437,14 +471,14 @@ def status(b, a):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('command', choices=('extract', 'grade', 'review-prs', 'request-reviews', 'reviews', 'records', 'status'))
+    p.add_argument('command', choices=('extract', 'grade', 'rules-baseline', 'review-prs', 'request-reviews', 'reviews', 'records', 'status'))
     p.add_argument('--block', required=True)
     p.add_argument('--blocks', default=str(REPO.parent / 'run-phase2-linked' / 'blocks'))
     p.add_argument('--out', default=str(REPO / 'results' / 'phase2'))
     p.add_argument('--again', action='store_true', help='grade: regrade arms that already have a grade')
     a = p.parse_args(argv)
     b = Block(a.block, a.blocks)
-    {'extract': extract, 'grade': grade, 'review-prs': review_prs, 'request-reviews': request_reviews, 'reviews': reviews, 'records': records, 'status': status}[a.command](b, a)
+    {'extract': extract, 'grade': grade, 'rules-baseline': rules_baseline, 'review-prs': review_prs, 'request-reviews': request_reviews, 'reviews': reviews, 'records': records, 'status': status}[a.command](b, a)
 
 
 if __name__ == '__main__':
