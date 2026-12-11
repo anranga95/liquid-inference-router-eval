@@ -601,14 +601,27 @@ def _floatize_x(
     """
     for i in range(len(x)):
         if _contains_datetime_like_objects(x[i]):
+            # Use the source coordinate's unit for both the source and the
+            # destination conversions. Otherwise, the source may be converted
+            # in its own unit while the destination is promoted to a finer
+            # unit, producing inconsistent numeric scales.
+            datetime_unit = (
+                np.datetime_data(x[i].dtype)[0]
+                if x[i].dtype.kind in "mM"
+                else None
+            )
             # Scipy casts coordinates to np.float64, which is not accurate
             # enough for datetime64 (uses 64bit integer).
             # We assume that the most of the bits are used to represent the
             # offset (min(x)) and the variation (x - min(x)) can be
             # represented by float.
             xmin = x[i].values.min()
-            x[i] = x[i]._to_numeric(offset=xmin, dtype=np.float64)
-            new_x[i] = new_x[i]._to_numeric(offset=xmin, dtype=np.float64)
+            x[i] = x[i]._to_numeric(
+                offset=xmin, datetime_unit=datetime_unit, dtype=np.float64
+            )
+            new_x[i] = new_x[i]._to_numeric(
+                offset=xmin, datetime_unit=datetime_unit, dtype=np.float64
+            )
     return x, new_x
 
 
