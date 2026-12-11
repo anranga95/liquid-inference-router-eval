@@ -86,7 +86,7 @@ def scores(calib):
         tier = re.search(r'Review tier: ([a-z]+)', desc)
         c = cands[(p['block'], p['label'])]
         rows.append({**p, 'tests': c['tests'], 'default_pr': c['default_pr'], 'default_score': c['default_score'],
-                     'expect': c['expect'], 'score': int(m.group(1)) if m else None, 'tier': tier.group(1) if tier and m else None, 'findings': findings})
+                     'expect': c['expect'], 'score': int(m.group(1)) if m else None, 'tier': (tier.group(1) if tier else 'base') if m else None, 'findings': findings})
         print(f"{p['block']:22} {p['label']:19} tests {c['tests']:8} default {c['default_score']}/5 -> rules {rows[-1]['score']}/5 at {rows[-1]['tier']} "
               f"({len(findings)} findings) expect {c['expect'].split(' (')[0]}")
     (calib / 'scores.json').write_text(json.dumps(rows, indent=1) + '\n')

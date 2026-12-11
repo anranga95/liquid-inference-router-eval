@@ -1,0 +1,5 @@
+{
+  "effort": "plus",
+  "includeConfidenceScore": true,
+  "instructions": "Each pull request in this repository is a candidate patch for the bug described in the pull request body. Candidates were told to change production code only, so tests are deliberately left out of every patch; they are run separately against a frozen test suite. Do not request, suggest or comment on missing or additional tests, and do not lower the confidence score because a patch adds no tests. Judge the production change itself: does it fix the bug the body describes, including the cases the body implies, and does it break existing behaviour, introduce regressions, mishandle edge cases or create other correctness or compatibility problems?"
+}

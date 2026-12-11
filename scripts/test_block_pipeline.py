@@ -119,5 +119,16 @@ class NeedsRequestTest(unittest.TestCase):
         self.assertTrue(bp.needs_request([g('old', '2026-12-11T03:00:00Z')], [ask('2026-12-11T02:00:00Z')], 'abc'))
 
 
+class RulesProblemTest(unittest.TestCase):
+    def test_review_prs_need_the_recorded_rules_file_on_the_baseline(self):
+        import hashlib
+        body = b'{"effort": "base"}\n'
+        sha = hashlib.sha256(body).hexdigest()
+        self.assertIsNone(bp.rules_problem(sha, body))
+        self.assertIn('no review.config_sha256', bp.rules_problem(None, body))
+        self.assertIn('no .greptile/config.json', bp.rules_problem(sha, None))
+        self.assertIn('not ' + sha, bp.rules_problem(sha, b'{"effort": "plus"}\n'))
+
+
 if __name__ == '__main__':
     unittest.main()

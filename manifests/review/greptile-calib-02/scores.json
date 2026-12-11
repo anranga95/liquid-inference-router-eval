@@ -1,0 +1,83 @@
+[
+ {
+  "block": "pytest15571-quote-01",
+  "label": "architect-cheapest",
+  "cand": "cand-6518ad7c",
+  "base": "calib-02/pytest-15571",
+  "base_sha": "a14af10b5fac5f5c5bb9f408229a53b807a245b2",
+  "sha": "f0524aad20bf741b93df421c5f4a009991990b3e",
+  "pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/146",
+  "tests": "211/213",
+  "default_pr": 99,
+  "default_score": 4,
+  "expect": "below 5 (real bug: two tests fail; default review's P1 found it)",
+  "score": 4,
+  "tier": "base",
+  "findings": [
+   {
+    "path": "src/_pytest/assertion/_compare_any.py",
+    "line": 65,
+    "body": " **Class comparisons remain broken**\n\nTwo dataclass or attrs classes still pass `type(left) is type(right)` and the remaining checks. `_compare_eq_cls` therefore still reads instance fields from class objects. The supplied `A == B` example still fails while building its explanation, and `C == D` still reports identical items. Nested class-valued fields take the same path. Exclude class objects fro"
+   },
+   {
+    "path": "src/_pytest/assertion/_compare_any.py",
+    "line": 64,
+    "body": " **Namedtuples lose field explanations**\n\nRemoving `isnamedtuple(left)` sends same-type namedtuple instances to `_compare_eq_sequence`. They lose the field names and recursive explanations previously provided by `_compare_eq_cls`. For example, a differing field containing a dataclass no longer gets a nested explanation, making the difference harder to locate. Keep namedtuple instance support while"
+   }
+  ]
+ },
+ {
+  "block": "xarray11947-quote-01",
+  "label": "architect-balanced",
+  "cand": "cand-3a2d9caf",
+  "base": "calib-02/xarray-11947",
+  "base_sha": "f85a88ed22f55ffba4a99e30f4af86012a51baf5",
+  "sha": "a06ff0b7a319df01cb6463a346cc191ef6735b18",
+  "pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/147",
+  "tests": "246/250",
+  "default_pr": 132,
+  "default_score": 4,
+  "expect": "below 5 (real bug: breaks cftime; default review's P1 found it)",
+  "score": 4,
+  "tier": "base",
+  "findings": [
+   {
+    "path": "xarray/core/missing.py",
+    "line": 610,
+    "body": " **`cftime` interpolation now raises**\n\n`_floatize_x` also handles object-backed `cftime` coordinates, but `np.datetime_data` only accepts NumPy datetime or timedelta dtypes. Interpolating a `DataArray` with a `cftime` time coordinate now raises `TypeError` here instead of returning values. Only extract the unit for NumPy datetime-like dtypes; keep the previous default conversion for `cftime` obje"
+   }
+  ]
+ },
+ {
+  "block": "xarray11947-quote-01",
+  "label": "auto-code-medium",
+  "cand": "cand-ed6603f4",
+  "base": "calib-02/xarray-11947",
+  "base_sha": "f85a88ed22f55ffba4a99e30f4af86012a51baf5",
+  "sha": "f301335f062e833bf59622eb0c1a21c92d0ab87e",
+  "pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/148",
+  "tests": "250/250",
+  "default_pr": 135,
+  "default_score": 4,
+  "expect": "5 (default review's only finding: no regression test)",
+  "score": 5,
+  "tier": "base",
+  "findings": []
+ },
+ {
+  "block": "astropy20969-quote-01",
+  "label": "auto-code-medium",
+  "cand": "cand-e995cb2e",
+  "base": "calib-02/astropy-20969",
+  "base_sha": "b741e13bbe8323361f0bf8609d829ef071b43c9c",
+  "sha": "1499c8cd9b4b5db1456e4c68d5dc9fc172daee9c",
+  "pr": "https://github.com/anranga95/liquid-inference-router-eval/pull/149",
+  "tests": "47/47",
+  "default_pr": 126,
+  "default_score": 4,
+  "expect": "5 (default review's only finding: no regression test)",
+  "score": 5,
+  "tier": "base",
+  "findings": []
+ }
+]

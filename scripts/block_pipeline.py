@@ -178,6 +178,16 @@ def grade(b, a):
 
 # ---------------------------------------------------------------- review PRs
 
+def rules_problem(expected_sha256, baseline_rules):
+    """Why review PRs must not be opened yet, or None. The baseline's .greptile/config.json must match run.json's review.config_sha256 (METHODOLOGY.md section 7)."""
+    if not expected_sha256:
+        return 'run.json has no review.config_sha256: commit the rules file (manifests/review/rules/<tier>.json) to the baseline as .greptile/config.json and record its SHA-256'
+    if baseline_rules is None:
+        return 'the baseline branch has no .greptile/config.json'
+    got = hashlib.sha256(baseline_rules).hexdigest()
+    return None if got == expected_sha256 else f'the baseline rules file has SHA-256 {got}, not {expected_sha256}'
+
+
 def review_prs(b, a):
     rv, prs = b.m['review'], b.prs()
     todo = [(label, b.work / 'patches' / f'{label}.diff') for _, _, label, _, _, _ in b.arms()
@@ -188,6 +198,10 @@ def review_prs(b, a):
     wt = pathlib.Path(tempfile.mkdtemp()) / 'cand'
     git = lambda *args, cwd=wt: subprocess.run(['git', *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
     subprocess.run(['git', 'fetch', '-q', 'origin', rv['baseline']], cwd=REPO, check=True)
+    rules = subprocess.run(['git', 'show', f"origin/{rv['baseline']}:.greptile/config.json"], cwd=REPO, capture_output=True)
+    problem = rules_problem(rv.get('config_sha256'), rules.stdout if rules.returncode == 0 else None)
+    if problem:
+        sys.exit(problem)
     git('worktree', 'add', '-q', '--detach', str(wt), 'origin/' + rv['baseline'], cwd=REPO)
     try:
         for label, diff in todo:
@@ -245,7 +259,7 @@ def reviews(b, a):
         comments = [c for c in gh(f'pulls/{n}/comments') if 'greptile' in c['user']['login'] and c.get('commit_id') == p['sha']]
         tier = re.search(r'Review tier: ([a-z]+)', body)
         out[label] = {'pr': p['pr'], 'reviewed_commit': p['sha'] if m and (rv or on_head) else None, 'confidence_out_of_5': int(m.group(1)) if m else None,
-                      'tier': tier.group(1) if tier and m else None,
+                      'tier': (tier.group(1) if tier else 'base') if m else None,  # Base reviews carry no tier badge (calibration 02)
                       'review_status': (rv or {}).get('state'), 'submitted_at': (rv or {}).get('submitted_at'),
                       'findings': [{'path': c['path'], 'line': c.get('line'), 'body': c['body'][:400]} for c in comments]}
         print(label, out[label]['confidence_out_of_5'], len(comments), 'findings')

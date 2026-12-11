@@ -2,6 +2,8 @@
 
 Since 2026-12-10 one Claude session runs the whole study. Codex handed the Architect side over ([note](https://github.com/anranga95/liquid-inference-router-eval/blob/main/handoffs/architect-handover.md)) and no longer dispatches, stages or writes here. There is no claim, hold or start-time relay any more: one command captures quotes and dispatches every venue.
 
+**Protocol:** [METHODOLOGY.md](METHODOLOGY.md) says what must stay fixed so every matrix cell is comparable; this runbook says how to run it.
+
 **The question:** what does it cost to get a correct result? Each block sends one frozen prompt once to each router setting, grades the returned patch against frozen tests, and records served model, tokens, bill, test result and a blind Greptile review, linked to a quote capture taken a minute before dispatch.
 
 ## Rules that do not bend
@@ -35,7 +37,7 @@ Jev Router is the decision model behind Auto Code, so those two are not independ
 
        python3 scripts/block_pipeline.py extract    --block <id>
        python3 scripts/block_pipeline.py grade      --block <id>     # local Docker, no network
-       python3 scripts/block_pipeline.py review-prs --block <id>     # pushes review/cand-* branches and opens PRs
+       python3 scripts/block_pipeline.py review-prs --block <id>     # pushes review/cand-* branches and opens PRs; refuses unless the baseline's rules file matches review.config_sha256
        python3 scripts/block_pipeline.py reviews    --block <id>     # repeat until every PR is scored; Greptile takes a few minutes
        python3 scripts/block_pipeline.py request-reviews --block <id>  # only if Greptile skipped PRs (e.g. no credits): one '@greptileai review' comment each, then run reviews again
        python3 scripts/block_pipeline.py records    --block <id>
@@ -47,7 +49,7 @@ Jev Router is the decision model behind Auto Code, so those two are not independ
 
 ## What a task needs before it can be a block
 
-In `manifests/<repo>/<number>/`: `prompt.txt`, `task.md` (the problem statement, used as the blind PR body), `test.patch`, `required-tests.json`, `grader-image.txt`, `base.txt`, `grade_docker.sh` and `grader-spec.json` (hashes of the grader files). On GitHub: a `baseline/<task>` branch holding the production files at the base commit. The local Docker image named in `grader-image.txt` must exist on this machine.
+In `manifests/<repo>/<number>/`: `prompt.txt`, `task.md` (the problem statement, used as the blind PR body), `test.patch`, `required-tests.json`, `grader-image.txt`, `base.txt`, `grade_docker.sh` and `grader-spec.json` (hashes of the grader files). On GitHub: a `baseline/<task>` branch holding the production files at the base commit and the review rules file `.greptile/config.json`, copied byte for byte from `manifests/review/rules/<tier>.json` (Base for easy and medium tasks, Plus for hard; see METHODOLOGY.md section 7), with its SHA-256 in `run.json` as `review.config_sha256`. The local Docker image named in `grader-image.txt` must exist on this machine.
 
 Frozen in this form so far: `manifests/pytest/15439` and `manifests/astropy/21004` (frozen 2026-12-10; its workspace, discovery runs and Docker build log are in `OpenRouter/run-phase2-astropy21004/`). The older Astropy, xarray and pytest tasks have prompts and tests here but used SWE-bench images with a different grader that lives outside the repo (`OpenRouter/run-phase2-astropy/`); repeating one of them means freezing its grader into this form first.
 
@@ -68,7 +70,7 @@ Frozen in this form so far: `manifests/pytest/15439` and `manifests/astropy/2100
 - **Architect can also answer HTTP 503 within seconds** with `"code":"overloaded"`, `"retryable":true` and `Retry-After: 2` (first seen on pytest 15571, three of the four arms). The runner never retries, so that is the arm's result: charge unknown, recorded as "HTTP 503 overloaded".
 - **Twelve Architect arms have unknown charges:** nine timeouts (pytest 15439 economy in both replicates, Astropy 14369 economy and premium, Astropy 14365 quote-02 economy, Astropy 21004 economy and premium, Astropy 20969 economy, xarray 11947 economy) and three HTTP 503 `overloaded` replies (pytest 15571 premium, economy and balanced). On 2026-12-10 the user decided not to pursue them with Architect billing. They stay unknown in the records and their ratios stay unresolved.
 - **The pre-registered task draw is exhausted** (2026-12-11). All nine draws are checked: six accepted and run, three rejected under (b) (Astropy 21006, xarray 11983, Astropy 21053). See [the draw status](manifests/draw/2026-12-10-draw-status.json). Another task needs a new pre-registered draw, which is the user's decision; replicate blocks on the six accepted tasks need no new draw.
-- **Greptile review standard (calibration 01, 2026-12-11).** With no config, Greptile docks every patch for adding no tests, which the frozen prompt forbids. A rules file (`.greptile/config.json`, see [calibration 01](manifests/review/greptile-calib-01/README.md)) removed that finding on both clean patches tested and kept both test-failing patches below 5/5, at Plus. Never reply to a Greptile comment: it learns from replies, which would change the reviewer between blocks. Records now carry `greptile_tier`.
+- **Greptile review standard (calibrations 01 and 02, 2026-12-11).** With no config, Greptile docks every patch for adding no tests, which the frozen prompt forbids. The rules file removed that finding on both clean patches tested and kept both test-failing patches below 5/5, at Base and at Plus alike ([01](manifests/review/greptile-calib-01/README.md), [02](manifests/review/greptile-calib-02/README.md)). Base reviews show no tier badge, and neither do the reviews from before 2026-12-11, which were therefore Base with no rules file (`default-v0`). Never reply to a Greptile comment: it learns from replies, which would change the reviewer between blocks.
 - **Cloudflare Auto has never run.** It needs an AI Gateway with logging on, Unified Billing credits, an API token with AI Gateway Run and Read, and `~/.config/cloudflare-aig.env`. Only the account owner can set that up.
 - **`openrouter/auto`** (the general router) is not in the table. It was offered once and not approved.
 - **The filtered-CSV task** on branch `codex/architect-next-crossover` was never run and has no approval.
