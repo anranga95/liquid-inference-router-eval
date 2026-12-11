@@ -1,0 +1,877 @@
+{
+  "label": "auto-code-medium",
+  "batch": "xarray6992-quote-01",
+  "replicate": 1,
+  "router": "auto-code",
+  "venue": "OpenRouter Auto Code",
+  "request_id": "gen-1796969541-z1bTLWgPlsOhyeRCkj9T",
+  "http_status": 200,
+  "dispatch_utc": "2026-12-11T06:12:21.302+00:00",
+  "t_end_utc": "2026-12-11T06:14:13Z",
+  "client_wall_s": 112.623,
+  "session_id": "orp2-xarray6992-quote-01-medium-528347f27d36",
+  "generation_id": "gen-1796969541-z1bTLWgPlsOhyeRCkj9T",
+  "request_settings": {
+    "model": "openrouter/auto-code",
+    "exchange": null
+  },
+  "request_body_sans_prompt": {
+    "model": "openrouter/auto-code",
+    "messages": "[frozen prompt, sha256 in block]",
+    "session_id": "orp2-xarray6992-quote-01-medium-528347f27d36",
+    "plugins": [
+      {
+        "id": "auto-router",
+        "cost_tier": "medium"
+      }
+    ]
+  },
+  "request_headers_extra": {
+    "X-OpenRouter-Metadata": "enabled"
+  },
+  "controls_sent": "model=openrouter/auto-code, model, messages, session_id, plugins[auto-router].cost_tier only",
+  "block": {
+    "arm_order": [
+      "medium",
+      "high",
+      "low"
+    ],
+    "arm_order_seed": 2133483858,
+    "arm_order_rule": "shuffle",
+    "approved_usd": 3.5,
+    "probe_usd": 0.0,
+    "created_utc": "2026-12-11T06:12:20.937+00:00",
+    "credits_before": {
+      "total_credits": 25,
+      "total_usage": 15.51283621
+    },
+    "key_usage_delta_usd": 0.6863974499999994,
+    "exposure": {
+      "usd": 0.5280551,
+      "unknown_bills": 0,
+      "basis": "sum of arm bills"
+    },
+    "stopped": null
+  },
+  "quote_at_dispatch": {
+    "experiment_id": "xarray6992-quote-01",
+    "quote_capture_run_id": "20261211T061121Z-7a7b15",
+    "quote_capture_role": "block_dispatch",
+    "quote_manifest": "/Users/anr/cxy-collector-data/experiments/xarray6992-quote-01/20261211T061121Z-7a7b15/manifest.json",
+    "quote_manifest_sha256": "061d1197a51cfeb6a258786823bb4b20834b805d221c0484b2ad06ea48ae7c39",
+    "quote_age_at_dispatch_s": 54.5,
+    "clock_offset_s": 0.0,
+    "quote_evidence_at_dispatch": "fresh",
+    "other_pre_captures": [
+      {
+        "run_id": "20261211T060611Z-6a5cd4",
+        "role": "router_candidates",
+        "manifest_sha256": "73062ddb3aee925da9f7b3d17123d0d07cc2ffeddb919f7613a0db4e5ba75d16",
+        "models": [
+          "anthropic/claude-opus-5.5",
+          "anthropic/claude-sonnet-5.5",
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna",
+          "x-ai/grok-4.7",
+          "openai/gpt-6.1-terra",
+          "google/gemini-4-carbon"
+        ],
+        "age_at_dispatch_s": 365.1
+      }
+    ]
+  },
+  "response_headers": {
+    "Date": "Fri, 11 Dec 2026 06:12:25 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "Server-Timing": "cfEdge;dur=8,cfOrigin;dur=0,cfWorker;dur=3844",
+    "Access-Control-Allow-Origin": "*",
+    "X-Generation-Id": "gen-1796969541-z1bTLWgPlsOhyeRCkj9T",
+    "access-control-expose-headers": "WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray",
+    "x-openrouter-release": "api;90976c4c-d9ff-4a78-8588-00bc1f114ff1",
+    "Permissions-Policy": "payment=(self \"https://checkout.stripe.com\" \"https://connect-js.stripe.com\" \"https://js.stripe.com\" \"https://*.js.stripe.com\" \"https://hooks.stripe.com\")",
+    "Referrer-Policy": "no-referrer, strict-origin-when-cross-origin",
+    "X-Content-Type-Options": "nosniff",
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+    "Server": "cloudflare",
+    "CF-RAY": "a6825651fcad10f5-ORD",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "response_sans_reasoning": {
+    "id": "gen-1796969541-z1bTLWgPlsOhyeRCkj9T",
+    "object": "chat.completion",
+    "created": 1796969541,
+    "model": "google/gemini-4-neon",
+    "provider": "Google",
+    "system_fingerprint": null,
+    "service_tier": "provisioned",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "STOP",
+        "message": {
+          "role": "assistant",
+          "content": "```diff\n--- a/xarray/core/dataset.py\n+++ b/xarray/core/dataset.py\n@@ -4177,6 +4177,6 @@ class Dataset(DataWithCoords, DatasetReductions, DatasetArithmetic, Mapping):\n         }\n         variables.update(new_variables)\n \n-        coord_names = set(new_variables) | self._coord_names\n+        coord_names = self._coord_names - set(drop_variables) | set(new_variables)\n \n         return self._replace(variables, coord_names=coord_names, indexes=indexes)\n```",
+          "refusal": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6611,
+      "completion_tokens": 13399,
+      "total_tokens": 20010,
+      "cost": 0.220818,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.220818,
+        "upstream_inference_prompt_cost": 0.019833,
+        "upstream_inference_completions_cost": 0.200985
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 13254,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "openrouter_metadata": {
+      "requested": "openrouter/auto-code",
+      "strategy": "direct",
+      "region": "ORD",
+      "summary": "available=8, selected=Google",
+      "attempt": 1,
+      "is_byok": false,
+      "endpoints": {
+        "total": 17,
+        "available": [
+          {
+            "provider": "Google",
+            "model": "google/gemini-4-neon-20261118",
+            "selected": true
+          },
+          {
+            "provider": "Google AI Studio",
+            "model": "google/gemini-4-neon-20261118",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "google/gemini-4-hydrogen-20261112",
+            "selected": false
+          },
+          {
+            "provider": "Google AI Studio",
+            "model": "google/gemini-4-hydrogen-20261112",
+            "selected": false
+          },
+          {
+            "provider": "OpenAI",
+            "model": "openai/gpt-6.2-sol-20261117",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "openai/gpt-6.2-sol-20261117",
+            "selected": false
+          },
+          {
+            "provider": "Azure",
+            "model": "openai/gpt-6.2-sol-20261117",
+            "selected": false
+          },
+          {
+            "provider": "Amazon Bedrock",
+            "model": "openai/gpt-6.2-sol-20261117",
+            "selected": false
+          }
+        ]
+      },
+      "generation_time": 112219,
+      "pipeline": [
+        {
+          "type": "plugin",
+          "name": "jev-router",
+          "summary": "Selected a model and effort with the decision policy",
+          "data": {
+            "version": "jev-code-edit-weights-20261208",
+            "answers": {
+              "difficulty": {
+                "type": "score",
+                "confidence": 0.62,
+                "probabilities": {
+                  "0": 0,
+                  "1": 0.06,
+                  "2": 0.33,
+                  "3": 0.61,
+                  "4": 0
+                }
+              },
+              "precision": {
+                "type": "score",
+                "confidence": 0.8,
+                "probabilities": {
+                  "0": 0,
+                  "1": 0,
+                  "2": 0,
+                  "3": 0.24,
+                  "4": 0.76
+                }
+              },
+              "task": {
+                "type": "choice",
+                "choice": "code:debugging",
+                "confidence": 0.82,
+                "probabilities": {
+                  "code:general_impl": 0.16,
+                  "code:debugging": 0.83,
+                  "code:review_security": 0,
+                  "code:sql_database": 0,
+                  "code:frontend_ui": 0,
+                  "code:devops_config": 0,
+                  "code:shell_execution": 0,
+                  "code:file_read_write": 0.01,
+                  "code:repo_scan": 0,
+                  "agent:multi_step_planning": 0,
+                  "agent:web_search": 0,
+                  "agent:workflow_execution": 0,
+                  "agent:tool_dispatch": 0,
+                  "agent:memory_extraction": 0,
+                  "classification_tagging": 0,
+                  "data:extraction": 0,
+                  "data:transformation": 0,
+                  "devops": 0,
+                  "summarization": 0,
+                  "translation": 0,
+                  "content_writing": 0,
+                  "research_report": 0,
+                  "qa_knowledge": 0,
+                  "conversational_reply": 0,
+                  "customer_support": 0,
+                  "finance_trading": 0,
+                  "security_audit": 0,
+                  "math": 0,
+                  "roleplay_fiction": 0,
+                  "other": 0
+                }
+              },
+              "work_scope": {
+                "type": "choice",
+                "choice": "localized_change",
+                "confidence": 0.92,
+                "probabilities": {
+                  "single_answer": 0,
+                  "localized_change": 0.94,
+                  "multi_file": 0.05,
+                  "cross_subsystem": 0.01
+                }
+              },
+              "new_goal": {
+                "type": "noul",
+                "noul": 0.04
+              },
+              "repeating_failure": {
+                "type": "noul",
+                "noul": 0.02
+              },
+              "false_success": {
+                "type": "noul",
+                "noul": 0.02
+              },
+              "user_rejection": {
+                "type": "noul",
+                "noul": 0.15
+              },
+              "off_task": {
+                "type": "noul",
+                "noul": 0.29
+              },
+              "latency_sensitive": {
+                "type": "noul",
+                "noul": 0.02
+              },
+              "qa_recovered": {
+                "type": "noul",
+                "noul": 0.02
+              },
+              "no_edits": {
+                "type": "noul",
+                "noul": 0.07
+              },
+              "routine_edit": {
+                "type": "noul",
+                "noul": 0.04
+              },
+              "routine_lookup": {
+                "type": "noul",
+                "noul": 0.1
+              },
+              "gave_up": {
+                "type": "noul",
+                "noul": 0.06
+              }
+            },
+            "input_tokens": 4417,
+            "output_tokens": 596,
+            "pool_source": "snapshot",
+            "provider_rule": "none",
+            "pool_generated_at": "2026-12-11T04:00:52.569Z",
+            "pool_model_count": 19,
+            "selected_tier_prior": {
+              "tier": "deep",
+              "source": "intelligence_proxy",
+              "metric": "intelligence_index",
+              "score": 62,
+              "spend_share": 0.06533073934304326,
+              "token_share": 0.01899711961585694
+            },
+            "cost_tier": "auto-code",
+            "floor": "general",
+            "executor_floor": "general",
+            "reason": "initial",
+            "pipeline": "agentic",
+            "agentic_signals": {
+              "phase": "start",
+              "phase_dwell": "1",
+              "phase_changes_recent": "0-1",
+              "recent_error_severity": "none",
+              "same_error_repeats": "0",
+              "clean_result_streak": "0",
+              "tests_passed_recently": false,
+              "recent_edits": "none",
+              "recent_reads": "none",
+              "recent_planning": false,
+              "shell_only_streak": "0-2",
+              "tool_steps": "0",
+              "steps_since_task_anchor": "0-5",
+              "files_touched": "0",
+              "directories_touched": "0-1",
+              "edited_without_reading": false,
+              "non_text_results": false,
+              "compacted": false,
+              "stalled": false
+            },
+            "agentic_trouble": [],
+            "question_rule_ids": [
+              "agentic-no-astra"
+            ],
+            "signal_vector": {
+              "trouble_streak": 0,
+              "clean_turns": 0,
+              "recovery_streak": 0,
+              "same_error_repeats": 0,
+              "clean_result_streak": 0,
+              "tool_result_count": 0,
+              "tool_call_count": 0,
+              "assistant_turns": 0,
+              "tool_calls_since_edit": 0,
+              "edits_since_anchor": 0,
+              "clean_results_since_anchor": 0,
+              "files_touched": 0,
+              "shell_only_streak": 0,
+              "edits_since_test": 0,
+              "same_call_repeats": 0,
+              "failures": 0,
+              "successful_turns": 0,
+              "phase_dwell": 0,
+              "tests_passed_recently": false,
+              "tests_passed_since_anchor": false,
+              "compacted": false,
+              "stalled": false,
+              "false_success_in_task": false,
+              "lateral_switch_in_task": false,
+              "last_turn_truncated": false,
+              "phase": "start"
+            },
+            "selection_probabilities": [
+              {
+                "model": "google/gemini-4-hydrogen-20261112",
+                "effort": "high",
+                "probability": 0.23756182211596896
+              },
+              {
+                "model": "google/gemini-4-neon-20261118",
+                "effort": "medium",
+                "probability": 0.24151119409638974
+              },
+              {
+                "model": "openai/gpt-6.2-sol-20261117",
+                "effort": "high",
+                "probability": 0.12155659175003458
+              },
+              {
+                "model": "openai/gpt-6.2-sol-20261117",
+                "effort": "xhigh",
+                "probability": 0.010113465992315192
+              },
+              {
+                "model": "google/gemini-4-neon-20261118",
+                "effort": "high",
+                "probability": 0.13462822329719001
+              },
+              {
+                "model": "meta/muse-wonder-20261012",
+                "effort": "high",
+                "probability": 0.2546287027481015
+              }
+            ],
+            "reconsidered": true,
+            "cost_estimate": "Downshifts and throughput candidates use mean eligible-endpoint cost. Provider choice, cache reuse and output length remain estimates, not next-turn guarantees",
+            "estimated_input_tokens": 6564,
+            "estimated_output_tokens": 2048,
+            "evaluations": [
+              {
+                "model": "deepseek/deepseek-v4.1-flash-20261017",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.008966535886792453,
+                "estimated_response_ms": 140864.45762711865
+              },
+              {
+                "model": "anthropic/claude-fable-5.2-20261109",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.14756,
+                "estimated_response_ms": 33614.57042253521
+              },
+              {
+                "model": "anthropic/claude-fable-5.2-20261109",
+                "effort": "medium",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.22948,
+                "estimated_response_ms": 62459.640845070426
+              },
+              {
+                "model": "anthropic/claude-fable-5.2-20261109",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.39332,
+                "estimated_response_ms": 120149.78169014085
+              },
+              {
+                "model": "openai/gpt-6.2-sol-20261117",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.03547511111111111
+              },
+              {
+                "model": "openai/gpt-6.2-sol-20261117",
+                "effort": "medium",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.05709288888888889
+              },
+              {
+                "model": "openai/gpt-6.2-sol-20261117",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.10032844444444444
+              },
+              {
+                "model": "openai/gpt-6.2-sol-20261117",
+                "effort": "xhigh",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.143564
+              },
+              {
+                "model": "openai/gpt-6-luna-20260922",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.005016422222222222,
+                "estimated_response_ms": 169803.17346938775
+              },
+              {
+                "model": "x-ai/grok-4.20-20260309",
+                "effort": null,
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.013325,
+                "estimated_response_ms": 21018.227722772277
+              },
+              {
+                "model": "meta/muse-spark-1.2-20260805",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.016909,
+                "estimated_response_ms": 14686.475308641975
+              },
+              {
+                "model": "meta/muse-spark-1.2-20260805",
+                "effort": "medium",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.025613,
+                "estimated_response_ms": 27328.45061728395
+              },
+              {
+                "model": "meta/muse-spark-1.2-20260805",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.043021,
+                "estimated_response_ms": 52612.4012345679
+              },
+              {
+                "model": "anthropic/claude-opus-5.5-20260921",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.077469,
+                "estimated_response_ms": 30384.675675675677
+              },
+              {
+                "model": "anthropic/claude-opus-5.5-20260921",
+                "effort": "medium",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.120477,
+                "estimated_response_ms": 58060.35135135135
+              },
+              {
+                "model": "moonshotai/kimi-k3.1-pro-20261023",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.03648628518918919
+              },
+              {
+                "model": "moonshotai/kimi-k3.1-pro-20261023",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.10397563437837838
+              },
+              {
+                "model": "z-ai/glm-5.3-flash-20260826",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "model_exclusion",
+                "estimated_cost": 0.00472419253,
+                "estimated_response_ms": 323515.90196078434
+              },
+              {
+                "model": "z-ai/glm-5.4-20261202",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.018174806666666668,
+                "estimated_response_ms": 59307.28571428571
+              },
+              {
+                "model": "z-ai/glm-5.4-20261202",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.04522888666666667,
+                "estimated_response_ms": 234850.14285714284
+              },
+              {
+                "model": "google/gemini-4-neon-20261118",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.1497006,
+                "estimated_response_ms": 145036.3793103448
+              },
+              {
+                "model": "google/gemini-4-neon-20261118",
+                "effort": "medium",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.0851886,
+                "estimated_response_ms": 74415.6896551724
+              },
+              {
+                "model": "google/gemini-4-neon-20261118",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.0529326,
+                "estimated_response_ms": 39105.3448275862
+              },
+              {
+                "model": "anthropic/claude-sonnet-5.5-20260928",
+                "effort": "medium",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.0602385
+              },
+              {
+                "model": "anthropic/claude-sonnet-5.5-20260928",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.1032465
+              },
+              {
+                "model": "google/gemini-4-hydrogen-20261112",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.0748503
+              },
+              {
+                "model": "google/gemini-4-hydrogen-20261112",
+                "effort": "medium",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.0425943
+              },
+              {
+                "model": "google/gemini-4-hydrogen-20261112",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.0264663
+              },
+              {
+                "model": "anthropic/claude-haiku-5.5-20261007",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.005162325
+              },
+              {
+                "model": "moonshotai/kimi-k3-20260715",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.050412,
+                "estimated_response_ms": 43459.30412371134
+              },
+              {
+                "model": "moonshotai/kimi-k3-20260715",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.142572,
+                "estimated_response_ms": 170139.71649484537
+              },
+              {
+                "model": "thinkingmachines/inkling-2-small-20261107",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.009094274
+              },
+              {
+                "model": "meta/muse-wonder-20261012",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.067216,
+                "estimated_response_ms": 28921.36842105263
+              },
+              {
+                "model": "meta/muse-wonder-20261012",
+                "effort": "medium",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.108176,
+                "estimated_response_ms": 55868.73684210526
+              },
+              {
+                "model": "meta/muse-wonder-20261012",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.190096,
+                "estimated_response_ms": 109763.47368421052
+              }
+            ],
+            "candidates": [
+              {
+                "model": "google/gemini-4-neon-20261118",
+                "effort": "medium",
+                "tier": "deep",
+                "estimated_cost": 0.0851886
+              },
+              {
+                "model": "google/gemini-4-hydrogen-20261112",
+                "effort": "high",
+                "tier": "deep",
+                "estimated_cost": 0.0748503
+              },
+              {
+                "model": "openai/gpt-6.2-sol-20261117",
+                "effort": "high",
+                "tier": "deep",
+                "estimated_cost": 0.10032844444444444
+              },
+              {
+                "model": "meta/muse-wonder-20261012",
+                "effort": "high",
+                "tier": "deep",
+                "estimated_cost": 0.190096
+              }
+            ],
+            "input_modalities": [
+              "text"
+            ],
+            "classification_input_modalities": [
+              "text"
+            ],
+            "resolved_models": [
+              "google/gemini-4-neon-20261118",
+              "google/gemini-4-hydrogen-20261112",
+              "openai/gpt-6.2-sol-20261117"
+            ],
+            "provider_allowlist_fallback_models": [],
+            "session": {
+              "scope": "session",
+              "model_source": "new",
+              "reason": "initial"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "raw_response_sha256": "be14e5cb3585a800c48c49e6387bc7990f4e38a3f3ab2bc3bfb6fb16e537c30d",
+  "response_body_lost": false,
+  "generation_record": {
+    "data": {
+      "created_at": "2026-12-11T06:12:21.446Z",
+      "model": "google/gemini-4-neon-20261118",
+      "app_id": null,
+      "external_user": null,
+      "streamed": true,
+      "cancelled": false,
+      "latency": 3549,
+      "moderation_latency": null,
+      "generation_time": 112219,
+      "tokens_prompt": 6564,
+      "tokens_completion": 3185,
+      "native_tokens_prompt": 6611,
+      "native_tokens_completion": 13399,
+      "native_tokens_completion_images": 0,
+      "native_tokens_reasoning": 13254,
+      "native_tokens_cached": 0,
+      "num_media_prompt": null,
+      "num_input_audio_prompt": null,
+      "num_media_completion": 0,
+      "num_search_results": null,
+      "num_fetches": null,
+      "web_search_engine": null,
+      "origin": "",
+      "is_byok": false,
+      "finish_reason": "stop",
+      "native_finish_reason": "STOP",
+      "service_tier": "provisioned",
+      "usage": 0.220818,
+      "router": "openrouter/auto-code",
+      "user_agent": "Python-urllib/3.9",
+      "http_referer": null,
+      "request_id": "req-1796969541-jhizMSgH2yIF8vSvGpno",
+      "session_id": "orp2-xarray6992-quote-01-medium-528347f27d36",
+      "preset_id": null,
+      "api_type": "completions",
+      "id": "gen-1796969541-z1bTLWgPlsOhyeRCkj9T",
+      "upstream_id": "RpQba_SEHq_t0MMPoruuoQ0",
+      "provider_responses": [
+        {
+          "endpoint_id": "cbc1d01f-e431-41ec-9abb-36c1a5b10cb4",
+          "id": "RpQba_SEHq_t0MMPoruuoQ0",
+          "is_byok": false,
+          "latency": 3549,
+          "model_permaslug": "google/gemini-4-neon-20261118",
+          "provider_name": "Google",
+          "status": 200
+        }
+      ],
+      "total_cost": 0.220818,
+      "cache_discount": null,
+      "upstream_inference_cost": 0,
+      "provider_name": "Google",
+      "response_cache_source_id": null,
+      "data_region": "global",
+      "workspace_id": "6737c622-6769-53e1-8e26-a78b4fca176e",
+      "billed_duration_ms": null
+    }
+  },
+  "gateway_routing": null,
+  "gateway_log": null,
+  "exchange": null,
+  "charge": null,
+  "timing": null,
+  "settlement": null,
+  "extraction": {
+    "label": "auto-code-medium",
+    "status": "applicable",
+    "paths": [
+      "xarray/core/dataset.py"
+    ]
+  },
+  "grade": {
+    "tests_required": 957,
+    "tests_passed": 945,
+    "test_exit": 1,
+    "candidate_apply": "ok",
+    "failing": [
+      "xarray/tests/test_dataarray.py::TestDataArray::test_reset_index",
+      "xarray/tests/test_dataset.py::TestDataset::test_reset_index",
+      "xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[arg4-False-dropped4-converted4-renamed4]",
+      "xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[arg5-True-dropped5-converted5-renamed5]",
+      "xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[arg6-False-dropped6-converted6-renamed6]",
+      "xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[arg7-True-dropped7-converted7-renamed7]",
+      "xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[foo-False-dropped0-converted0-renamed0]",
+      "xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[foo-True-dropped1-converted1-renamed1]",
+      "xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[x-False-dropped2-converted2-renamed2]",
+      "xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[x-True-dropped3-converted3-renamed3]",
+      "xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_dims",
+      "xarray/tests/test_groupby.py::test_groupby_drops_nans"
+    ],
+    "solved": false
+  }
+}

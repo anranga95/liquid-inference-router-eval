@@ -1,0 +1,12 @@
+NONE ISSUE_EXAMPLE=error ValueError: __len__() should return >= 0
+architect-balanced.diff ISSUE_EXAMPLE=ok coords=['a', 'b'] dims={'z': 3}
+architect-cheapest.diff ISSUE_EXAMPLE=ok coords=['a', 'b'] dims={'z': 3}
+auto-code-high.diff ISSUE_EXAMPLE=ok coords=['a', 'b'] dims={'z': 3}
+auto-code-low.diff ISSUE_EXAMPLE=ok coords=['a', 'b'] dims={'z': 3}
+auto-code-medium.diff ISSUE_EXAMPLE=ok coords=['a', 'b'] dims={'z': 3}
+jev-router-high.diff ISSUE_EXAMPLE=ok coords=['a', 'b'] dims={'z': 3}
+jev-router-low.diff ISSUE_EXAMPLE=ok coords=['a', 'b'] dims={'z': 3}
+jev-router-medium.diff ISSUE_EXAMPLE=ok coords=['a', 'b'] dims={'z': 3}
+pareto-code-high.diff ISSUE_EXAMPLE=ok coords=['a', 'b'] dims={'z': 3}
+pareto-code-low.diff ISSUE_EXAMPLE=ok coords=['a', 'b'] dims={'z': 3}
+pareto-code-medium.diff ISSUE_EXAMPLE=ok coords=['a', 'b'] dims={'z': 3}

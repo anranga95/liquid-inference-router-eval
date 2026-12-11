@@ -1,0 +1,292 @@
+{
+  "experiment_id": "xarray6992-quote-01",
+  "data_kind": "advertised_quotes_not_execution",
+  "captures": [
+    {
+      "phase": "pre",
+      "exit_code": 0,
+      "outcome": "complete",
+      "run_id": "20261211T060611Z-6a5cd4",
+      "manifest": "/Users/anr/cxy-collector-data/experiments/xarray6992-quote-01/20261211T060611Z-6a5cd4/manifest.json",
+      "manifest_sha256": "73062ddb3aee925da9f7b3d17123d0d07cc2ffeddb919f7613a0db4e5ba75d16",
+      "capture_complete": true,
+      "requested_utc": "2026-12-11T06:06:11.222000+00:00",
+      "completed_utc": "2026-12-11T06:06:16.173000+00:00",
+      "models": [
+        "anthropic/claude-opus-5.5",
+        "anthropic/claude-sonnet-5.5",
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-6-luna",
+        "x-ai/grok-4.7",
+        "openai/gpt-6.1-terra",
+        "google/gemini-4-carbon"
+      ],
+      "collector_code_sha256": null,
+      "feeds": [
+        {
+          "feed": "liquid",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:06:11.762000+00:00",
+          "rows": 910,
+          "file": "experiments/xarray6992-quote-01/20261211T060611Z-6a5cd4/books/2026-12-11/060611762000-liquid.json.gz",
+          "sha256": "239e558c050eae402d5b5eaab60e6da43a1b0cb1cbf8ab71ce08b7d3d2a91928",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:06:11.969000+00:00",
+          "rows": 474,
+          "file": "experiments/xarray6992-quote-01/20261211T060611Z-6a5cd4/books/2026-12-11/060611969000-openrouter.json.gz",
+          "sha256": "d5d7d8eeffb612e53c0084562514d0f4756d64bd1907514eb15bd6abde1cf4f7",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "vercel",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:06:12.201000+00:00",
+          "rows": 537,
+          "file": "experiments/xarray6992-quote-01/20261211T060611Z-6a5cd4/books/2026-12-11/060612201000-vercel.json.gz",
+          "sha256": "14fd04f663d9b1284b26196dfd11c989740a1679b2d542766296b066687a3768",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-anthropic_claude-opus-5.5",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:06:12.551000+00:00",
+          "rows": 6,
+          "file": "experiments/xarray6992-quote-01/20261211T060611Z-6a5cd4/books/2026-12-11/060612551000-openrouter-anthropic_claude-opus-5.5.json.gz",
+          "sha256": "7639e90e25d0597eda03bf8ec850e85dc3833ecc2f1f307c6552ab331bbb974f",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-anthropic_claude-sonnet-5.5",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:06:13.056000+00:00",
+          "rows": 5,
+          "file": "experiments/xarray6992-quote-01/20261211T060611Z-6a5cd4/books/2026-12-11/060613056000-openrouter-anthropic_claude-sonnet-5.5.json.gz",
+          "sha256": "b090a884857cc2e2560dd73f89352a5f13e2d05ad9cebef1bf6b91b00759e151",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-anthropic_claude-haiku-5.5",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:06:13.574000+00:00",
+          "rows": 5,
+          "file": "experiments/xarray6992-quote-01/20261211T060611Z-6a5cd4/books/2026-12-11/060613574000-openrouter-anthropic_claude-haiku-5.5.json.gz",
+          "sha256": "a9ec0d9530e6a804644f6d08d8cfed0e12adc31c7e6d7c496d75d0a051c1f9a0",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-openai_gpt-6-luna",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:06:14.166000+00:00",
+          "rows": 6,
+          "file": "experiments/xarray6992-quote-01/20261211T060611Z-6a5cd4/books/2026-12-11/060614166000-openrouter-openai_gpt-6-luna.json.gz",
+          "sha256": "48755a9029e86a489d3b111060b7ecaae6f38936e0c52c6f6f3df639a9e1e551",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-x-ai_grok-4.7",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:06:14.767000+00:00",
+          "rows": 5,
+          "file": "experiments/xarray6992-quote-01/20261211T060611Z-6a5cd4/books/2026-12-11/060614767000-openrouter-x-ai_grok-4.7.json.gz",
+          "sha256": "375f39cb01a4922ab99e9745d346965e604c11c755b95ce8fc84a85c710c8b1a",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-openai_gpt-6.1-terra",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:06:15.396000+00:00",
+          "rows": 5,
+          "file": "experiments/xarray6992-quote-01/20261211T060611Z-6a5cd4/books/2026-12-11/060615396000-openrouter-openai_gpt-6.1-terra.json.gz",
+          "sha256": "e9141bf899482a43abf4cc40ed040307b7b20b8705983f0635a2009aecd60112",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-google_gemini-4-carbon",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:06:16.034000+00:00",
+          "rows": 5,
+          "file": "experiments/xarray6992-quote-01/20261211T060611Z-6a5cd4/books/2026-12-11/060616034000-openrouter-google_gemini-4-carbon.json.gz",
+          "sha256": "f0e712c5dddab4b41c888dd4fd72f45c90d41eb7c3f4972655e8980d0b739fac",
+          "error_kind": null,
+          "http_status": 200
+        }
+      ],
+      "role": "router_candidates",
+      "clock_offset": {
+        "host": "cloudflare-worker",
+        "offset_s": 0.0,
+        "header_offset_raw_s": -0.023,
+        "resolution_s": 1,
+        "round_trip_s": 0.121,
+        "measured_utc": "2026-12-11T06:06:11.082+00:00"
+      }
+    },
+    {
+      "phase": "pre",
+      "exit_code": 0,
+      "outcome": "complete",
+      "run_id": "20261211T061121Z-7a7b15",
+      "manifest": "/Users/anr/cxy-collector-data/experiments/xarray6992-quote-01/20261211T061121Z-7a7b15/manifest.json",
+      "manifest_sha256": "061d1197a51cfeb6a258786823bb4b20834b805d221c0484b2ad06ea48ae7c39",
+      "capture_complete": true,
+      "requested_utc": "2026-12-11T06:11:21.301000+00:00",
+      "completed_utc": "2026-12-11T06:11:26.756000+00:00",
+      "models": [
+        "google/gemini-4-neon",
+        "openai/gpt-6.2-sol",
+        "google/gemini-4-hydrogen",
+        "anthropic/claude-fable-5.2",
+        "moonshotai/kimi-k3.1-pro",
+        "deepseek/deepseek-v4.1-flash-1017",
+        "meta/muse-wonder",
+        "z-ai/glm-5.3-flash"
+      ],
+      "collector_code_sha256": null,
+      "feeds": [
+        {
+          "feed": "liquid",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:11:21.670000+00:00",
+          "rows": 909,
+          "file": "experiments/xarray6992-quote-01/20261211T061121Z-7a7b15/books/2026-12-11/061121670000-liquid.json.gz",
+          "sha256": "72ab41a6534147ee6a7f836243e52111c1b08c7877f445ee768eb634026822ed",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:11:21.851000+00:00",
+          "rows": 474,
+          "file": "experiments/xarray6992-quote-01/20261211T061121Z-7a7b15/books/2026-12-11/061121851000-openrouter.json.gz",
+          "sha256": "55f81712bb71eadd3a434f749e63c6418bb4eab705297a6c2d38940bb821ae59",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "vercel",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:11:22.109000+00:00",
+          "rows": 537,
+          "file": "experiments/xarray6992-quote-01/20261211T061121Z-7a7b15/books/2026-12-11/061122109000-vercel.json.gz",
+          "sha256": "8eb91d89fd15d68182ccec20d6d5ece10b5ce34c562c0ce6d7609f4ea1dfb741",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-google_gemini-4-neon",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:11:22.500000+00:00",
+          "rows": 5,
+          "file": "experiments/xarray6992-quote-01/20261211T061121Z-7a7b15/books/2026-12-11/061122500000-openrouter-google_gemini-4-neon.json.gz",
+          "sha256": "34293d4e50340ee34768b5aa6fb6aa3b923a63befc26cf0eada7775bc308390f",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-openai_gpt-6.2-sol",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:11:23.018000+00:00",
+          "rows": 6,
+          "file": "experiments/xarray6992-quote-01/20261211T061121Z-7a7b15/books/2026-12-11/061123018000-openrouter-openai_gpt-6.2-sol.json.gz",
+          "sha256": "8cb18317c2537463a7dd1d66d381fa86b778827cb162e1e6721041a653302fd3",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-google_gemini-4-hydrogen",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:11:23.542000+00:00",
+          "rows": 5,
+          "file": "experiments/xarray6992-quote-01/20261211T061121Z-7a7b15/books/2026-12-11/061123542000-openrouter-google_gemini-4-hydrogen.json.gz",
+          "sha256": "89cf689b5214a05058fead9799fcea386274548a9941c943a43014fb6fd63bc1",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-anthropic_claude-fable-5.2",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:11:24.275000+00:00",
+          "rows": 4,
+          "file": "experiments/xarray6992-quote-01/20261211T061121Z-7a7b15/books/2026-12-11/061124275000-openrouter-anthropic_claude-fable-5.2.json.gz",
+          "sha256": "8f7a74ab5fcf4f233d4b3c27aba21fa7993a6049bb5bde33b8d39ee3be7c7b5c",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-moonshotai_kimi-k3.1-pro",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:11:24.850000+00:00",
+          "rows": 38,
+          "file": "experiments/xarray6992-quote-01/20261211T061121Z-7a7b15/books/2026-12-11/061124850000-openrouter-moonshotai_kimi-k3.1-pro.json.gz",
+          "sha256": "f6e0324e92e1296ddb6f625d3d0dffada50d1a88700b454a98ae19e25711636f",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-deepseek_deepseek-v4.1-flash-1017",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:11:25.527000+00:00",
+          "rows": 60,
+          "file": "experiments/xarray6992-quote-01/20261211T061121Z-7a7b15/books/2026-12-11/061125527000-openrouter-deepseek_deepseek-v4.1-flash-1017.json.gz",
+          "sha256": "94be38fc115ac8bceeb3b875b170ac064dc73869371c4bccd6effa2ebd3d2912",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-meta_muse-wonder",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:11:26.073000+00:00",
+          "rows": 2,
+          "file": "experiments/xarray6992-quote-01/20261211T061121Z-7a7b15/books/2026-12-11/061126073000-openrouter-meta_muse-wonder.json.gz",
+          "sha256": "2a55207eb2a094cdfd16a4b595a0732241b114213462d60e7d2508b85fd70a4d",
+          "error_kind": null,
+          "http_status": 200
+        },
+        {
+          "feed": "openrouter-z-ai_glm-5.3-flash",
+          "outcome": "saved",
+          "received_utc": "2026-12-11T06:11:26.605000+00:00",
+          "rows": 43,
+          "file": "experiments/xarray6992-quote-01/20261211T061121Z-7a7b15/books/2026-12-11/061126605000-openrouter-z-ai_glm-5.3-flash.json.gz",
+          "sha256": "6954eb1b5d9ffecae574d6fdd874bcf7f92b5d5e1b980f549cdf60779cb56156",
+          "error_kind": null,
+          "http_status": 200
+        }
+      ],
+      "role": "block_dispatch",
+      "clock_offset": {
+        "host": "cloudflare-worker",
+        "offset_s": 0.0,
+        "header_offset_raw_s": -0.059,
+        "resolution_s": 1,
+        "round_trip_s": 0.179,
+        "measured_utc": "2026-12-11T06:11:21.148+00:00"
+      }
+    }
+  ],
+  "collector_host": "worker",
+  "clock_offset": {
+    "host": "cloudflare-worker",
+    "offset_s": 0.0,
+    "header_offset_raw_s": -0.059,
+    "resolution_s": 1,
+    "round_trip_s": 0.179,
+    "measured_utc": "2026-12-11T06:11:21.148+00:00"
+  },
+  "max_quote_age_s": 300,
+  "dispatch_rule": "Each arm records its own dispatch_utc (client clock immediately before the request) and its quote age against this capture. Age above max_quote_age_s, or no capture, labels that arm's quote evidence stale or missing; the arm is still dispatched."
+}
