@@ -1,0 +1,123 @@
+{
+  "label": "architect-balanced",
+  "batch": "astropy14369-quote-01",
+  "replicate": 1,
+  "router": "architect",
+  "venue": "Architect",
+  "request_id": "762c401ce32cf2f744f59f97fb9bfd79",
+  "http_status": 503,
+  "dispatch_utc": "2026-12-11T04:13:00.078+00:00",
+  "t_end_utc": "2026-12-11T04:13:03Z",
+  "client_wall_s": 3.291,
+  "session_id": "762c401ce32cf2f744f59f97fb9bfd79",
+  "generation_id": null,
+  "request_settings": {
+    "model": "architect.auto:balanced",
+    "exchange": {
+      "cap_usd": 0.42,
+      "response_cache": false
+    }
+  },
+  "request_body_sans_prompt": {
+    "model": "architect.auto:balanced",
+    "messages": "[frozen prompt, sha256 in block]",
+    "exchange": {
+      "cap_usd": 0.42,
+      "response_cache": false
+    }
+  },
+  "request_headers_extra": {
+    "x-architect-explain": "true",
+    "x-session-id": "762c401ce32cf2f744f59f97fb9bfd79"
+  },
+  "controls_sent": "model=architect.auto:<policy>, messages, exchange.cap_usd, exchange.response_cache=false only",
+  "block": {
+    "arm_order": [
+      "balanced",
+      "cheapest",
+      "premium",
+      "economy"
+    ],
+    "arm_order_seed": 532961302,
+    "arm_order_rule": "shuffle",
+    "approved_usd": 3.5,
+    "probe_usd": 0.0,
+    "created_utc": "2026-12-11T04:13:00.062+00:00",
+    "credits_before": {
+      "architect": {
+        "configured": true
+      },
+      "note": "No balance or ledger is read. The buyer cap in each body is the only spending guard the exchange applies."
+    },
+    "key_usage_delta_usd": null,
+    "exposure": {
+      "usd": 3.08,
+      "unknown_bills": 3,
+      "basis": "known arm bills plus the full buyer cap of each unbilled arm"
+    },
+    "stopped": null
+  },
+  "quote_at_dispatch": {
+    "experiment_id": "astropy14369-quote-01",
+    "quote_capture_run_id": "20261211T041200Z-c52394",
+    "quote_capture_role": "block_dispatch",
+    "quote_manifest": "/Users/anr/cxy-collector-data/experiments/astropy14369-quote-01/20261211T041200Z-c52394/manifest.json",
+    "quote_manifest_sha256": "494b501a334b6473cea9a09828efcbc388888cf18c98485f4dfeb303008274eb",
+    "quote_age_at_dispatch_s": 53.6,
+    "clock_offset_s": 0.0,
+    "quote_evidence_at_dispatch": "fresh",
+    "other_pre_captures": [
+      {
+        "run_id": "20261211T040650Z-e538e9",
+        "role": "router_candidates",
+        "manifest_sha256": "bcce2d25b03e2a7896566747fa1ca45dd4f9b8f40bcac7222ad652ed8deaed9f",
+        "models": [
+          "anthropic/claude-opus-5.5",
+          "anthropic/claude-sonnet-5.5",
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna",
+          "x-ai/grok-4.7",
+          "openai/gpt-6.1-terra",
+          "google/gemini-4-carbon"
+        ],
+        "age_at_dispatch_s": 364.6
+      }
+    ]
+  },
+  "response_headers": {
+    "Date": "Fri, 11 Dec 2026 04:13:03 GMT",
+    "Content-Type": "application/json",
+    "Content-Length": "149",
+    "Connection": "close",
+    "access-control-allow-origin": "*",
+    "access-control-expose-headers": "*",
+    "retry-after": "3",
+    "Server": "cloudflare",
+    "vary": "origin, access-control-request-method, access-control-request-headers",
+    "cf-cache-status": "DYNAMIC",
+    "Server-Timing": "cfCacheStatus;desc=\"DYNAMIC\"",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=0aBjJWMbzbYeg8VdpmXLDxJE187b%2FDwxHl1ePuZ4QrpfJ7DRsRXHKYFzXCC7sATZSzwla8LyjBS5AIOuUnpL1pj6cWL0hECXG3tG3EQUvIVooRjPEML34X6Jk3Vk9EATuhOCjbtbfHxTnl%2FfDEvz\"}]}",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "CF-RAY": "a681a77c8b37b179-CMH",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "response_sans_reasoning": {
+    "error": {
+      "message": "the exchange is busy; try again after the time in `Retry-After`",
+      "type": "architect_error",
+      "code": "overloaded",
+      "retryable": true
+    }
+  },
+  "raw_response_sha256": "f76af3f3cb164119ed498a93a13bcb37638c95fda6eb8fa9d1fee86759142d8d",
+  "response_body_lost": false,
+  "generation_record": null,
+  "gateway_routing": null,
+  "gateway_log": null,
+  "exchange": null,
+  "charge": null,
+  "timing": null,
+  "settlement": null,
+  "extraction": null,
+  "grade": null
+}

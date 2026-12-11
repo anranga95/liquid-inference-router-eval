@@ -1,0 +1,311 @@
+{
+  "label": "pareto-code-low",
+  "batch": "astropy14369-quote-01",
+  "replicate": 1,
+  "router": "pareto-code",
+  "venue": "OpenRouter Pareto Code",
+  "request_id": "gen-1796962380-ob6bsQcnpmFbwx5790ff",
+  "http_status": 200,
+  "dispatch_utc": "2026-12-11T04:13:00.300+00:00",
+  "t_end_utc": "2026-12-11T04:13:31Z",
+  "client_wall_s": 31.136,
+  "session_id": "orp2-astropy14369-quote-01-pareto-code-low-785280753019",
+  "generation_id": "gen-1796962380-ob6bsQcnpmFbwx5790ff",
+  "request_settings": {
+    "model": "openrouter/pareto-code",
+    "exchange": null
+  },
+  "request_body_sans_prompt": {
+    "model": "openrouter/pareto-code",
+    "messages": "[frozen prompt, sha256 in block]",
+    "session_id": "orp2-astropy14369-quote-01-pareto-code-low-785280753019",
+    "plugins": [
+      {
+        "id": "pareto-router",
+        "min_coding_score": 0.2
+      }
+    ]
+  },
+  "request_headers_extra": {
+    "X-OpenRouter-Metadata": "enabled"
+  },
+  "controls_sent": "model=openrouter/pareto-code, model, messages, session_id, plugins[pareto-router].min_coding_score only",
+  "block": {
+    "arm_order": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "arm_order_seed": null,
+    "arm_order_rule": "fixed",
+    "approved_usd": 3.75,
+    "probe_usd": 0.0,
+    "created_utc": "2026-12-11T04:13:00.063+00:00",
+    "credits_before": {
+      "total_credits": 25,
+      "total_usage": 11.25606226
+    },
+    "key_usage_delta_usd": 0.055171550000000735,
+    "exposure": {
+      "usd": 0.19531305000000002,
+      "unknown_bills": 0,
+      "basis": "sum of arm bills"
+    },
+    "stopped": null
+  },
+  "quote_at_dispatch": {
+    "experiment_id": "astropy14369-quote-01",
+    "quote_capture_run_id": "20261211T041200Z-c52394",
+    "quote_capture_role": "block_dispatch",
+    "quote_manifest": "/Users/anr/cxy-collector-data/experiments/astropy14369-quote-01/20261211T041200Z-c52394/manifest.json",
+    "quote_manifest_sha256": "494b501a334b6473cea9a09828efcbc388888cf18c98485f4dfeb303008274eb",
+    "quote_age_at_dispatch_s": 53.8,
+    "clock_offset_s": 0.0,
+    "quote_evidence_at_dispatch": "fresh",
+    "other_pre_captures": [
+      {
+        "run_id": "20261211T040650Z-e538e9",
+        "role": "router_candidates",
+        "manifest_sha256": "bcce2d25b03e2a7896566747fa1ca45dd4f9b8f40bcac7222ad652ed8deaed9f",
+        "models": [
+          "anthropic/claude-opus-5.5",
+          "anthropic/claude-sonnet-5.5",
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna",
+          "x-ai/grok-4.7",
+          "openai/gpt-6.1-terra",
+          "google/gemini-4-carbon"
+        ],
+        "age_at_dispatch_s": 364.8
+      }
+    ]
+  },
+  "response_headers": {
+    "Date": "Fri, 11 Dec 2026 04:13:03 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "Server-Timing": "cfEdge;dur=11,cfOrigin;dur=0,cfWorker;dur=3005",
+    "Access-Control-Allow-Origin": "*",
+    "X-Generation-Id": "gen-1796962380-ob6bsQcnpmFbwx5790ff",
+    "access-control-expose-headers": "WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray",
+    "x-openrouter-release": "api;61ca92d0-d5d8-40a6-afed-18ffdaa84452",
+    "Permissions-Policy": "payment=(self \"https://checkout.stripe.com\" \"https://connect-js.stripe.com\" \"https://js.stripe.com\" \"https://*.js.stripe.com\" \"https://hooks.stripe.com\")",
+    "Referrer-Policy": "no-referrer, strict-origin-when-cross-origin",
+    "X-Content-Type-Options": "nosniff",
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+    "Server": "cloudflare",
+    "CF-RAY": "a681a77d9eb3b031-ORD",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "response_sans_reasoning": {
+    "id": "gen-1796962380-ob6bsQcnpmFbwx5790ff",
+    "object": "chat.completion",
+    "created": 1796962380,
+    "model": "anthropic/claude-haiku-5.5",
+    "provider": "Claude Platform on AWS",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "end_turn",
+        "message": {
+          "role": "assistant",
+          "content": "The bug is in how `CDS._make_parser` combines a division chain. The grammar is right-recursive, so `a/b/c` is reduced as `a / (b/c)`, which gives `a*c/b`. CDS semantics say everything after the first `/` belongs in the denominator, so `a/b/c` should be `a/(b*c)`.\n\nThe fix changes only the action code, not the grammar docstrings. Each `combined_units` value becomes a `(numerator, denominator)` pair, so a nested division can be flattened correctly. The ply signature is computed from the docstrings, so the cached `cds_parsetab.py` stays valid and does not need regenerating. I have not run the test suite.\n\n```diff\n--- a/astropy/units/format/cds.py\n+++ b/astropy/units/format/cds.py\n@@ -128,6 +128,12 @@ class CDS(Base):\n         tokens = cls._tokens\n \n+        def collapse(x):\n+            # combined_units yields a (numerator, denominator) pair; collapse\n+            # it to a single unit. Other values are returned unchanged.\n+            if isinstance(x, tuple):\n+                return x[0] / x[1]\n+            return x\n+\n         def p_main(p):\n             \"\"\"\n             main : factor combined_units\n@@ -141,11 +147,11 @@ class CDS(Base):\n             from astropy.units import dex\n             from astropy.units.core import Unit\n \n             if len(p) == 3:\n-                p[0] = Unit(p[1] * p[2])\n+                p[0] = Unit(p[1] * collapse(p[2]))\n             elif len(p) == 4:\n-                p[0] = dex(p[2])\n+                p[0] = dex(collapse(p[2]))\n             else:\n-                p[0] = Unit(p[1])\n+                p[0] = Unit(collapse(p[1]))\n \n         def p_combined_units(p):\n             \"\"\"\n@@ -163,11 +169,14 @@ class CDS(Base):\n             product_of_units : unit_expression PRODUCT combined_units\n                              | unit_expression\n             \"\"\"\n-            if len(p) == 4:\n-                p[0] = p[1] * p[3]\n+            # Each result is a (numerator, denominator) pair.\n+            if len(p) == 4:\n+                p[0] = (p[1] * p[3][0], p[3][1])\n             else:\n-                p[0] = p[1]\n+                p[0] = (p[1], core.dimensionless_unscaled)\n \n         def p_division_of_units(p):\n             \"\"\"\n             division_of_units : DIVISION unit_expression\n                               | unit_expression DIVISION combined_units\n             \"\"\"\n+            # In CDS, everything following a '/' is in the denominator,\n+            # so a/b/c means a/(b*c).\n             if len(p) == 3:\n-                p[0] = p[2] ** -1\n+                p[0] = (core.dimensionless_unscaled, p[2])\n             else:\n-                p[0] = p[1] / p[3]\n+                p[0] = (p[1], p[3][0] * p[3][1])\n \n         def p_unit_expression(p):\n             \"\"\"\n             unit_expression : unit_with_power\n                             | OPEN_PAREN combined_units CLOSE_PAREN\n             \"\"\"\n             if len(p) == 2:\n                 p[0] = p[1]\n             else:\n-                p[0] = p[2]\n+                p[0] = collapse(p[2])\n \n         def p_factor(p):\n```",
+          "refusal": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7953,
+      "completion_tokens": 6783,
+      "total_tokens": 14736,
+      "cost": 0.0041868,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0041868,
+        "upstream_inference_prompt_cost": 0.0007953,
+        "upstream_inference_completions_cost": 0.0033915
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 5628,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "openrouter_metadata": {
+      "requested": "openrouter/pareto-code",
+      "strategy": "pareto",
+      "region": "ORD",
+      "summary": "strategy=pareto, available=10, selected=Claude Platform on AWS",
+      "attempt": 1,
+      "is_byok": false,
+      "endpoints": {
+        "total": 28,
+        "available": [
+          {
+            "provider": "Claude Platform on AWS",
+            "model": "anthropic/claude-haiku-5.5-20261007",
+            "selected": true
+          },
+          {
+            "provider": "Amazon Bedrock",
+            "model": "anthropic/claude-haiku-5.5-20261007",
+            "selected": false
+          },
+          {
+            "provider": "Azure",
+            "model": "anthropic/claude-haiku-5.5-20261007",
+            "selected": false
+          },
+          {
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5-20261007",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "anthropic/claude-haiku-5.5-20261007",
+            "selected": false
+          },
+          {
+            "provider": "OpenAI",
+            "model": "openai/gpt-6.1-terra-20261026",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "openai/gpt-6.1-terra-20261026",
+            "selected": false
+          },
+          {
+            "provider": "Azure",
+            "model": "openai/gpt-6.1-terra-20261026",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "google/gemini-4-neon-20261118",
+            "selected": false
+          },
+          {
+            "provider": "Google AI Studio",
+            "model": "google/gemini-4-neon-20261118",
+            "selected": false
+          }
+        ]
+      },
+      "generation_time": 30823,
+      "pipeline": [
+        {
+          "type": "plugin",
+          "name": "pareto-router",
+          "summary": "Routed to anthropic/claude-haiku-5.5-20261007",
+          "data": {
+            "resolved_to": "anthropic/claude-haiku-5.5-20261007",
+            "tier_requested": "low",
+            "tier_actual": "low",
+            "fallback_models": [
+              "openai/gpt-6.1-terra-20261026",
+              "google/gemini-4-neon-20261118"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "raw_response_sha256": "c8d887dae3051e977f046d29226f6f8fb53628a8fd2ea4e1132f8af8dd5db16d",
+  "response_body_lost": false,
+  "generation_record": {
+    "data": {
+      "created_at": "2026-12-11T04:13:00.425Z",
+      "model": "anthropic/claude-haiku-5.5-20261007",
+      "app_id": null,
+      "external_user": null,
+      "streamed": true,
+      "cancelled": false,
+      "latency": 28416,
+      "moderation_latency": null,
+      "generation_time": 30823,
+      "tokens_prompt": 4932,
+      "tokens_completion": 777,
+      "native_tokens_prompt": 7953,
+      "native_tokens_completion": 6783,
+      "native_tokens_completion_images": null,
+      "native_tokens_reasoning": 5628,
+      "native_tokens_cached": 0,
+      "num_media_prompt": null,
+      "num_input_audio_prompt": null,
+      "num_media_completion": 0,
+      "num_search_results": null,
+      "num_fetches": null,
+      "web_search_engine": null,
+      "origin": "",
+      "is_byok": false,
+      "finish_reason": "stop",
+      "native_finish_reason": "end_turn",
+      "service_tier": "default",
+      "usage": 0.0041868,
+      "router": "openrouter/pareto-code",
+      "user_agent": "Python-urllib/3.9",
+      "http_referer": null,
+      "request_id": "req-1796962380-MX2I887OW2YFY1kNjlBb",
+      "session_id": "orp2-astropy14369-quote-01-pareto-code-low-785280753019",
+      "preset_id": null,
+      "api_type": "completions",
+      "id": "gen-1796962380-ob6bsQcnpmFbwx5790ff",
+      "upstream_id": "msg_011ChuHcBZqtffDrbCd3yom1",
+      "provider_responses": [
+        {
+          "endpoint_id": "b6cdf493-3a61-441f-a134-e7944fddb980",
+          "id": "msg_011ChuHcBZqtffDrbCd3yom1",
+          "is_byok": false,
+          "latency": 163,
+          "model_permaslug": "anthropic/claude-haiku-5.5-20261007",
+          "provider_name": "Claude Platform on AWS",
+          "status": 200
+        }
+      ],
+      "total_cost": 0.0041868,
+      "cache_discount": null,
+      "upstream_inference_cost": 0,
+      "provider_name": "Claude Platform on AWS",
+      "response_cache_source_id": null,
+      "data_region": "global",
+      "workspace_id": "6737c622-6769-53e1-8e26-a78b4fca176e",
+      "billed_duration_ms": null
+    }
+  },
+  "gateway_routing": null,
+  "gateway_log": null,
+  "exchange": null,
+  "charge": null,
+  "timing": null,
+  "settlement": null,
+  "extraction": {
+    "label": "pareto-code-low",
+    "status": "applicable",
+    "paths": [
+      "astropy/units/format/cds.py"
+    ]
+  },
+  "grade": {
+    "tests_required": 738,
+    "tests_passed": 737,
+    "test_exit": 1,
+    "candidate_apply": "ok",
+    "failing": [
+      "astropy/units/tests/test_format.py::test_cds_grammar_fail[km/s.Mpc-1]"
+    ],
+    "solved": false
+  }
+}

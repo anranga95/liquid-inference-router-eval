@@ -1,0 +1,35 @@
+RESET_HEAD=7269fa3e33e8d02485a647da91a5a2a60a06af61
+CANDIDATE_APPLY=ok
+TESTPATCH_APPLY=ok
+<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject
+Internet access disabled
+[31mF[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                                                [100%][0m
+=================================== FAILURES ===================================
+[31m[1m_____________________________ test_roundtrip[True] _____________________________[0m
+[1m[31mastropy/io/ascii/tests/test_qdp.py[0m:93: in test_roundtrip
+    table = _read_table_qdp(path, names=["MJD", "Rate"], table_id=0)
+[1m[31mastropy/io/ascii/qdp.py[0m:418: in _read_table_qdp
+    tables = _get_tables_from_qdp_file(
+[1m[31mastropy/io/ascii/qdp.py[0m:259: in _get_tables_from_qdp_file
+    contents, ncol = _get_type_from_list_of_lines(lines, delimiter=delimiter)
+[1m[31mastropy/io/ascii/qdp.py[0m:122: in _get_type_from_list_of_lines
+    types = [_line_type(line, delimiter=delimiter) for line in lines]
+[1m[31mastropy/io/ascii/qdp.py[0m:122: in <listcomp>
+    types = [_line_type(line, delimiter=delimiter) for line in lines]
+[1m[31mastropy/io/ascii/qdp.py[0m:78: in _line_type
+    raise ValueError(f"Unrecognized QDP line: {line}")
+[1m[31mE   ValueError: Unrecognized QDP line: 53000.123456 2.37847222222222e-05    -2.37847222222222e-05   no       0.212439[0m
+==================================== PASSES ====================================
+[36m[1m=========================== short test summary info ============================[0m
+[32mPASSED[0m astropy/io/ascii/tests/test_qdp.py::[1mtest_get_tables_from_qdp_file[0m
+[32mPASSED[0m astropy/io/ascii/tests/test_qdp.py::[1mtest_roundtrip[False][0m
+[32mPASSED[0m astropy/io/ascii/tests/test_qdp.py::[1mtest_read_example[0m
+[32mPASSED[0m astropy/io/ascii/tests/test_qdp.py::[1mtest_roundtrip_example[0m
+[32mPASSED[0m astropy/io/ascii/tests/test_qdp.py::[1mtest_roundtrip_example_comma[0m
+[32mPASSED[0m astropy/io/ascii/tests/test_qdp.py::[1mtest_read_write_simple[0m
+[32mPASSED[0m astropy/io/ascii/tests/test_qdp.py::[1mtest_read_write_simple_specify_name[0m
+[32mPASSED[0m astropy/io/ascii/tests/test_qdp.py::[1mtest_get_lines_from_qdp[0m
+[31mFAILED[0m astropy/io/ascii/tests/test_qdp.py::[1mtest_roundtrip[True][0m - ValueError: Unrecognized QDP line: 53000.123456 2.37847222222222e-05    -2....
+[31m[31m[1m1 failed[0m, [32m8 passed[0m[31m in 0.07s[0m[0m
+PYTEST_EXIT=1
+DOCKER_EXIT=0

@@ -1,0 +1,1224 @@
+{
+  "label": "jev-router-low",
+  "batch": "xarray4629-quote-01",
+  "replicate": 1,
+  "router": "jev-router",
+  "venue": "TypeSafe Jev Router",
+  "request_id": "gen-1796961083-2fZqtkVBONLBGvjBTWBQ",
+  "http_status": 200,
+  "dispatch_utc": "2026-12-11T03:51:23.811+00:00",
+  "t_end_utc": "2026-12-11T03:51:33Z",
+  "client_wall_s": 9.422,
+  "session_id": "orp2-xarray4629-quote-01-jev-router-low-57b682b10d9d",
+  "generation_id": "gen-1796961083-2fZqtkVBONLBGvjBTWBQ",
+  "request_settings": {
+    "model": "typesafe/jev-router",
+    "exchange": null
+  },
+  "request_body_sans_prompt": {
+    "model": "typesafe/jev-router",
+    "messages": "[frozen prompt, sha256 in block]",
+    "session_id": "orp2-xarray4629-quote-01-jev-router-low-57b682b10d9d",
+    "plugins": [
+      {
+        "id": "jev-router",
+        "cost_tier": "low"
+      }
+    ]
+  },
+  "request_headers_extra": {
+    "X-OpenRouter-Metadata": "enabled"
+  },
+  "controls_sent": "model=typesafe/jev-router, model, messages, session_id, plugins[jev-router].cost_tier only",
+  "block": {
+    "arm_order": [
+      "high",
+      "low",
+      "medium"
+    ],
+    "arm_order_seed": 520812373,
+    "arm_order_rule": "shuffle",
+    "approved_usd": 4.5,
+    "probe_usd": 0.0,
+    "created_utc": "2026-12-11T03:51:00.083+00:00",
+    "credits_before": {
+      "total_credits": 25,
+      "total_usage": 10.78976423
+    },
+    "key_usage_delta_usd": 0.0905775000000002,
+    "exposure": {
+      "usd": 0.0309637,
+      "unknown_bills": 0,
+      "basis": "sum of arm bills"
+    },
+    "stopped": null
+  },
+  "quote_at_dispatch": {
+    "experiment_id": "xarray4629-quote-01",
+    "quote_capture_run_id": "20261211T035000Z-c3f07f",
+    "quote_capture_role": "block_dispatch",
+    "quote_manifest": "/Users/anr/cxy-collector-data/experiments/xarray4629-quote-01/20261211T035000Z-c3f07f/manifest.json",
+    "quote_manifest_sha256": "5eb1076312e3527a5765ecb03be8be20671dafa5bff7aaed2098bc0c063a69b8",
+    "quote_age_at_dispatch_s": 77.7,
+    "clock_offset_s": 0.0,
+    "quote_evidence_at_dispatch": "fresh",
+    "other_pre_captures": [
+      {
+        "run_id": "20261211T034450Z-f60cab",
+        "role": "router_candidates",
+        "manifest_sha256": "3ec3e3a57306dd05a4a28072830c61011f79a1574fde06bada282e713c7bdf6d",
+        "models": [
+          "anthropic/claude-opus-5.5",
+          "anthropic/claude-sonnet-5.5",
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna",
+          "x-ai/grok-4.7",
+          "openai/gpt-6.1-terra",
+          "google/gemini-4-carbon"
+        ],
+        "age_at_dispatch_s": 387.9
+      }
+    ]
+  },
+  "response_headers": {
+    "Date": "Fri, 11 Dec 2026 03:51:27 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "Server-Timing": "cfEdge;dur=10,cfOrigin;dur=0,cfWorker;dur=3112",
+    "Access-Control-Allow-Origin": "*",
+    "X-Generation-Id": "gen-1796961083-2fZqtkVBONLBGvjBTWBQ",
+    "access-control-expose-headers": "WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray",
+    "x-openrouter-release": "api;61ca92d0-d5d8-40a6-afed-18ffdaa84452",
+    "Permissions-Policy": "payment=(self \"https://checkout.stripe.com\" \"https://connect-js.stripe.com\" \"https://js.stripe.com\" \"https://*.js.stripe.com\" \"https://hooks.stripe.com\")",
+    "Referrer-Policy": "no-referrer, strict-origin-when-cross-origin",
+    "X-Content-Type-Options": "nosniff",
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+    "Server": "cloudflare",
+    "CF-RAY": "a68187d6c9141477-ORD",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "response_sans_reasoning": {
+    "id": "gen-1796961083-2fZqtkVBONLBGvjBTWBQ",
+    "object": "chat.completion",
+    "created": 1796961084,
+    "model": "amazon/ergo-1.0",
+    "provider": "Relace",
+    "system_fingerprint": null,
+    "service_tier": null,
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "```diff\ndiff --git a/xarray/core/merge.py b/xarray/core/merge.py\n--- a/xarray/core/merge.py\n+++ b/xarray/core/merge.py\n@@ -501,7 +501,7 @@ def merge_attrs(variable_attrs, combine_attrs):\n     if combine_attrs == \"drop\":\n         return {}\n     elif combine_attrs == \"override\":\n-        return variable_attrs[0]\n+        return dict(variable_attrs[0])\n     elif combine_attrs == \"no_conflicts\":\n         result = dict(variable_attrs[0])\n         for attrs in variable_attrs[1:]:\n```",
+          "refusal": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5424,
+      "completion_tokens": 1417,
+      "total_tokens": 6841,
+      "cost": 0.0078817,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0078817,
+        "upstream_inference_prompt_cost": 0.0043392,
+        "upstream_inference_completions_cost": 0.0035425
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1254,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "openrouter_metadata": {
+      "requested": "typesafe/jev-router",
+      "strategy": "direct",
+      "region": "ORD",
+      "summary": "available=69, selected=Relace",
+      "attempt": 1,
+      "is_byok": false,
+      "endpoints": {
+        "total": 69,
+        "available": [
+          {
+            "provider": "Relace",
+            "model": "amazon/ergo-1.0-20261201",
+            "selected": true
+          },
+          {
+            "provider": "Doubleword",
+            "model": "amazon/ergo-1.0-20261201",
+            "selected": false
+          },
+          {
+            "provider": "Amazon Bedrock",
+            "model": "amazon/ergo-1.0-20261201",
+            "selected": false
+          },
+          {
+            "provider": "Reka",
+            "model": "amazon/ergo-1.0-20261201",
+            "selected": false
+          },
+          {
+            "provider": "Pareto Inference",
+            "model": "amazon/ergo-1.0-20261201",
+            "selected": false
+          },
+          {
+            "provider": "PrimaLabs",
+            "model": "amazon/ergo-1.0-20261201",
+            "selected": false
+          },
+          {
+            "provider": "Wafer",
+            "model": "amazon/ergo-1.0-20261201",
+            "selected": false
+          },
+          {
+            "provider": "Io Net",
+            "model": "amazon/ergo-1.0-20261201",
+            "selected": false
+          },
+          {
+            "provider": "InferenceNet",
+            "model": "amazon/ergo-1.0-20261201",
+            "selected": false
+          },
+          {
+            "provider": "Amazon Bedrock",
+            "model": "amazon/ergo-1.0-20261201",
+            "selected": false
+          },
+          {
+            "provider": "Morph",
+            "model": "amazon/ergo-1.0-20261201",
+            "selected": false
+          },
+          {
+            "provider": "PrimaLabs",
+            "model": "amazon/ergo-1.0-20261201",
+            "selected": false
+          },
+          {
+            "provider": "Chutes",
+            "model": "amazon/ergo-1.0-20261201",
+            "selected": false
+          },
+          {
+            "provider": "InferenceNet",
+            "model": "amazon/ergo-1.0-20261201",
+            "selected": false
+          },
+          {
+            "provider": "Featherless",
+            "model": "amazon/ergo-1.0-20261201",
+            "selected": false
+          },
+          {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Sail Research",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "PrimeIntellect",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Baidu",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Sail Research",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Tenstorrent",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Cloudflare",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "ModelRun",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Cohere",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Ambient",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Featherless",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "CoreWeave",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Pearl Research",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Particle AI",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "DeepInfra",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Crusoe",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Morph",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Fireworks",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "River",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Pareto Inference",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Makora",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "InferenceNet",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "StepFun",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Venice",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "InferenceNet",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Parasail",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Reka",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Fireworks",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Doubleword",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Together",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Ionstream",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "PrimaLabs",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Fireworks",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "BaseTen",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "DigitalOcean",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Together",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Alibaba",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Inceptron",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Modal",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Nebius",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Near AI",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Mistral",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Together",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Fireworks",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Modal",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Crusoe",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Particle AI",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Together",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Morph",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "BaseTen",
+            "model": "deepseek/deepseek-v4.1-flash-20261017",
+            "selected": false
+          },
+          {
+            "provider": "Meta",
+            "model": "meta/muse-spark-1.2-20260805",
+            "selected": false
+          }
+        ]
+      },
+      "generation_time": 8810,
+      "pipeline": [
+        {
+          "type": "plugin",
+          "name": "jev-router",
+          "summary": "Selected a model and effort with the decision policy",
+          "data": {
+            "version": "jev-code-edit-weights-20261208",
+            "answers": {
+              "task": {
+                "type": "choice",
+                "choice": "code:debugging",
+                "confidence": 0.83,
+                "probabilities": {
+                  "code:general_impl": 0.04,
+                  "code:debugging": 0.84,
+                  "code:review_security": 0,
+                  "code:sql_database": 0,
+                  "code:frontend_ui": 0,
+                  "code:devops_config": 0,
+                  "code:shell_execution": 0,
+                  "code:file_read_write": 0,
+                  "code:repo_scan": 0,
+                  "agent:multi_step_planning": 0,
+                  "agent:web_search": 0,
+                  "agent:workflow_execution": 0,
+                  "agent:tool_dispatch": 0,
+                  "agent:memory_extraction": 0,
+                  "classification_tagging": 0.11,
+                  "data:extraction": 0,
+                  "data:transformation": 0,
+                  "devops": 0,
+                  "summarization": 0,
+                  "translation": 0,
+                  "content_writing": 0,
+                  "research_report": 0,
+                  "qa_knowledge": 0,
+                  "conversational_reply": 0,
+                  "customer_support": 0,
+                  "finance_trading": 0,
+                  "security_audit": 0,
+                  "math": 0,
+                  "roleplay_fiction": 0,
+                  "other": 0.01
+                }
+              },
+              "task_changed": {
+                "type": "noul",
+                "noul": 0.04
+              },
+              "difficulty": {
+                "type": "score",
+                "confidence": 0.55,
+                "probabilities": {
+                  "0": 0.04,
+                  "1": 0.62,
+                  "2": 0.19,
+                  "3": 0.14,
+                  "4": 0.01
+                }
+              },
+              "precision": {
+                "type": "score",
+                "confidence": 0.39,
+                "probabilities": {
+                  "0": 0.03,
+                  "1": 0.01,
+                  "2": 0.09,
+                  "3": 0.4,
+                  "4": 0.47
+                }
+              },
+              "big_model_gain": {
+                "type": "noul",
+                "noul": 0.25
+              },
+              "visual_quality": {
+                "type": "noul",
+                "noul": 0.03
+              },
+              "codebase_integration": {
+                "type": "noul",
+                "noul": 0.74
+              },
+              "output_length": {
+                "type": "score",
+                "confidence": 0.22,
+                "probabilities": {
+                  "0": 0.47,
+                  "1": 0.25,
+                  "2": 0.18,
+                  "3": 0.07,
+                  "4": 0.03
+                }
+              },
+              "latency_sensitive": {
+                "type": "noul",
+                "noul": 0.07
+              }
+            },
+            "input_tokens": 3400,
+            "output_tokens": 453,
+            "pool_source": "snapshot",
+            "provider_rule": "none",
+            "pool_generated_at": "2026-12-11T03:00:54.838Z",
+            "pool_model_count": 13,
+            "selected_tier_prior": {
+              "tier": "general",
+              "source": "intelligence_proxy",
+              "metric": "intelligence_index",
+              "score": 38,
+              "spend_share": 0.014472904800248253,
+              "token_share": 0.016270818152484705
+            },
+            "cost_tier": "low",
+            "floor": "general",
+            "executor_floor": "general",
+            "reason": "initial",
+            "pipeline": "default",
+            "question_rule_ids": [
+              "low-default-floor-cap",
+              "glm-agentic-only",
+              "low-default-no-grok"
+            ],
+            "signal_vector": {
+              "failures": 0,
+              "message_count": 0,
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "has_incumbent": false
+            },
+            "selection_probabilities": [
+              {
+                "model": "deepseek/deepseek-v4.1-flash-20261017",
+                "effort": "high",
+                "probability": 0.53625977164667
+              },
+              {
+                "model": "amazon/ergo-1.0-20261201",
+                "effort": null,
+                "probability": 0.3711523604999009
+              },
+              {
+                "model": "z-ai/glm-5.4-20261202",
+                "effort": "high",
+                "probability": 0.055518497582540384
+              },
+              {
+                "model": "openai/gpt-6.2-sol-20261117",
+                "effort": "medium",
+                "probability": 0.02406426578204903
+              },
+              {
+                "model": "meta/muse-spark-1.2-20260805",
+                "effort": "medium",
+                "probability": 0.01300510448883958
+              }
+            ],
+            "reconsidered": true,
+            "profile_advantage": -0.0065345176,
+            "cost_estimate": "Downshifts and throughput candidates use mean eligible-endpoint cost. Provider choice, cache reuse and output length remain estimates, not next-turn guarantees",
+            "estimated_input_tokens": 4128,
+            "estimated_output_tokens": 512,
+            "evaluations": [
+              {
+                "model": "deepseek/deepseek-v4.1-flash-20261017",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.0027699642566037736,
+                "estimated_response_ms": 44623.46808510638
+              },
+              {
+                "model": "deepseek/deepseek-v4.1-flash-20261017",
+                "effort": "max",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.004650671637735849,
+                "estimated_response_ms": 88197.93617021276
+              },
+              {
+                "model": "openai/gpt-6.2-sol-20261117",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.014119111111111112
+              },
+              {
+                "model": "openai/gpt-6.2-sol-20261117",
+                "effort": "medium",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.019523555555555554
+              },
+              {
+                "model": "openai/gpt-6.2-sol-20261117",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.030332444444444443
+              },
+              {
+                "model": "openai/gpt-6.2-sol-20261117",
+                "effort": "xhigh",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.041141333333333335
+              },
+              {
+                "model": "openai/gpt-6.2-sol-20261117",
+                "effort": "max",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.051950222222222224
+              },
+              {
+                "model": "openai/gpt-6-luna-20260922",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.0015166222222222222,
+                "estimated_response_ms": 40709.00943396226
+              },
+              {
+                "model": "openai/gpt-6-luna-20260922",
+                "effort": "xhigh",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.0020570666666666665,
+                "estimated_response_ms": 60029.764150943396
+              },
+              {
+                "model": "openai/gpt-6-luna-20260922",
+                "effort": "max",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.002597511111111111,
+                "estimated_response_ms": 79350.51886792452
+              },
+              {
+                "model": "openai/gpt-6.2-astra-20261117",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.12132977777777777
+              },
+              {
+                "model": "openai/gpt-6.2-astra-20261117",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.05647644444444445
+              },
+              {
+                "model": "openai/gpt-6.2-astra-20261117",
+                "effort": "medium",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.07809422222222222
+              },
+              {
+                "model": "openai/gpt-6.2-astra-20261117",
+                "effort": "xhigh",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.16456533333333334
+              },
+              {
+                "model": "openai/gpt-6.2-astra-20261117",
+                "effort": "max",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.2078008888888889
+              },
+              {
+                "model": "meta/muse-spark-1.2-20260805",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.007336,
+                "estimated_response_ms": 5156.604501607717
+              },
+              {
+                "model": "meta/muse-spark-1.2-20260805",
+                "effort": "medium",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.009512,
+                "estimated_response_ms": 8449.209003215434
+              },
+              {
+                "model": "meta/muse-spark-1.2-20260805",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.013864,
+                "estimated_response_ms": 15034.418006430868
+              },
+              {
+                "model": "meta/muse-spark-1.2-20260805",
+                "effort": "xhigh",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.018216,
+                "estimated_response_ms": 21619.627009646305
+              },
+              {
+                "model": "anthropic/claude-opus-5.5-20260921",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.032424,
+                "estimated_response_ms": 9633.666666666668
+              },
+              {
+                "model": "anthropic/claude-opus-5.5-20260921",
+                "effort": "medium",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.043176,
+                "estimated_response_ms": 16460.333333333336
+              },
+              {
+                "model": "anthropic/claude-opus-5.5-20260921",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.06468,
+                "estimated_response_ms": 30113.666666666668
+              },
+              {
+                "model": "anthropic/claude-opus-5.5-20260921",
+                "effort": "xhigh",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.086184,
+                "estimated_response_ms": 43767
+              },
+              {
+                "model": "anthropic/claude-opus-5.5-20260921",
+                "effort": "max",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.107688,
+                "estimated_response_ms": 57420.333333333336
+              },
+              {
+                "model": "moonshotai/kimi-k3.1-pro-20261023",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.014451166222222223
+              },
+              {
+                "model": "moonshotai/kimi-k3.1-pro-20261023",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.03136551288888889
+              },
+              {
+                "model": "moonshotai/kimi-k3.1-pro-20261023",
+                "effort": "max",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.05391797511111111
+              },
+              {
+                "model": "z-ai/glm-5.3-flash-20260826",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "model_exclusion",
+                "estimated_cost": 0.0015271204,
+                "estimated_response_ms": 98003.30952380951
+              },
+              {
+                "model": "z-ai/glm-5.3-flash-20260826",
+                "effort": "max",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "model_exclusion",
+                "estimated_cost": 0.00247981928,
+                "estimated_response_ms": 195527.11904761902
+              },
+              {
+                "model": "z-ai/glm-5.4-20261202",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.008011345454545455,
+                "estimated_response_ms": 15982.579710144928
+              },
+              {
+                "model": "z-ai/glm-5.4-20261202",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.01477533090909091,
+                "estimated_response_ms": 60504.31884057971
+              },
+              {
+                "model": "z-ai/glm-5.4-20261202",
+                "effort": "max",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.023793978181818182,
+                "estimated_response_ms": 119866.63768115942
+              },
+              {
+                "model": "google/gemini-4-neon-20261118",
+                "effort": "xhigh",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.0613872,
+                "estimated_response_ms": 53178.904761904756
+              },
+              {
+                "model": "google/gemini-4-neon-20261118",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.0452592,
+                "estimated_response_ms": 36924.93650793651
+              },
+              {
+                "model": "google/gemini-4-neon-20261118",
+                "effort": "medium",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.0291312,
+                "estimated_response_ms": 20670.968253968254
+              },
+              {
+                "model": "google/gemini-4-neon-20261118",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.0210672,
+                "estimated_response_ms": 12714.166666666668
+              },
+              {
+                "model": "anthropic/claude-sonnet-5.5-20260928",
+                "effort": "medium",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.021588
+              },
+              {
+                "model": "anthropic/claude-sonnet-5.5-20260928",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.03234
+              },
+              {
+                "model": "anthropic/claude-sonnet-5.5-20260928",
+                "effort": "xhigh",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.043092
+              },
+              {
+                "model": "anthropic/claude-sonnet-5.5-20260928",
+                "effort": "max",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.053844
+              },
+              {
+                "model": "google/gemini-4-hydrogen-20261112",
+                "effort": "xhigh",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.0306936
+              },
+              {
+                "model": "google/gemini-4-hydrogen-20261112",
+                "effort": "high",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.0226296
+              },
+              {
+                "model": "google/gemini-4-hydrogen-20261112",
+                "effort": "medium",
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.0145656
+              },
+              {
+                "model": "google/gemini-4-hydrogen-20261112",
+                "effort": "low",
+                "quality": "unknown",
+                "admitted": false,
+                "reason": "tier",
+                "estimated_cost": 0.0105336
+              },
+              {
+                "model": "amazon/ergo-1.0-20261201",
+                "effort": null,
+                "quality": "unknown",
+                "admitted": true,
+                "reason": "heuristic",
+                "estimated_cost": 0.005419381333333333,
+                "estimated_response_ms": 10952.452554744526
+              }
+            ],
+            "candidates": [
+              {
+                "model": "amazon/ergo-1.0-20261201",
+                "effort": null,
+                "tier": "general",
+                "estimated_cost": 0.005419381333333333
+              },
+              {
+                "model": "deepseek/deepseek-v4.1-flash-20261017",
+                "effort": "high",
+                "tier": "general",
+                "estimated_cost": 0.0027699642566037736
+              },
+              {
+                "model": "meta/muse-spark-1.2-20260805",
+                "effort": "medium",
+                "tier": "general",
+                "estimated_cost": 0.009512
+              },
+              {
+                "model": "google/gemini-4-hydrogen-20261112",
+                "effort": "medium",
+                "tier": "deep",
+                "estimated_cost": 0.0145656
+              },
+              {
+                "model": "z-ai/glm-5.4-20261202",
+                "effort": "high",
+                "tier": "general",
+                "estimated_cost": 0.01477533090909091
+              },
+              {
+                "model": "openai/gpt-6.2-sol-20261117",
+                "effort": "medium",
+                "tier": "deep",
+                "estimated_cost": 0.019523555555555554
+              },
+              {
+                "model": "anthropic/claude-sonnet-5.5-20260928",
+                "effort": "medium",
+                "tier": "deep",
+                "estimated_cost": 0.021588
+              },
+              {
+                "model": "google/gemini-4-neon-20261118",
+                "effort": "medium",
+                "tier": "deep",
+                "estimated_cost": 0.0291312
+              },
+              {
+                "model": "moonshotai/kimi-k3.1-pro-20261023",
+                "effort": "high",
+                "tier": "deep",
+                "estimated_cost": 0.03136551288888889
+              },
+              {
+                "model": "anthropic/claude-opus-5.5-20260921",
+                "effort": "medium",
+                "tier": "deep",
+                "estimated_cost": 0.043176
+              },
+              {
+                "model": "openai/gpt-6.2-astra-20261117",
+                "effort": "medium",
+                "tier": "deep",
+                "estimated_cost": 0.07809422222222222
+              }
+            ],
+            "input_modalities": [
+              "text"
+            ],
+            "classification_input_modalities": [
+              "text"
+            ],
+            "resolved_models": [
+              "amazon/ergo-1.0-20261201",
+              "deepseek/deepseek-v4.1-flash-20261017",
+              "meta/muse-spark-1.2-20260805"
+            ],
+            "provider_allowlist_fallback_models": [],
+            "session": {
+              "scope": "session",
+              "model_source": "new",
+              "reason": "initial"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "raw_response_sha256": "5981774053dbb28239eb55107cd8418343edd2bf9d8980bc9720ea6a4313a60c",
+  "response_body_lost": false,
+  "generation_record": {
+    "data": {
+      "created_at": "2026-12-11T03:51:23.976Z",
+      "model": "amazon/ergo-1.0-20261201",
+      "app_id": null,
+      "external_user": null,
+      "streamed": true,
+      "cancelled": false,
+      "latency": 1446,
+      "moderation_latency": null,
+      "generation_time": 8810,
+      "tokens_prompt": 4128,
+      "tokens_completion": 1274,
+      "native_tokens_prompt": 5424,
+      "native_tokens_completion": 1417,
+      "native_tokens_completion_images": null,
+      "native_tokens_reasoning": 1254,
+      "native_tokens_cached": 0,
+      "num_media_prompt": null,
+      "num_input_audio_prompt": null,
+      "num_media_completion": 0,
+      "num_search_results": null,
+      "num_fetches": null,
+      "web_search_engine": null,
+      "origin": "",
+      "is_byok": false,
+      "finish_reason": "stop",
+      "native_finish_reason": "stop",
+      "service_tier": null,
+      "usage": 0.0078817,
+      "router": "typesafe/jev-router",
+      "user_agent": "Python-urllib/3.9",
+      "http_referer": null,
+      "request_id": "req-1796961083-qzjb2bXzyhix5Qhp3fis",
+      "session_id": "orp2-xarray4629-quote-01-jev-router-low-57b682b10d9d",
+      "preset_id": null,
+      "api_type": "completions",
+      "id": "gen-1796961083-2fZqtkVBONLBGvjBTWBQ",
+      "upstream_id": "c5a7a524-a5aa-4367-9661-dc6026cb3e7f",
+      "provider_responses": [
+        {
+          "endpoint_id": "0152e705-2d88-48ec-88f1-638f3b4ff4c5",
+          "id": "c5a7a524-a5aa-4367-9661-dc6026cb3e7f",
+          "is_byok": false,
+          "latency": 1446,
+          "model_permaslug": "amazon/ergo-1.0-20261201",
+          "provider_name": "Relace",
+          "status": 200
+        }
+      ],
+      "total_cost": 0.0078817,
+      "cache_discount": null,
+      "upstream_inference_cost": 0,
+      "provider_name": "Relace",
+      "response_cache_source_id": null,
+      "data_region": "global",
+      "workspace_id": "6737c622-6769-53e1-8e26-a78b4fca176e",
+      "billed_duration_ms": null
+    }
+  },
+  "gateway_routing": null,
+  "gateway_log": null,
+  "exchange": null,
+  "charge": null,
+  "timing": null,
+  "settlement": null,
+  "extraction": {
+    "label": "jev-router-low",
+    "status": "applicable",
+    "paths": [
+      "xarray/core/merge.py"
+    ]
+  },
+  "grade": {
+    "tests_required": 33,
+    "tests_passed": 33,
+    "test_exit": 0,
+    "candidate_apply": "ok",
+    "failing": [],
+    "solved": true
+  }
+}
