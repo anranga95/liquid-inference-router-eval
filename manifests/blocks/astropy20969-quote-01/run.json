@@ -1,6 +1,6 @@
 {
   "experiment_id": "astropy20969-quote-01",
-  "status": "Approved $15.25 by the user at 2026-12-11T00:33Z; started by start_block.py.",
+  "status": "Run 2026-12-11: approved $15.25 at 00:33 UTC, dispatched on all four venues at about 00:41 UTC. 13 first attempts, 10 test solves; Greptile reviews pending (account out of credits). See README.md.",
   "purpose": "First block on astropy/astropy#20969, the next task in the pre-registered draw after pytest 15486. Same venues, arms, Architect buyer caps and quote panels as pytest15486-quote-01.",
   "task": "astropy__astropy-20969",
   "repository": "astropy/astropy",

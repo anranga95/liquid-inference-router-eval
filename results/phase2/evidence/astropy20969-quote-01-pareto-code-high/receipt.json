@@ -1,0 +1,313 @@
+{
+  "label": "pareto-code-high",
+  "batch": "astropy20969-quote-01",
+  "replicate": 1,
+  "router": "pareto-code",
+  "venue": "OpenRouter Pareto Code",
+  "request_id": "gen-1796949699-zIz0hv2eBIvdD6nrg4d4",
+  "http_status": 200,
+  "dispatch_utc": "2026-12-11T00:41:39.545+00:00",
+  "t_end_utc": "2026-12-11T00:41:48Z",
+  "client_wall_s": 8.789,
+  "session_id": "orp2-astropy20969-quote-01-pareto-code-high-699702a523f1",
+  "generation_id": "gen-1796949699-zIz0hv2eBIvdD6nrg4d4",
+  "request_settings": {
+    "model": "openrouter/pareto-code",
+    "exchange": null
+  },
+  "request_body_sans_prompt": {
+    "model": "openrouter/pareto-code",
+    "messages": "[frozen prompt, sha256 in block]",
+    "session_id": "orp2-astropy20969-quote-01-pareto-code-high-699702a523f1",
+    "plugins": [
+      {
+        "id": "pareto-router",
+        "min_coding_score": 0.8
+      }
+    ]
+  },
+  "request_headers_extra": {
+    "X-OpenRouter-Metadata": "enabled"
+  },
+  "controls_sent": "model=openrouter/pareto-code, model, messages, session_id, plugins[pareto-router].min_coding_score only",
+  "block": {
+    "arm_order": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "arm_order_seed": null,
+    "arm_order_rule": "fixed",
+    "approved_usd": 3.75,
+    "probe_usd": 0.0,
+    "created_utc": "2026-12-11T00:41:09.198+00:00",
+    "credits_before": {
+      "total_credits": 25,
+      "total_usage": 8.54220293
+    },
+    "key_usage_delta_usd": 0.030185850000000514,
+    "exposure": {
+      "usd": 0.17472985000000002,
+      "unknown_bills": 0,
+      "basis": "sum of arm bills"
+    },
+    "stopped": null
+  },
+  "quote_at_dispatch": {
+    "experiment_id": "astropy20969-quote-01",
+    "quote_capture_run_id": "20261211T004009Z-7bff4b",
+    "quote_capture_role": "block_dispatch",
+    "quote_manifest": "/Users/anr/cxy-collector-data/experiments/astropy20969-quote-01/20261211T004009Z-7bff4b/manifest.json",
+    "quote_manifest_sha256": "6915d8dcfb0f6f75880ef674d7f6441e8eb2e477d5d7297bd140d0b31c83f1de",
+    "quote_age_at_dispatch_s": 83.6,
+    "clock_offset_s": 0.0,
+    "quote_evidence_at_dispatch": "fresh",
+    "other_pre_captures": [
+      {
+        "run_id": "20261211T003459Z-dbb5f0",
+        "role": "router_candidates",
+        "manifest_sha256": "ea69eff1b47b023481eabbe87e08948ce37760d85e18f39f3e6ab6e68cb8d13e",
+        "models": [
+          "anthropic/claude-opus-5.5",
+          "anthropic/claude-sonnet-5.5",
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna",
+          "x-ai/grok-4.7",
+          "openai/gpt-6.1-terra",
+          "google/gemini-4-carbon"
+        ],
+        "age_at_dispatch_s": 393.9
+      }
+    ]
+  },
+  "response_headers": {
+    "Date": "Fri, 11 Dec 2026 00:41:42 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "Server-Timing": "cfEdge;dur=34,cfOrigin;dur=0,cfWorker;dur=3004",
+    "Access-Control-Allow-Origin": "*",
+    "X-Generation-Id": "gen-1796949699-zIz0hv2eBIvdD6nrg4d4",
+    "access-control-expose-headers": "WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray",
+    "x-openrouter-release": "api;f45f2b6f-7e68-450a-ae0d-2b00be13109f",
+    "Permissions-Policy": "payment=(self \"https://checkout.stripe.com\" \"https://connect-js.stripe.com\" \"https://js.stripe.com\" \"https://*.js.stripe.com\" \"https://hooks.stripe.com\")",
+    "Referrer-Policy": "no-referrer, strict-origin-when-cross-origin",
+    "X-Content-Type-Options": "nosniff",
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+    "Server": "cloudflare",
+    "CF-RAY": "a68071e6ccb0a5d2-ORD",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "response_sans_reasoning": {
+    "id": "gen-1796949699-zIz0hv2eBIvdD6nrg4d4",
+    "object": "chat.completion",
+    "created": 1796949699,
+    "model": "anthropic/claude-opus-5.5",
+    "provider": "Claude Platform on AWS",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "end_turn",
+        "message": {
+          "role": "assistant",
+          "content": "The bug is in `BaseCoordinateFrame._infer_data` in `astropy/coordinates/baseframe.py`, which contains the `if differential_data:` check you traced. I haven't run the reproducer against this patch.\n\nA differential holding zero-length arrays is falsy, so that check skips its block. The block is what re-attaches the differentials (via `with_differentials`), and what checks their units against the positions. As a result, empty differentials are silently dropped.\n\nThe fix tests for presence explicitly. Non-empty input takes the same path as before, so its behaviour is unchanged.\n\n```diff\n--- a/astropy/coordinates/baseframe.py\n+++ b/astropy/coordinates/baseframe.py\n@@ -1,1 +1,1 @@\n-        if differential_data:\n+        if differential_data is not None:\n```\n\nCorrected hunk with proper context:\n\n```diff\n--- a/astropy/coordinates/baseframe.py\n+++ b/astropy/coordinates/baseframe.py\n@@\n         if representation_data is None and differential_data is not None:\n             raise ValueError(\n                 \"Cannot pass in differential component data \"\n                 \"without positional (representation) data.\"\n             )\n \n-        if differential_data:\n+        if differential_data is not None:\n             # Check that differential data provided has units compatible\n             # with time-derivative of representation data.\n             # NOTE: there is no dimensionless time while lengths can be\n```",
+          "refusal": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 32526,
+      "completion_tokens": 722,
+      "total_tokens": 33248,
+      "cost": 0.144544,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.144544,
+        "upstream_inference_prompt_cost": 0.130104,
+        "upstream_inference_completions_cost": 0.01444
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 248,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "openrouter_metadata": {
+      "requested": "openrouter/pareto-code",
+      "strategy": "pareto",
+      "region": "ORD",
+      "summary": "strategy=pareto, available=12, selected=Claude Platform on AWS",
+      "attempt": 1,
+      "is_byok": false,
+      "endpoints": {
+        "total": 29,
+        "available": [
+          {
+            "provider": "Claude Platform on AWS",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": true
+          },
+          {
+            "provider": "Amazon Bedrock",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          },
+          {
+            "provider": "Anthropic",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          },
+          {
+            "provider": "Azure",
+            "model": "anthropic/claude-opus-5.5-20260921",
+            "selected": false
+          },
+          {
+            "provider": "Anthropic",
+            "model": "anthropic/claude-fable-5.2-20261109",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "anthropic/claude-fable-5.2-20261109",
+            "selected": false
+          },
+          {
+            "provider": "Azure",
+            "model": "anthropic/claude-fable-5.2-20261109",
+            "selected": false
+          },
+          {
+            "provider": "OpenAI",
+            "model": "openai/gpt-6.2-astra-20261117",
+            "selected": false
+          },
+          {
+            "provider": "Google",
+            "model": "openai/gpt-6.2-astra-20261117",
+            "selected": false
+          },
+          {
+            "provider": "Azure",
+            "model": "openai/gpt-6.2-astra-20261117",
+            "selected": false
+          },
+          {
+            "provider": "Amazon Bedrock",
+            "model": "openai/gpt-6.2-astra-20261117",
+            "selected": false
+          }
+        ]
+      },
+      "generation_time": 8635,
+      "pipeline": [
+        {
+          "type": "plugin",
+          "name": "pareto-router",
+          "summary": "Routed to anthropic/claude-opus-5.5-20260921",
+          "data": {
+            "resolved_to": "anthropic/claude-opus-5.5-20260921",
+            "tier_requested": "high",
+            "tier_actual": "high",
+            "fallback_models": [
+              "anthropic/claude-fable-5.2-20261109",
+              "openai/gpt-6.2-astra-20261117"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "raw_response_sha256": "dcbcd1986b62da45539d5acaa6a533113e43d50bee9dc3144efcb4e390b08482",
+  "response_body_lost": false,
+  "generation_record": {
+    "data": {
+      "created_at": "2026-12-11T00:41:39.685Z",
+      "model": "anthropic/claude-opus-5.5-20260921",
+      "app_id": null,
+      "external_user": null,
+      "streamed": true,
+      "cancelled": false,
+      "latency": 3918,
+      "moderation_latency": null,
+      "generation_time": 8635,
+      "tokens_prompt": 25504,
+      "tokens_completion": 559,
+      "native_tokens_prompt": 32526,
+      "native_tokens_completion": 722,
+      "native_tokens_completion_images": null,
+      "native_tokens_reasoning": 248,
+      "native_tokens_cached": 0,
+      "num_media_prompt": null,
+      "num_input_audio_prompt": null,
+      "num_media_completion": 0,
+      "num_search_results": null,
+      "num_fetches": null,
+      "web_search_engine": null,
+      "origin": "",
+      "is_byok": false,
+      "finish_reason": "stop",
+      "native_finish_reason": "end_turn",
+      "service_tier": "default",
+      "usage": 0.144544,
+      "router": "openrouter/pareto-code",
+      "user_agent": "Python-urllib/3.9",
+      "http_referer": null,
+      "request_id": "req-1796949699-zHksl9ibD6IcSVvJs5FL",
+      "session_id": "orp2-astropy20969-quote-01-pareto-code-high-699702a523f1",
+      "preset_id": null,
+      "api_type": "completions",
+      "id": "gen-1796949699-zIz0hv2eBIvdD6nrg4d4",
+      "upstream_id": "msg_011Chu1VR7coZbgw6PExZZuf",
+      "provider_responses": [
+        {
+          "endpoint_id": "3a2388bc-3740-4e64-a1f5-4e301726b6b9",
+          "id": "msg_011Chu1VR7coZbgw6PExZZuf",
+          "is_byok": false,
+          "latency": 161,
+          "model_permaslug": "anthropic/claude-opus-5.5-20260921",
+          "provider_name": "Claude Platform on AWS",
+          "status": 200
+        }
+      ],
+      "total_cost": 0.144544,
+      "cache_discount": null,
+      "upstream_inference_cost": 0,
+      "provider_name": "Claude Platform on AWS",
+      "response_cache_source_id": null,
+      "data_region": "global",
+      "workspace_id": "6737c622-6769-53e1-8e26-a78b4fca176e",
+      "billed_duration_ms": null
+    }
+  },
+  "gateway_routing": null,
+  "gateway_log": null,
+  "exchange": null,
+  "charge": null,
+  "timing": null,
+  "settlement": null,
+  "extraction": {
+    "label": "pareto-code-high",
+    "status": "apply_failed",
+    "paths": [
+      "astropy/coordinates/baseframe.py"
+    ],
+    "git_apply_stderr": "error: patch failed: astropy/coordinates/baseframe.py:1\nerror: astropy/coordinates/baseframe.py: patch does not apply\n"
+  },
+  "grade": null
+}

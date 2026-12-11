@@ -1,6 +1,6 @@
 # astropy 20969 · quote-linked block, replicate 1
 
-**Status: approved $15.25 by the user at 2026-12-11T00:33Z; started by `start_block.py`.**
+**Status: run 2026-12-11.** Approved $15.25 at 00:33 UTC. Captures at about 00:35 (extra panels) and 00:40 UTC (block); dispatch on all four venues about a minute later. Joined table: [QUOTE-JOIN-astropy20969-quote-01.md](../../../results/phase2/quotes/QUOTE-JOIN-astropy20969-quote-01.md). **Greptile reviews are pending:** review PRs 121–130 are open, but the Greptile account is out of review credits.
 
 ## Why this task
 
@@ -25,3 +25,29 @@ The same split and Architect buyer caps as the earlier blocks: Architect $3.50 (
 - The issue gives the fix, so this mainly measures cost and whether a router's pick produces a well-formed diff against a long file.
 - Only the touched test file is required, as before.
 - arm64 grader, as before. Results are comparable within this task only.
+
+## Result: 13 first attempts, 10 test solves
+
+| Arm | Served | Settled | Tests | Greptile |
+|---|---|---|---|---|
+| Architect cheapest | solar-mini-4.5 | $0.000000 | **47/47** | pending |
+| Architect economy | — | unknown | HTTP 524 after 125.2 s | — |
+| Architect balanced | kimi-k3.1-pro (marscompute) | $0.036739 | **47/47** | pending |
+| Architect premium | claude-fable-latest | $0.344449 | **47/47** | pending |
+| Auto Code low | gemini-4-hydrogen | $0.141557 | **47/47** | pending |
+| Auto Code medium | gpt-6.2-sol | $0.054099 | **47/47** | pending |
+| Auto Code high | gemini-4-neon | $0.371943 | **47/47** | pending |
+| Jev Router low | deepseek-v4.1-flash (DigitalOcean) | $0.013701 | **47/47** | pending |
+| Jev Router medium | gemini-4-neon | $0.124998 | **47/47** | pending |
+| Jev Router high | gpt-6.2-sol | $0.079249 | **47/47** | pending |
+| Pareto Code low | claude-haiku-5.5 | $0.003717 | no applicable diff | — |
+| Pareto Code medium | gpt-6.1-terra | $0.026469 | **47/47** | pending |
+| Pareto Code high | claude-opus-5.5 | $0.144544 | no applicable diff | — |
+
+Spend: OpenRouter $0.96027544, equal to the account usage rise over the block; Architect $0.38118767 plus one unknown charge (economy, at most $0.42 by its buyer cap).
+
+### Observations
+
+- **Both Pareto Code Claude arms failed on diff form, not on the fix.** Each reply named the right line and change, but its first fenced diff was unusable: Haiku's contained only a context line and a literal `EOF_PLACEHOLDER`; Opus's was the correct one-line change under a context-free `@@ -1,1 +1,1 @@` header. Both then offered a "corrected" diff further down. The frozen rule takes the first fenced diff, so both are no applicable diff.
+- **Architect economy hit the ~125 s front-end timeout again** on the easiest task so far.
+- **Cost for the same one-line fix ranged from $0 to $0.37.** Architect cheapest (solar-mini-4.5) was free; Auto Code high spent 19,951 reasoning tokens over 178 s on Gemini 4 Neon.

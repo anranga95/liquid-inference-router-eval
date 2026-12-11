@@ -1,0 +1,58 @@
+RESET_HEAD=18191a83f71307fe62eaadfb8ad346d98dde626e
+CANDIDATE_APPLY=ok
+TESTPATCH_APPLY=ok
+Internet access disabled
+Collected 0 items to run in parallel
+...............................................                          [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_skycoord_drops_differentials_from_empty_input
+PASSED astropy/coordinates/tests/test_regression.py::test_gcrs_itrs_cartesian_repr
+PASSED astropy/coordinates/tests/test_regression.py::test_itrs_vals_5133
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_10092
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_10226
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_10422[52000]
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_10422[mjd1]
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_10422[mjd2]
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_10422[mjd3]
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_10422[mjd4]
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_16998[extra_kwargs0-None-diff_kwargs0-ICRS]
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_16998[extra_kwargs0-None-diff_kwargs0-SkyCoord]
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_16998[extra_kwargs0-radial-diff_kwargs2-ICRS]
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_16998[extra_kwargs0-radial-diff_kwargs2-SkyCoord]
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_16998[extra_kwargs0-unitsphericalcoslat-diff_kwargs1-ICRS]
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_16998[extra_kwargs0-unitsphericalcoslat-diff_kwargs1-SkyCoord]
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_16998[extra_kwargs1-None-diff_kwargs0-ICRS]
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_16998[extra_kwargs1-None-diff_kwargs0-SkyCoord]
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_16998[extra_kwargs1-radial-diff_kwargs2-ICRS]
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_16998[extra_kwargs1-radial-diff_kwargs2-SkyCoord]
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_16998[extra_kwargs1-unitsphericalcoslat-diff_kwargs1-ICRS]
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_16998[extra_kwargs1-unitsphericalcoslat-diff_kwargs1-SkyCoord]
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_17008
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_3920
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_3938
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_3998
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_4033
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_4210
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_4293
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_4926
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_4996
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_5085
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_5133
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_5209
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_5743
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_5889_5890
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_6236
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_6446
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_6597
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_6597_2
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_6697
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_8138
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_8276
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_8615
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_8924
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_futuretimes_4302
+PASSED astropy/coordinates/tests/test_regression.py::test_regression_simple_5133
+47 passed in 0.45s
+PYTEST_EXIT=0
+DOCKER_EXIT=0

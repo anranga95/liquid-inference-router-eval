@@ -1,0 +1,113 @@
+{
+  "label": "architect-economy",
+  "batch": "astropy20969-quote-01",
+  "replicate": 1,
+  "router": "architect",
+  "venue": "Architect",
+  "request_id": "f6ff42218c01fd8d67d9ae925d0c7cfb",
+  "http_status": 524,
+  "dispatch_utc": "2026-12-11T00:41:09.474+00:00",
+  "t_end_utc": "2026-12-11T00:43:14Z",
+  "client_wall_s": 125.221,
+  "session_id": "f6ff42218c01fd8d67d9ae925d0c7cfb",
+  "generation_id": null,
+  "request_settings": {
+    "model": "architect.auto:economy",
+    "exchange": {
+      "cap_usd": 0.42,
+      "response_cache": false
+    }
+  },
+  "request_body_sans_prompt": {
+    "model": "architect.auto:economy",
+    "messages": "[frozen prompt, sha256 in block]",
+    "exchange": {
+      "cap_usd": 0.42,
+      "response_cache": false
+    }
+  },
+  "request_headers_extra": {
+    "x-architect-explain": "true",
+    "x-session-id": "f6ff42218c01fd8d67d9ae925d0c7cfb"
+  },
+  "controls_sent": "model=architect.auto:<policy>, messages, exchange.cap_usd, exchange.response_cache=false only",
+  "block": {
+    "arm_order": [
+      "premium",
+      "economy",
+      "cheapest",
+      "balanced"
+    ],
+    "arm_order_seed": 2123871608,
+    "arm_order_rule": "shuffle",
+    "approved_usd": 3.5,
+    "probe_usd": 0.0,
+    "created_utc": "2026-12-11T00:41:09.198+00:00",
+    "credits_before": {
+      "architect": {
+        "configured": true
+      },
+      "note": "No balance or ledger is read. The buyer cap in each body is the only spending guard the exchange applies."
+    },
+    "key_usage_delta_usd": null,
+    "exposure": {
+      "usd": 0.801187667,
+      "unknown_bills": 1,
+      "basis": "known arm bills plus the full buyer cap of each unbilled arm"
+    },
+    "stopped": null
+  },
+  "quote_at_dispatch": {
+    "experiment_id": "astropy20969-quote-01",
+    "quote_capture_run_id": "20261211T004009Z-7bff4b",
+    "quote_capture_role": "block_dispatch",
+    "quote_manifest": "/Users/anr/cxy-collector-data/experiments/astropy20969-quote-01/20261211T004009Z-7bff4b/manifest.json",
+    "quote_manifest_sha256": "6915d8dcfb0f6f75880ef674d7f6441e8eb2e477d5d7297bd140d0b31c83f1de",
+    "quote_age_at_dispatch_s": 53.6,
+    "clock_offset_s": 0.0,
+    "quote_evidence_at_dispatch": "fresh",
+    "other_pre_captures": [
+      {
+        "run_id": "20261211T003459Z-dbb5f0",
+        "role": "router_candidates",
+        "manifest_sha256": "ea69eff1b47b023481eabbe87e08948ce37760d85e18f39f3e6ab6e68cb8d13e",
+        "models": [
+          "anthropic/claude-opus-5.5",
+          "anthropic/claude-sonnet-5.5",
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna",
+          "x-ai/grok-4.7",
+          "openai/gpt-6.1-terra",
+          "google/gemini-4-carbon"
+        ],
+        "age_at_dispatch_s": 363.9
+      }
+    ]
+  },
+  "response_headers": {
+    "Date": "Fri, 11 Dec 2026 00:43:14 GMT",
+    "Content-Type": "text/plain; charset=UTF-8",
+    "Content-Length": "16",
+    "Connection": "close",
+    "Cache-Control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+    "Expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+    "Referrer-Policy": "same-origin",
+    "Server-Timing": "cfEdge;dur=125068,cfOrigin;dur=0",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Server": "cloudflare",
+    "CF-RAY": "a680712b1d89d685-CMH",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "response_sans_reasoning": null,
+  "raw_response_sha256": "41ef76112e09140d40694a7f2173ab88354f3d92ba7a447066facdc79dd6919c",
+  "response_body_lost": true,
+  "generation_record": null,
+  "gateway_routing": null,
+  "gateway_log": null,
+  "exchange": null,
+  "charge": null,
+  "timing": null,
+  "settlement": null,
+  "extraction": null,
+  "grade": null
+}
