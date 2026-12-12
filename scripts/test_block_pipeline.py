@@ -142,5 +142,37 @@ class ReviewBudgetTest(unittest.TestCase):
         self.assertIn('whole-number', bp.review_budget_problem({'credits': 'lots', 'source': 'x'}, 'base', 1))
         self.assertIn('need 10 credits', bp.review_budget_problem({'credits': 9, 'source': 'x'}, 'auto', 1))
 
+class BlindBaselineTest(unittest.TestCase):
+    def test_a_review_baseline_may_hold_only_license_production_files_and_rules(self):
+        ok = ['.greptile/config.json', 'XARRAY-LICENSE', 'xarray/core/merge.py']
+        self.assertIsNone(bp.blind_problem(ok, 'xarray/'))
+        self.assertIn('README.md', bp.blind_problem(ok + ['README.md'], 'xarray/'))
+        self.assertIn('.github/workflows/review-ledger.yml', bp.blind_problem(ok + ['.github/workflows/review-ledger.yml'], 'xarray/'))
+        self.assertIn('tasks/cache.py', bp.blind_problem(ok + ['tasks/cache.py'], 'xarray/'))
+        self.assertIn('docs/LICENSE', bp.blind_problem(ok + ['docs/LICENSE'], 'xarray/'))
+        self.assertIn('no production file', bp.blind_problem(['.greptile/config.json', 'XARRAY-LICENSE'], 'xarray/'))
+
+    def test_build_blind_keeps_only_license_and_production_files_with_no_history(self):
+        import subprocess, tempfile, pathlib
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        remote, work = tmp / 'remote.git', tmp / 'work'
+        git = lambda *a, cwd=work: subprocess.run(['git', *a], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+        subprocess.run(['git', 'init', '-q', '--bare', str(remote)], check=True)
+        work.mkdir()
+        git('init', '-q'); git('config', 'user.email', 't@t'); git('config', 'user.name', 't')
+        for path, text in {'README.md': 'Router evaluation\n', 'PYTEST-LICENSE': 'MIT\n', 'src/_pytest/approx.py': 'x = 1\n',
+                           'tasks/cache.py': 'y\n', '.github/workflows/review-ledger.yml': 'z\n'}.items():
+            (work / path).parent.mkdir(parents=True, exist_ok=True)
+            (work / path).write_text(text)
+        git('add', '-A'); git('commit', '-q', '-m', 'pilot baseline')
+        git('remote', 'add', 'origin', str(remote))
+        sha = bp.build_blind('HEAD', 'baseline-v2/pytest-1', 'src/', b'{"effort": "base"}\n', repo=work)
+        self.assertEqual(git('rev-parse', 'refs/heads/baseline-v2/pytest-1', cwd=remote), sha)
+        self.assertEqual(sorted(bp.tree_paths(sha, work)), ['.greptile/config.json', 'PYTEST-LICENSE', 'src/_pytest/approx.py'])
+        self.assertEqual(git('rev-list', '--count', sha), '1')
+        self.assertEqual(git('show', f'{sha}:src/_pytest/approx.py'), 'x = 1')
+        self.assertEqual(git('show', f'{sha}:.greptile/config.json'), '{"effort": "base"}')
+
+
 if __name__ == '__main__':
     unittest.main()

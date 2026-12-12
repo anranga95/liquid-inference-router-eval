@@ -2,7 +2,8 @@
 
   python3 scripts/block_pipeline.py extract    --block <id>   first fenced diff of each response; production paths only; apply check
   python3 scripts/block_pipeline.py grade      --block <id>   the task's frozen grade_docker.sh on each applicable patch (local Docker)
-  python3 scripts/block_pipeline.py rules-baseline --block <id>   create baseline-v1/<task> (old baseline + review rules file at review.tier)
+  python3 scripts/block_pipeline.py rules-baseline --block <id>   create blind baseline-v2/<task> (license + production files + rules file at review.tier)
+  python3 scripts/block_pipeline.py blind-baseline --block <id>   the same for a block that ran on an older baseline (run.json unchanged)
   python3 scripts/block_pipeline.py review-prs --block <id>   one blind review PR per applicable patch (pushes branches, opens PRs)
   python3 scripts/block_pipeline.py request-reviews --block <id>   ask Greptile again (one '@greptileai review' comment) on PRs it has not reviewed
   python3 scripts/block_pipeline.py reviews    --block <id>   read Greptile's score for each PR, only if it reviewed the candidate commit
@@ -11,7 +12,8 @@
 
 The manifest is manifests/blocks/<id>/run.json (see RUNBOOK.md). Dispatch output is read from
 <blocks>/<id>/ as scripts/openrouter_block.py wrote it; working files go to <blocks>/<id>/pipeline/.
-Nothing here sends an inference request. `rules-baseline`, `review-prs` and `request-reviews` are the only steps that publish anything.
+Nothing here sends an inference request. `rules-baseline`, `blind-baseline`, `review-prs` and `request-reviews` are the only steps that publish anything.
+Review PRs are opened only on a blind baseline and never for a tests-only block (review.reviewed false).
 Reasoning text is never copied into a receipt. A value that was not observed stays null: an unknown
 bill is never written as zero.
 """
@@ -24,6 +26,7 @@ import secrets
 import shutil
 import subprocess
 import sys
+import os
 import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -189,37 +192,98 @@ def rules_problem(expected_sha256, baseline_rules):
     return None if got == expected_sha256 else f'the baseline rules file has SHA-256 {got}, not {expected_sha256}'
 
 
+BAND_TIER = {'easy': 'base', 'medium': 'base', 'hard': 'plus'}  # METHODOLOGY.md section 7
+
+
+def is_license(path):
+    return '/' not in path and 'LICENSE' in path.upper()
+
+
+def blind_problem(paths, prefix):
+    """Why a review baseline is not blind (METHODOLOGY.md section 7), or None. It may hold only .greptile/config.json,
+    top-level license files and the task's production files under the production prefix: no README, workflow or
+    other file that could tell the reviewer about the study."""
+    paths = list(paths)
+    extra = sorted(p for p in paths if p != '.greptile/config.json' and not is_license(p) and not p.startswith(prefix))
+    if extra:
+        return 'the review baseline is not blind; it holds files outside the task: ' + ', '.join(extra)
+    if not any(p.startswith(prefix) for p in paths):
+        return 'the review baseline holds no production file under ' + prefix
+    return None
+
+
+def tree_paths(ref, repo=None):
+    out = subprocess.run(['git', 'ls-tree', '-r', '--name-only', ref], cwd=repo or REPO, check=True, capture_output=True, text=True).stdout
+    return out.split()
+
+
+def build_blind(source_ref, name, prefix, rules, repo=None, remote='origin'):
+    """Push `name` as a single parentless commit holding only the license files and production files of `source_ref`
+    plus `rules` as .greptile/config.json. Nothing else from the source, its history included, comes along.
+    Returns the new commit's SHA."""
+    repo = repo or REPO
+    run = lambda *args, env=None, inp=None: subprocess.run(['git', *args], cwd=repo, check=True, capture_output=True, text=True,
+                                                         env=env, input=inp).stdout.strip()
+    keep = [p for p in tree_paths(source_ref, repo) if is_license(p) or p.startswith(prefix)]
+    problem = blind_problem(keep + ['.greptile/config.json'], prefix)
+    if problem:
+        sys.exit(problem)
+    index = pathlib.Path(tempfile.mkdtemp()) / 'index'
+    env = {**os.environ, 'GIT_INDEX_FILE': str(index)}
+    run('read-tree', '--empty', env=env)
+    for path in keep:
+        mode, _, blob = run('ls-tree', source_ref, '--', path).split('\t')[0].split()
+        run('update-index', '--add', '--cacheinfo', f'{mode},{blob},{path}', env=env)
+    blob = run('hash-object', '-w', '--stdin', inp=rules.decode())
+    run('update-index', '--add', '--cacheinfo', f'100644,{blob},.greptile/config.json', env=env)
+    tree = run('write-tree', env=env)
+    sha = run('commit-tree', tree, '-m', 'Review baseline', env=env)
+    run('push', '-q', remote, f'{sha}:refs/heads/{name}')
+    shutil.rmtree(index.parent)
+    return sha
+
+
+def blind_name(b):
+    return 'baseline-v2/' + b.m['review']['baseline'].split('/', 1)[1]
+
+
+def ensure_blind(b, name, source, tier):
+    """Create `name` from `source` if it does not exist on origin; check an existing one. Never rewrites a branch."""
+    rules = (REPO / 'manifests' / 'review' / 'rules' / f'{tier}.json').read_bytes()
+    exists = subprocess.run(['git', 'ls-remote', '--exit-code', 'origin', f'refs/heads/{name}'], cwd=REPO, capture_output=True).returncode == 0
+    if exists:
+        subprocess.run(['git', 'fetch', '-q', 'origin', name], cwd=REPO, check=True)
+        got = subprocess.run(['git', 'show', f'origin/{name}:.greptile/config.json'], cwd=REPO, capture_output=True)
+        problem = blind_problem(tree_paths(f'origin/{name}'), b.m['production_prefix']) or \
+            rules_problem(hashlib.sha256(rules).hexdigest(), got.stdout if got.returncode == 0 else None)
+        print(name, 'exists;', problem or f'blind, rules/{tier}.json')
+        return
+    subprocess.run(['git', 'fetch', '-q', 'origin', source], cwd=REPO, check=True)
+    sha = build_blind('origin/' + source, name, b.m['production_prefix'], rules)
+    print(name, 'created from', source, 'at', sha, f'with rules/{tier}.json', hashlib.sha256(rules).hexdigest())
+
+
 def rules_baseline(b, a):
-    """Create review.baseline (baseline-v1/<task>) from the pre-v1 baseline/<task> plus .greptile/config.json copied from
-    manifests/review/rules/<review.tier>.json, push it, and check review.config_sha256. Pre-v1 baselines are never changed,
-    because old review PRs still target them. An existing baseline-v1 branch is only checked, never rewritten."""
+    """Create review.baseline (baseline-v2/<task>, blind) from baseline-v1/<task> or baseline/<task>, with
+    .greptile/config.json copied from manifests/review/rules/<review.tier>.json, and check review.config_sha256.
+    Older baselines are never changed, because old review PRs still target them; new baseline-v1 branches are refused."""
     rv = b.m['review']
     new, tier = rv['baseline'], rv.get('tier')
-    if not new.startswith('baseline-v1/') or tier not in ('base', 'plus', 'apex'):
-        sys.exit("run.json review.baseline must be baseline-v1/<task> and review.tier one of base, plus, apex")
+    if not new.startswith('baseline-v2/') or tier not in ('base', 'plus', 'apex'):
+        sys.exit("run.json review.baseline must be baseline-v2/<task> (blind, METHODOLOGY v1.2) and review.tier one of base, plus, apex")
     rules = (REPO / 'manifests' / 'review' / 'rules' / f'{tier}.json').read_bytes()
     if rv.get('config_sha256') != hashlib.sha256(rules).hexdigest():
         sys.exit(f"review.config_sha256 must be {hashlib.sha256(rules).hexdigest()} (manifests/review/rules/{tier}.json)")
-    old = 'baseline/' + new.split('/', 1)[1]
-    exists = subprocess.run(['git', 'ls-remote', '--exit-code', 'origin', f'refs/heads/{new}'], cwd=REPO, capture_output=True).returncode == 0
-    if exists:
-        subprocess.run(['git', 'fetch', '-q', 'origin', new], cwd=REPO, check=True)
-        got = subprocess.run(['git', 'show', f'origin/{new}:.greptile/config.json'], cwd=REPO, capture_output=True)
-        print(new, 'exists;', rules_problem(rv['config_sha256'], got.stdout if got.returncode == 0 else None) or 'rules file matches')
-        return
-    wt = pathlib.Path(tempfile.mkdtemp()) / 'base'
-    git = lambda *args, cwd=wt: subprocess.run(['git', *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
-    subprocess.run(['git', 'fetch', '-q', 'origin', old], cwd=REPO, check=True)
-    git('worktree', 'add', '-q', '--detach', str(wt), 'origin/' + old, cwd=REPO)
-    try:
-        (wt / '.greptile').mkdir(exist_ok=True)
-        (wt / '.greptile' / 'config.json').write_bytes(rules)
-        git('add', '.greptile/config.json')
-        git('commit', '-q', '-m', 'Add review rules')
-        git('push', '-q', 'origin', f'HEAD:refs/heads/{new}')
-        print(new, 'created from', old, 'at', git('rev-parse', 'HEAD'), f'with rules/{tier}.json')
-    finally:
-        subprocess.run(['git', 'worktree', 'remove', '--force', str(wt)], cwd=REPO)
+    slug = new.split('/', 1)[1]
+    v1 = subprocess.run(['git', 'ls-remote', '--exit-code', 'origin', f'refs/heads/baseline-v1/{slug}'], cwd=REPO, capture_output=True).returncode == 0
+    ensure_blind(b, new, f'baseline-v1/{slug}' if v1 else f'baseline/{slug}', tier)
+
+
+def blind_baseline(b, a):
+    """Build baseline-v2/<task> for a block that ran on an older baseline, at its column's tier (review.tier, else the
+    band's: METHODOLOGY section 7). run.json is not changed: a later review of the block names the new branch itself."""
+    rv = b.m['review']
+    ensure_blind(b, blind_name(b), rv['baseline'], rv.get('tier') or BAND_TIER[b.m['difficulty']])
 
 
 TIER_CREDITS = {'base': 1, 'plus': 3, 'apex': 10}
@@ -238,6 +302,8 @@ def review_budget_problem(approval, tier, reviews):
 
 def review_prs(b, a):
     rv, prs = b.m['review'], b.prs()
+    if rv.get('reviewed') is False:
+        sys.exit('this block is tests only (review.reviewed false): no review PRs')
     todo = [(label, b.work / 'patches' / f'{label}.diff') for _, _, label, _, _, _ in b.arms()
             if load(b.work / 'patches' / f'{label}.json', {}).get('status') == 'applicable' and label not in prs]
     if not todo:
@@ -250,7 +316,8 @@ def review_prs(b, a):
     git = lambda *args, cwd=wt: subprocess.run(['git', *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
     subprocess.run(['git', 'fetch', '-q', 'origin', rv['baseline']], cwd=REPO, check=True)
     rules = subprocess.run(['git', 'show', f"origin/{rv['baseline']}:.greptile/config.json"], cwd=REPO, capture_output=True)
-    problem = rules_problem(rv.get('config_sha256'), rules.stdout if rules.returncode == 0 else None)
+    problem = rules_problem(rv.get('config_sha256'), rules.stdout if rules.returncode == 0 else None) or \
+        blind_problem(tree_paths('origin/' + rv['baseline']), b.m['production_prefix'])
     if problem:
         sys.exit(problem)
     git('worktree', 'add', '-q', '--detach', str(wt), 'origin/' + rv['baseline'], cwd=REPO)
@@ -491,14 +558,14 @@ def status(b, a):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('command', choices=('extract', 'grade', 'rules-baseline', 'review-prs', 'request-reviews', 'reviews', 'records', 'status'))
+    p.add_argument('command', choices=('extract', 'grade', 'rules-baseline', 'blind-baseline', 'review-prs', 'request-reviews', 'reviews', 'records', 'status'))
     p.add_argument('--block', required=True)
     p.add_argument('--blocks', default=str(REPO.parent / 'run-phase2-linked' / 'blocks'))
     p.add_argument('--out', default=str(REPO / 'results' / 'phase2'))
     p.add_argument('--again', action='store_true', help='grade: regrade arms that already have a grade')
     a = p.parse_args(argv)
     b = Block(a.block, a.blocks)
-    {'extract': extract, 'grade': grade, 'rules-baseline': rules_baseline, 'review-prs': review_prs, 'request-reviews': request_reviews, 'reviews': reviews, 'records': records, 'status': status}[a.command](b, a)
+    {'extract': extract, 'grade': grade, 'rules-baseline': rules_baseline, 'blind-baseline': blind_baseline, 'review-prs': review_prs, 'request-reviews': request_reviews, 'reviews': reviews, 'records': records, 'status': status}[a.command](b, a)
 
 
 if __name__ == '__main__':

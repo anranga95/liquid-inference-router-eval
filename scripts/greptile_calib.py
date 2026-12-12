@@ -4,7 +4,7 @@
   python3 scripts/greptile_calib.py scores --calib manifests/review/<id>   read Greptile's score on each calib PR
 
 <id>/config.json is copied to .greptile/config.json on a calib copy of each task's baseline
-(calib-<n>/<task>), so the file is on both sides of every PR and never in a candidate's diff.
+(calib-<n>/<task>, copied from the blind baseline-v2/<task>), so the file is on both sides of every PR and never in a candidate's diff.
 Candidates come from <id>/candidates.json (block + arm label); the patch is the block's frozen
 pipeline/patches/<label>.diff, committed with the block's own blind commit message, title and body.
 Opening PRs needs <id>/approval.json with the user's credit figure. The existing review PRs and baselines are not touched. Never reply to a Greptile comment: it learns
@@ -45,9 +45,14 @@ def open_prs(calib, blocks):
                 continue
             b = bp.Block(c['block'], blocks)
             rv = b.m['review']
-            base = f"calib-{tag}/{rv['baseline'].split('/', 1)[1]}"
+            slug = rv['baseline'].split('/', 1)[1]
+            base = f"calib-{tag}/{slug}"
             if base not in bases:
-                git('fetch', '-q', 'origin', rv['baseline'], cwd=wt)
+                blind = f'baseline-v2/{slug}'  # calibrations copy the blind baseline only (METHODOLOGY v1.2)
+                git('fetch', '-q', 'origin', blind, cwd=wt)
+                problem = bp.blind_problem(bp.tree_paths('FETCH_HEAD', wt), b.m['production_prefix'])
+                if problem:
+                    raise SystemExit(f'{blind}: {problem}')
                 git('checkout', '-q', '--detach', 'FETCH_HEAD', cwd=wt)
                 (wt / '.greptile').mkdir(exist_ok=True)
                 (wt / '.greptile' / 'config.json').write_text(cfg.read_text())

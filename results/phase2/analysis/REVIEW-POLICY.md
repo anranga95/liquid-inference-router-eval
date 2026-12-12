@@ -1,6 +1,6 @@
 # Greptile in the core matrix: what is usable, the backlog, and a policy proposal
 
-**Status: proposal, 2026-12-11. Nothing here is adopted until the user decides; changes to METHODOLOGY.md need their approval.** Figures come from the committed records (158 first attempts, 14 blocks) and the review baselines on `origin`.
+**Status: A, B and C adopted by the user 2026-12-11 ("Adopt A–C"), as METHODOLOGY v1.2; D (the review study) is not approved and needs its own credit figures.** C is done: blind `baseline-v2/<task>` branches for the 11 tasks, enforced in the scripts; B's labels are in [review-labels.csv](review-labels.csv). Still open: review PRs live in the study repository, whose default branch describes the study; a separate review-only repository with Greptile installed would remove that last leak, and should come before R2. Figures come from the committed records (158 first attempts, 14 blocks) and the review baselines on `origin`.
 
 ## What we have
 

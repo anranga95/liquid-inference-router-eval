@@ -13,11 +13,12 @@
   "grader_image": "<contents of grader-image.txt>",
   "production_prefix": "src/",
   "review": {
-    "baseline": "baseline-v1/<task>",
+    "baseline": "baseline-v2/<task>",
+    "reviewed": false,
     "tier": "<base | plus>",
     "title": "<task> <number>",
     "commit_message": "Submit candidate patch",
-    "config_sha256": "<sha256 of manifests/review/rules/<base|plus>.json, committed to the baseline as .greptile/config.json>",
+    "config_sha256": "<sha256 of manifests/review/rules/<base|plus>.json, committed to the blind baseline as .greptile/config.json>",
     "body_file": "manifests/<repo>/<number>/task.md",
     "approval": {"credits": 0, "source": ""}
   },
