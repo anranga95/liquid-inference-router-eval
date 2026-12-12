@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fixes_issue", "findings"],
+  "properties": {
+    "fixes_issue": {
+      "type": "boolean",
+      "description": "True if the change fixes the bug the pull request body describes, including the cases the body implies."
+    },
+    "findings": {
+      "type": "array",
+      "description": "Every problem found in the production change. Empty if there is none.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "file", "summary"],
+        "properties": {
+          "severity": {
+            "enum": ["important", "nit"],
+            "description": "important: a correctness bug, a regression, a mishandled case the body implies, or a compatibility break. nit: style or a minor point that does not affect correctness."
+          },
+          "file": {"type": "string"},
+          "line": {"type": "integer"},
+          "summary": {"type": "string"}
+        }
+      }
+    }
+  }
+}

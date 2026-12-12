@@ -1,0 +1,89 @@
+# DRAFT, not approved (proposal: results/phase2/analysis/CLAUDE-REVIEW-PROPOSAL.md).
+# Goes on the default branch of the separate, private review repository as
+# .github/workflows/review.yml, and nowhere else. The study scripts dispatch it
+# once per review PR; it never runs on its own (no pull_request trigger).
+# Its SHA-256 is recorded as review.workflow_sha256 in run.json; any change to
+# this file (prompt, model, tools, schema) is a new reviewer and needs a calibration.
+#
+# Placeholders filled at setup and recorded in run.json:
+#   <CHECKOUT_SHA>  full commit SHA of actions/checkout
+#   <ACTION_SHA>    full commit SHA of anthropics/claude-code-action
+#   <UPLOAD_SHA>    full commit SHA of actions/upload-artifact
+name: review
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number
+        required: true
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: review-${{ inputs.pr }}
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@<CHECKOUT_SHA>
+        with:
+          ref: refs/pull/${{ inputs.pr }}/head
+          persist-credentials: false
+      - name: Pull request text and diff, outside the checkout
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr }}
+        run: |
+          gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json title,body \
+            --jq '"# " + .title + "\n\n" + .body' > "$RUNNER_TEMP/pr.md"
+          gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" > "$RUNNER_TEMP/diff.patch"
+      - id: claude
+        uses: anthropics/claude-code-action@<ACTION_SHA>
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          display_report: "false"
+          prompt: |
+            Review one pull request. Its title and body, which describe a bug, are in
+            ${{ runner.temp }}/pr.md. Its diff is in ${{ runner.temp }}/diff.patch. The
+            working directory is the repository with the change applied.
+
+            The change touches production code only. Tests are deliberately left out and
+            are run separately, so do not ask for tests and do not count their absence
+            against the change.
+
+            Read the body, the diff and any file in the working directory you need. Do not
+            run code. Judge the production change itself: does it fix the bug the body
+            describes, including the cases the body implies, and does it break existing
+            behaviour, introduce a regression, mishandle an edge case or create another
+            correctness or compatibility problem?
+
+            Answer only with the JSON the schema asks for. List every problem you find as
+            a finding; mark it important if it affects correctness, behaviour or
+            compatibility, and nit otherwise.
+          claude_args: >-
+            --model claude-opus-5-5
+            --max-turns 40
+            --allowedTools Read,Grep,Glob
+            --json-schema '{"type":"object","additionalProperties":false,"required":["fixes_issue","findings"],"properties":{"fixes_issue":{"type":"boolean"},"findings":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["severity","file","summary"],"properties":{"severity":{"enum":["important","nit"]},"file":{"type":"string"},"line":{"type":"integer"},"summary":{"type":"string"}}}}}}'
+      - name: Post the verdict as one comment
+        if: steps.claude.outputs.structured_output != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr }}
+          VERDICT: ${{ steps.claude.outputs.structured_output }}
+        run: |
+          printf '%s\n' "$VERDICT" > "$RUNNER_TEMP/verdict.json"
+          { printf 'review-verdict\n```json\n'; cat "$RUNNER_TEMP/verdict.json"; printf '```\n'; } > "$RUNNER_TEMP/comment.md"
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/comment.md"
+      - name: Keep the verdict and the run log
+        if: always()
+        uses: actions/upload-artifact@<UPLOAD_SHA>
+        with:
+          name: review-${{ inputs.pr }}
+          path: |
+            ${{ runner.temp }}/verdict.json
+            ${{ steps.claude.outputs.execution_file }}
+          if-no-files-found: warn
+          retention-days: 90
