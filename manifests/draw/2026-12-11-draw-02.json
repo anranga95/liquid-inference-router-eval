@@ -1,0 +1,49 @@
+{
+ "draw": "draw-02",
+ "status": "Proposed 2026-12-11; not approved. No order has been computed and no task has been looked at. The order is computed only after the user approves this rule, by a script committed before it runs.",
+ "purpose": "Broaden the matrix beyond three Python scientific libraries: more repositories, eight more languages, standardized coding exercises and a contamination-aware window, with the same one-prompt, one-diff, frozen-test protocol.",
+ "seed_text": "cost-of-a-correct-result/draw-02/2026-12-11",
+ "seed": 7148041217604581038,
+ "seed_rule": "int.from_bytes(sha256(seed_text).digest()[:8], 'big'), as in the 2026-12-10 draw",
+ "strata": [
+  {
+   "id": "V",
+   "slots": [["easy", 1], ["medium", 2], ["hard", 1]],
+   "source": "princeton-nlp/SWE-bench_Verified, split test, revision c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+   "frame": "repositories not yet in the matrix (everything but astropy/astropy, pydata/xarray, pytest-dev/pytest); band from the dataset's difficulty field: easy '<15 min fix', medium '15 min - 1 hour', hard '1-4 hours'",
+   "distinct": "no two V slots from the same repository"
+  },
+  {
+   "id": "M",
+   "slots": [["Rust", 1], ["Go", 1], ["Java", 1], ["TypeScript", 1], ["C", 1]],
+   "source": "SWE-bench/SWE-bench_Multilingual, split test, revision 846e647b9f33c0b51b739d005d13d85493c9af09",
+   "frame": "tasks whose repository's main language is the slot's language (repository-to-language map committed with the draw script); band set by the operator before dispatch with a one-line reason",
+   "distinct": "one task per language"
+  },
+  {
+   "id": "R",
+   "slots": [["any", 1]],
+   "source": "nebius/SWE-rebench-leaderboard, split 2026_03 (issues created 2026-03-01 to 2026-05-12), revision 34d5a58864acf91613740a09ec5d205228dcfa39",
+   "frame": "repositories not in the matrix or in stratum V's draws; band set by the operator before dispatch",
+   "distinct": "-"
+  },
+  {
+   "id": "P",
+   "slots": [["any language", 2]],
+   "source": "github.com/Aider-AI/polyglot-benchmark at commit 7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f (225 Exercism exercises in C++, Go, Java, JavaScript, Python and Rust)",
+   "frame": "every exercise; the problem statement is the exercise's .docs/instructions.md (plus instructions.append.md if present), the production file is the exercise stub, the tests are the exercise's own test file, hidden from the prompt",
+   "distinct": "the two P slots in different languages"
+  }
+ ],
+ "eligibility": "Before shuffling, mechanically: the reference fix changes 1 or 2 non-test source files and at most 120 lines (strata V, M, R); the full production files fit in 200 KB; no test needs network access; linux/amd64. Counts at registration (eligible of all, from the pinned revisions): V easy 177/177, medium 213/223, hard 24/35 (django 221, sympy 70, sphinx 41, matplotlib 32, scikit-learn 32, requests 8, pylint 7, seaborn 2, flask 1); M Rust 35/43, Go 36/42, Java 37/43, TypeScript 15/17, C 23/30; R 81/110; P 225.",
+ "order": "For each stratum and slot, sort the eligible instance IDs, shuffle with random.Random(seed + stratum index), and check in that order. For V's distinct-repository rule, skip a candidate whose repository an earlier V slot already accepted (slots filled in the listed order).",
+ "acceptance": "The METHODOLOGY section 3 checks: (a) the problem statement holds no code diff of the fix; (b) the fail-to-pass tests check only behaviour the problem statement describes (for P: the exercise's tests against its instructions); (c) in the pinned grader the fail-to-pass tests fail on the base and pass with the reference fix, identically across three runs. Plus (d) the frozen prompt is at most 200 KB.",
+ "replacement": "A rejected candidate is recorded with its rule and reason, and the next in the same slot's order is checked. At most five candidates per slot; a slot with five rejections stays empty and is reported.",
+ "protocol_changes_needed": [
+  "Extraction's test-path rule, per language: Go *_test.go, Java src/test/, JS/TS *.test.* and *.spec.* and __tests__/, Ruby spec/ and *_spec.rb, PHP tests/, C and Rust tests/ directories (METHODOLOGY section 5).",
+  "Required tests for benchmark strata: the dataset's FAIL_TO_PASS plus PASS_TO_PASS lists, run with the dataset's own test command and log parser in its prebuilt image pinned by digest, instead of the whole touched test file (section 3).",
+  "Stratum P: prompt = instructions plus the stub file; grader = the exercise's test file in an official language image pinned by digest.",
+  "These need the user's approval as METHODOLOGY v1.3 before the first draw-02 block."
+ ],
+ "labels": "Every draw-02 column records its stratum. V, M and P are public benchmarks from before the routers' models were released, so a solve may be recall; R is newer but still predates them; only the 2026-12-10 draw's issues (merged after 2026-11-20) are newer than every model in the pool."
+}
